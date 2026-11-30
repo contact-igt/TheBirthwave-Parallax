@@ -8,11 +8,13 @@ export function NormalBirthHero() {
     <CareServiceHero
       id="normal-birth-hero"
       eyebrow={normalBirthHero.eyebrow}
-      heading={normalBirthHero.headingLines.join(" ")}
+      heading={normalBirthHero.heading}
       supporting={normalBirthHero.supportingHeadline}
-      body={`${normalBirthHero.body} ${normalBirthHero.bodySecondary}`}
+      body={normalBirthHero.body}
+      closingStatement={normalBirthHero.closingStatement}
       primaryCta={normalBirthHero.primaryCta}
       secondaryCta={normalBirthHero.secondaryCta}
+      location={normalBirthHero.location}
       image={{ src: image.src, alt: image.alt, objectPosition: image.objectPosition }}
     />
   );

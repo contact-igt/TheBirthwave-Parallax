@@ -2,11 +2,16 @@ import type { CSSProperties } from "react";
 import { NewbornHero } from "./newborn-pediatric-care-hero";
 import { NewbornIntro } from "./newborn-pediatric-care-intro";
 import { NewbornCovers } from "./newborn-pediatric-care-covers";
-import { NewbornQuestions } from "./newborn-pediatric-care-questions";
+import { NewbornHealthChecks } from "./newborn-pediatric-care-health-checks";
+import { NewbornFeeding } from "./newborn-pediatric-care-feeding";
+import { NewbornGrowth } from "./newborn-pediatric-care-growth";
+import { NewbornVaccination } from "./newborn-pediatric-care-vaccination";
+import { ChildhoodHealthConcerns } from "./newborn-pediatric-care-health-concerns";
+import { NewbornEverydayCare } from "./newborn-pediatric-care-everyday";
 import { NewbornFirstConsultation } from "./newborn-pediatric-care-first-consultation";
 import { NewbornClinician } from "./newborn-pediatric-care-clinician";
-import { NewbornPractical, NewbornFaq } from "./newborn-pediatric-care-info-sections";
-import { NewbornRelatedCare } from "./newborn-pediatric-care-related-care";
+import { NewbornUrgentCare } from "./newborn-pediatric-care-urgent-care";
+import { NewbornFaq } from "./newborn-pediatric-care-info-sections";
 import { NewbornEnquiry, NewbornMobileEnquiryBar } from "./newborn-pediatric-care-enquiry";
 
 /**
@@ -20,13 +25,11 @@ import { NewbornEnquiry, NewbornMobileEnquiryBar } from "./newborn-pediatric-car
  * exactly as it did before this page existed. This is the last of the 11
  * confirmed services to receive its own dedicated landing page.
  *
- * `--newborn-sky-wash`/`--newborn-rose-wash`: this page's own page-scoped
+ * `--newborn-sky-wash`: this page's own page-scoped
  * wash tokens, built from BirthWave's existing confirmed brand hues
  * (`--color-sky`, `--color-terracotta`) — the identical "local custom
  * properties on this page's own wrapper, not a new global token" approach
- * every other dedicated landing page already establishes. Section order
- * (01 Hero → 10 Final Enquiry, Related Care as section 09 before the
- * closing enquiry) follows this page's own approved brief exactly.
+ * every other dedicated landing page already establishes.
  *
  * The `<noscript>` block is this page's own no-JS safety net for
  * `NewbornReveal` (see that component's own comment) — every reveal
@@ -41,7 +44,6 @@ export function NewbornLandingPage() {
       style={
         {
           "--newborn-sky-wash": "color-mix(in srgb, var(--color-sky) 12%, var(--color-paper))",
-          "--newborn-rose-wash": "color-mix(in srgb, var(--color-terracotta) 14%, var(--color-paper))",
         } as CSSProperties
       }
     >
@@ -52,12 +54,16 @@ export function NewbornLandingPage() {
       <NewbornHero />
       <NewbornIntro />
       <NewbornCovers />
-      <NewbornQuestions />
+      <NewbornHealthChecks />
+      <NewbornFeeding />
+      <NewbornGrowth />
+      <NewbornVaccination />
+      <ChildhoodHealthConcerns />
+      <NewbornEverydayCare />
       <NewbornFirstConsultation />
       <NewbornClinician />
-      <NewbornPractical />
+      <NewbornUrgentCare />
       <NewbornFaq />
-      <NewbornRelatedCare />
       <NewbornEnquiry />
       <NewbornMobileEnquiryBar />
     </div>

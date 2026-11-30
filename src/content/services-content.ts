@@ -437,7 +437,7 @@ export const services: ServiceContent[] = [
   {
     slug: "newborn-pediatric-care",
     eyebrow: "Baby Care",
-    name: "Paediatric Care",
+    name: "Newborn & Paediatric Care",
     shortDescription:
       "Medical support and guidance for common concerns during infancy and early childhood.",
     heroStatement: "Care for your newborn, from the very start.",

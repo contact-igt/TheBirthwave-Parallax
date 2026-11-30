@@ -12,6 +12,9 @@ import conversion from "../shared/service-conversion.module.css";
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { CtaLink } from "@/components/ui/cta-link";
+import { contactHero, contactPlaceholders } from "@/content/contact-content";
 import { newbornEnquiry, newbornMobileCta } from "@/content/pages/newborn-pediatric-care";
 import { NewbornReveal } from "./newborn-pediatric-care-reveal";
 import { cx } from "@/lib/cx";
@@ -27,17 +30,20 @@ const submitButtonClass =
  */
 export function NewbornEnquiry() {
   const nameId = useId();
-  const contactId = useId();
+  const phoneId = useId();
+  const emailId = useId();
   const messageId = useId();
   const formRef = useRef<HTMLFormElement>(null);
 
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [phone, setPhone] = useState("");
+  const [emailInvalid, setEmailInvalid] = useState(false);
   const [message, setMessage] = useState("");
   const { error, status, submit } = useEnquirySubmission("newborn-pediatric-care");
   const [touched, setTouched] = useState(false);
 
-  const isValid = name.trim().length > 0 && contact.trim().length > 0;
+  const phoneValid = phone.replace(/\D/g, "").length >= 7;
+  const isValid = name.trim().length > 0 && phoneValid && !emailInvalid;
 
   // Broadcasts focus state on the form so `NewbornMobileEnquiryBar` can
   // hide itself while a field is actively being edited — mirrors
@@ -66,18 +72,41 @@ export function NewbornEnquiry() {
   }
 
   return (
-    <section id="enquiry" aria-labelledby="newborn-enquiry-heading" data-service-enquiry className={`${conversion.enquiry} relative isolate scroll-mt-[var(--header-height)] bg-[#e8cec2] section-pad`}>
+    <section id="enquiry" aria-labelledby="newborn-enquiry-heading" data-service-enquiry className={`${conversion.enquiry} relative isolate scroll-mt-[var(--header-height)] section-pad`}>
       <NewbornReveal className="container-birthwave grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
         <div className="max-w-md">
           <p className="eyebrow">{newbornEnquiry.eyebrow}</p>
           <h2 id="newborn-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
             {newbornEnquiry.heading}
           </h2>
-          <p className="mt-5 text-lg leading-[var(--leading-relaxed)] text-ink-soft">{newbornEnquiry.body}</p>
-          <p className="mt-8 border-t border-[var(--color-border)] pt-4 text-sm leading-relaxed text-ink-soft">{newbornEnquiry.urgentNote}</p>
+          <div className="mt-5 max-w-[60ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+            {newbornEnquiry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button href={newbornEnquiry.primaryCta.href}>{newbornEnquiry.primaryCta.label}</Button>
+            <CtaLink href={contactHero.secondaryCta.href}>{newbornEnquiry.chatLabel}</CtaLink>
+          </div>
+
+          <address className="mt-8 border-t border-[var(--color-border)] pt-5 text-base leading-[var(--leading-relaxed)] text-ink-soft not-italic">
+            <p className="font-semibold text-ink">{newbornEnquiry.clinicName}</p>
+            <p className="mt-1">
+              {newbornEnquiry.addressLines.map((line) => <span key={line} className="block">{line}</span>)}
+            </p>
+            <p className="mt-2">
+              <strong>Phone:</strong>{" "}
+              <a className="underline underline-offset-4" href={`tel:${contactPlaceholders.phone.replace(/\s/g, "")}`}>
+                {contactPlaceholders.phone}
+              </a>
+            </p>
+          </address>
+          <p className="mt-3 text-base text-ink-soft italic">{newbornEnquiry.tagline}</p>
+          <p className="mt-5 border-l-2 border-terracotta-deep pl-4 text-base leading-[var(--leading-relaxed)] text-ink">
+            <strong>{newbornEnquiry.urgentNote}</strong>
+          </p>
         </div>
 
-        <div className="w-full max-w-md rounded-sm bg-paper p-7 sm:p-8">
+        <div id="newborn-enquiry-form" tabIndex={-1} className="w-full max-w-md scroll-mt-[calc(var(--header-height)+1rem)] rounded-sm bg-paper p-7 sm:p-8">
           <p className="mb-5 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">{ENQUIRY_FORM_LABEL}</p>
 
           {status === "submitted" ? (
@@ -88,7 +117,7 @@ export function NewbornEnquiry() {
             <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
               {error ? <EnquirySubmitError message={error} /> : null}
               <EnquirySubmissionNotice />
-              <div className="flex flex-col gap-1.5">
+              <div className="col-span-full! flex flex-col gap-1.5">
                 <label htmlFor={nameId} className={labelClass}>
                   {newbornEnquiry.fields.name}
                 </label>
@@ -105,17 +134,32 @@ export function NewbornEnquiry() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor={contactId} className={labelClass}>
-                  {newbornEnquiry.fields.contact}
+                <label htmlFor={phoneId} className={labelClass}>
+                  {newbornEnquiry.fields.phone}
                 </label>
                 <input
-                  id={contactId}
-                  name="contact"
-                  type="text"
+                  id={phoneId}
+                  name="phone"
+                  type="tel"
                   autoComplete="tel"
-                  value={contact}
-                  onChange={(event) => setContact(event.target.value)}
-                  aria-invalid={touched && contact.trim().length === 0}
+                  required
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  aria-invalid={touched && !phoneValid}
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor={emailId} className={labelClass}>{newbornEnquiry.fields.email}</label>
+                <input
+                  id={emailId}
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  onChange={(event) => setEmailInvalid(!event.currentTarget.validity.valid)}
+                  aria-invalid={touched && emailInvalid}
                   className={inputClass}
                 />
               </div>
@@ -131,7 +175,7 @@ export function NewbornEnquiry() {
 
               {touched && !isValid ? (
                 <p className="text-sm font-medium text-terracotta-deep" role="alert">
-                  Enter your name and a phone number or email so we can reach you.
+                  {emailInvalid ? "Enter a valid email address or leave it blank." : "Enter your name and a valid phone number so we can reach you."}
                 </p>
               ) : null}
 

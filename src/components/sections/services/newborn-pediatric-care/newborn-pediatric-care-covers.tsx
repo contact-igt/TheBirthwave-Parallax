@@ -1,44 +1,49 @@
 ﻿import { newbornCovers } from "@/content/pages/newborn-pediatric-care";
-import { NewbornImage } from "./newborn-pediatric-care-image";
-import { NewbornReveal } from "./newborn-pediatric-care-reveal";
 
-/**
- * Section 3 — What the Consultation May Cover. Carries the `what-we-cover`
- * id the hero's own secondary link targets. Image beside a stacked
- * four-step numbered list, matching `lactation-covers.tsx`/
- * `postpartum-care-covers.tsx`'s own numbered-steps composition. Step 04
- * explicitly leaves the next step to the paediatrician's own explanation —
- * never an automatic assessment.
- */
 export function NewbornCovers() {
   return (
-    <section id="what-we-cover" aria-labelledby="newborn-covers-heading" className="relative isolate scroll-mt-[var(--header-height)] bg-paper section-pad">
-      <NewbornReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <NewbornImage imageKey="consultation" corner="bl" aspect="aspect-[4/3]" />
-
-          <div className="max-w-xl">
-            <p className="eyebrow">{newbornCovers.eyebrow}</p>
-            <h2 id="newborn-covers-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
-              {newbornCovers.heading}
-            </h2>
-
-            <div className="mt-8 flex flex-col">
-              {newbornCovers.steps.map((step) => (
-                <div key={step.number} className="flex gap-4 border-t border-[var(--color-border)] py-6 first:border-t-0 first:pt-2">
-                  <span className="mt-0.5 font-body text-sm text-terracotta-deep">{step.number}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm text-ink-soft">{newbornCovers.note}</p>
+    <section
+      id="what-we-cover"
+      aria-labelledby="newborn-covers-heading"
+      className="relative isolate scroll-mt-[var(--header-height)] border-t border-[var(--color-border)] bg-[var(--newborn-sky-wash)] section-pad"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[url('/images/services/paediatric-care-areas-background-v1.webp')] bg-cover bg-top-right opacity-45 [mask-image:linear-gradient(black_35%,transparent)] sm:h-[36rem]"
+      />
+      <div className="container-birthwave">
+        <p className="eyebrow">{newbornCovers.eyebrow}</p>
+        <div className="mt-4 grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+          <h2 id="newborn-covers-heading" className="max-w-xl text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-balance text-ink">
+            {newbornCovers.heading}
+          </h2>
+          <div className="max-w-[52ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+            {newbornCovers.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
-      </NewbornReveal>
+
+        <ol role="list" className="mt-9 grid list-none gap-4 md:grid-cols-2 lg:mt-12 lg:gap-5">
+          {newbornCovers.areas.map((area, index) => (
+            <li key={area.title} className="min-w-0 rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper p-5 shadow-sm sm:p-6 lg:p-7">
+              <div className="flex items-start gap-3 border-b border-[var(--color-border)] pb-3 sm:items-center">
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-paper-dim font-body text-sm font-semibold tabular-nums text-terracotta-deep">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="min-w-0 text-[clamp(1.125rem,1rem+0.45vw,1.5rem)]! leading-tight! font-semibold text-ink">
+                  {area.title}
+                </h3>
+              </div>
+              <div className="mt-3 max-w-[60ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+                {area.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-8 rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs border border-[var(--color-border)] border-l-4 border-l-terracotta-deep bg-paper px-5 py-5 text-base font-semibold leading-[var(--leading-relaxed)] text-ink sm:px-8">
+          {newbornCovers.note}
+        </p>
+      </div>
     </section>
   );
 }

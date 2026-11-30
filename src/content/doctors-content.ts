@@ -154,7 +154,7 @@ export const doctors: DoctorContent[] = [
   {
     slug: "dr-deepika-sivathanu",
     name: "Dr. Deepika Sivathanu",
-    credentials: "MBBS, MD – Pediatrics",
+    credentials: "MBBS, MD — Paediatrics",
     role: "Paediatrician",
     relatedCareSlugs: ["newborn-pediatric-care"],
     careAreas: ["Newborn & Pediatric Care"],

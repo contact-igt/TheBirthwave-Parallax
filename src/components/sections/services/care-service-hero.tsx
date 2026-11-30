@@ -15,6 +15,7 @@ interface HeroImage {
   alt: string;
   objectPosition?: string;
   focalPoint?: HeroFocalPoint;
+  frameSizeClassName?: string;
 }
 
 export interface CareServiceHeroProps {
@@ -23,6 +24,7 @@ export interface CareServiceHeroProps {
   heading: string;
   supporting: string;
   body?: string | readonly string[];
+  closingStatement?: string;
   primaryCta?: HeroLink;
   secondaryCta?: HeroLink;
   image?: HeroImage;
@@ -47,6 +49,7 @@ export function CareServiceHero({
   heading,
   supporting,
   body,
+  closingStatement,
   primaryCta,
   secondaryCta,
   image,
@@ -77,6 +80,12 @@ export function CareServiceHero({
               </div>
             ) : null}
 
+            {closingStatement ? (
+              <p className="mt-4 max-w-[48ch] text-base leading-[var(--leading-relaxed)] text-ink">
+                <strong>{closingStatement}</strong>
+              </p>
+            ) : null}
+
             {primaryCta || secondaryCta ? (
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 {primaryCta ? (
@@ -97,7 +106,7 @@ export function CareServiceHero({
           </div>
 
           <figure className="w-full">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]">
+            <div className={`relative overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim ${image?.frameSizeClassName ?? "aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]"}`}>
               {image ? (
                 <Image
                   src={image.src}

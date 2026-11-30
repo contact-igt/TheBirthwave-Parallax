@@ -27,17 +27,19 @@ const submitButtonClass =
  */
 export function NormalBirthEnquiry() {
   const nameId = useId();
-  const contactId = useId();
+  const phoneId = useId();
+  const emailId = useId();
   const messageId = useId();
   const formRef = useRef<HTMLFormElement>(null);
 
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const { error, status, submit } = useEnquirySubmission("normal-birth-delivery");
   const [touched, setTouched] = useState(false);
 
-  const isValid = name.trim().length > 0 && contact.trim().length > 0;
+  const isPhoneValid = phone.replace(/\D/g, "").length >= 7;
+  const isValid = name.trim().length > 0 && isPhoneValid;
 
   // Broadcasts focus state on the form so `NormalBirthMobileEnquiryBar` can
   // hide itself while a field is actively being edited — mirrors
@@ -90,10 +92,10 @@ export function NormalBirthEnquiry() {
               {ENQUIRY_SUCCESS_MESSAGE}
             </p>
           ) : (
-            <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+            <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5">
               {error ? <EnquirySubmitError message={error} /> : null}
               <EnquirySubmissionNotice />
-              <div className="flex flex-col gap-1.5">
+              <div className="col-span-full! flex flex-col gap-1.5">
                 <label htmlFor={nameId} className={labelClass}>
                   {normalBirthEnquiry.fields.name}
                 </label>
@@ -109,20 +111,25 @@ export function NormalBirthEnquiry() {
                 />
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor={contactId} className={labelClass}>
-                  {normalBirthEnquiry.fields.contact}
-                </label>
-                <input
-                  id={contactId}
-                  name="contact"
-                  type="text"
-                  autoComplete="tel"
-                  value={contact}
-                  onChange={(event) => setContact(event.target.value)}
-                  aria-invalid={touched && contact.trim().length === 0}
-                  className={inputClass}
-                />
+              <div className="col-span-full! grid gap-4 sm:grid-cols-2">
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <label htmlFor={phoneId} className={labelClass}>{normalBirthEnquiry.fields.phone}</label>
+                  <input
+                    id={phoneId}
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(event) => setPhone(event.target.value)}
+                    aria-required="true"
+                    aria-invalid={touched && !isPhoneValid}
+                    className={inputClass}
+                  />
+                </div>
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <label htmlFor={emailId} className={labelClass}>{normalBirthEnquiry.fields.email}</label>
+                  <input id={emailId} name="email" type="email" autoComplete="email" maxLength={254} className={inputClass} />
+                </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -143,7 +150,7 @@ export function NormalBirthEnquiry() {
 
               {touched && !isValid ? (
                 <p className="text-sm font-medium text-terracotta-deep" role="alert">
-                  Enter your name and a phone number or email so we can reach you.
+                  Enter your name and a valid phone number so we can reach you.
                 </p>
               ) : null}
 

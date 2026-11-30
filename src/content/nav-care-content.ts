@@ -13,10 +13,8 @@ export interface NavCareGroup {
 export const HIDDEN_SERVICE_SLUGS = new Set([
   "gynaecology",
   "nutrition-emotional-wellbeing",
-  "normal-birth-delivery",
   "postpartum-care",
   "lactation",
-  "newborn-pediatric-care",
 ]);
 
 const rawNavCareGroups: NavCareGroup[] = [

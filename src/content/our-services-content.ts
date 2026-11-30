@@ -263,7 +263,7 @@ export const birthOptionsSection = {
     {
       title: "Vaginal Birth",
       body: "Vaginal birth involves delivery through the birth canal. Consultations can help women understand the stages of labour, potential interventions, pain-relief options and what may happen during delivery.",
-      cta: { label: "ENQUIRE ABOUT VAGINAL BIRTH →", href: "/contact?service=vaginal-birth" },
+      cta: { label: "EXPLORE VAGINAL BIRTH →", href: "/services/normal-birth-delivery" },
     },
     {
       title: "VBAC — Vaginal Birth After Caesarean",

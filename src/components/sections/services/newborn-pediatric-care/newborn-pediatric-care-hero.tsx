@@ -10,11 +10,17 @@ export function NewbornHero() {
       eyebrow={newbornHero.eyebrow}
       heading={newbornHero.heading}
       supporting={newbornHero.supportingHeadline}
-      body={[newbornHero.body, newbornHero.bodySecondary]}
+      body={newbornHero.body}
       primaryCta={newbornHero.primaryCta}
       secondaryCta={newbornHero.secondaryCta}
-      image={{ src: image.src, alt: image.alt, focalPoint: image.focalPoint }}
-      disclosure="AI-generated illustration"
+      location={newbornHero.location}
+      image={{
+        src: image.src,
+        alt: image.alt,
+        focalPoint: image.focalPoint,
+        frameSizeClassName: "aspect-[5/4] sm:aspect-[7/6] lg:aspect-auto lg:h-[clamp(31rem,calc(100dvh-10rem),42rem)]",
+      }}
+      disclosure=""
     />
   );
 }
