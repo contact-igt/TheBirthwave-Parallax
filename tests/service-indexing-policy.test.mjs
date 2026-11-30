@@ -17,6 +17,7 @@ test("only approved service pages are indexable", async () => {
   const { INDEXABLE_SERVICE_SLUGS, isIndexableServiceSlug } = await import(policyUrl.href);
 
   assert.deepEqual([...INDEXABLE_SERVICE_SLUGS], [
+    "gynaecology",
     "fertility-preconception",
     "vaginismus",
     "pregnancy-antenatal-care",

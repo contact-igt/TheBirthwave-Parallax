@@ -531,7 +531,7 @@ export function NotFoundView() {
               </div>
               <div>
                 <Link
-                  href="/services/nutrition-emotional-wellbeing"
+                  href="/contact?service=emotional-wellbeing"
                   className="hover:text-[#8c4d38] transition-colors"
                 >
                   Perinatal Mental Health
@@ -564,7 +564,7 @@ export function NotFoundView() {
                   href="/services/gynaecology"
                   className="hover:text-[#8c4d38] transition-colors"
                 >
-                  Gynaecological Surgery
+                  Gynaecology &amp; Women&rsquo;s Wellness
                 </Link>
               </div>
               <div>

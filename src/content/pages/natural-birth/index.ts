@@ -45,7 +45,7 @@ export const naturalBirthImagery = {
   },
   practical: {
     src: "/images/web-ready/space.jpg",
-    alt: "The BirthWave consultation space",
+    alt: "The Birthwave consultation space",
     objectPosition: "50% 50%",
   },
   faq: {

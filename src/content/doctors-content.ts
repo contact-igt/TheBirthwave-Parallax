@@ -235,7 +235,7 @@ export const doctors: DoctorContent[] = [
     name: "Deepa",
     credentials: "M.Sc Psychology",
     role: "Mental Health Expert",
-    relatedCareSlugs: ["mental-health"],
+    relatedCareSlugs: ["mental-emotional-wellbeing"],
     careAreas: ["Mental Health"],
     description: null,
     photo: {

@@ -75,7 +75,7 @@ export const womensHealthSection = {
     {
       title: "Gynaecology & Menstrual Health",
       body: "Medical consultations for irregular or painful periods, abnormal bleeding, pelvic discomfort and other reproductive health concerns.",
-      cta: { label: "ENQUIRE ABOUT GYNAECOLOGY →", href: "/contact?service=gynaecology" },
+      cta: { label: "EXPLORE GYNAECOLOGY →", href: "/services/gynaecology" },
     },
     {
       title: "Adolescent Health",
@@ -152,7 +152,7 @@ export const fertilityPreconceptionSection = {
     {
       title: "Strength & Conditioning",
       body: "Appropriate exercise and strength-conditioning guidance to support physical fitness, mobility and general well-being before pregnancy.",
-      cta: { label: "EXPLORE FITNESS & WELLNESS →", href: "/services/fitness-movement" },
+      cta: { label: "EXPLORE FITNESS & WELLNESS →", href: "/contact?service=fitness-movement" },
     },
   ],
 } as const;

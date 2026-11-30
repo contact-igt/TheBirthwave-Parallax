@@ -273,7 +273,7 @@ export const pregnancyLandingVisit = {
   },
   cta: {
     label: "GET DIRECTIONS ↗",
-    href: "https://maps.google.com/?q=The+BirthWave+Mahalingapuram+Main+Road+Nungambakkam+Chennai",
+    href: "https://maps.google.com/?q=The+Birthwave+Mahalingapuram+Main+Road+Nungambakkam+Chennai",
   },
 } as const;
 

@@ -22,8 +22,17 @@ import { CaesareanBirthLandingPage } from "@/components/sections/services/caesar
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   breadcrumbStructuredData,
+  faqStructuredData,
   serviceStructuredData,
 } from "@/lib/structured-data";
+import { fertilityFaq } from "@/content/pages/fertility-preconception";
+import { gynaecologyFaq } from "@/content/pages/gynaecology";
+import { vaginismusFaq } from "@/content/pages/vaginismus";
+import { pregnancyLandingFaq } from "@/content/pregnancy-antenatal-landing-content";
+import { birthPrepFaq } from "@/content/birth-preparation-landing-content";
+import { naturalBirthFaq } from "@/content/pages/natural-birth";
+import { caesareanBirthFaq } from "@/content/pages/caesarean-birth";
+import { vbacFaq } from "@/content/pages/vbac";
 
 /** The slugs with their own dedicated landing page — every other slug
  * keeps rendering through the unmodified, shared `ServicePageTemplate`.
@@ -49,6 +58,8 @@ const DEDICATED_LANDING_SLUGS = new Set([
  * consistent with each page's own confirmed content — not the shared
  * template's generic fallback. Every other slug's metadata is unchanged. */
 const DEDICATED_LANDING_DESCRIPTIONS: Record<string, string> = {
+  "pregnancy-antenatal-care":
+    "Explore pregnancy and antenatal care at The Birthwave in Nungambakkam, Chennai. Obstetric consultations, pregnancy monitoring, nutrition, emotional well-being and birth preparation.",
   "birth-preparation":
     "Explore childbirth education and birth-planning conversations at The Birthwave. Learn what to expect and enquire about available preparation sessions.",
   "normal-birth-delivery":
@@ -80,6 +91,17 @@ function getServiceDescription(service: (typeof services)[number]): string {
     ? (DEDICATED_LANDING_DESCRIPTIONS[service.slug] ?? service.shortDescription)
     : service.shortDescription;
 }
+
+const SERVICE_FAQ_ITEMS: Record<string, ReadonlyArray<{ question: string; answer: string }>> = {
+  gynaecology: gynaecologyFaq.items,
+  "fertility-preconception": fertilityFaq.items,
+  vaginismus: vaginismusFaq.items,
+  "pregnancy-antenatal-care": pregnancyLandingFaq.items,
+  "birth-preparation": birthPrepFaq.items,
+  "natural-birth": naturalBirthFaq.items,
+  "caesarean-birth": caesareanBirthFaq.items,
+  vbac: vbacFaq.items,
+};
 
 export function generateStaticParams() {
   return services
@@ -129,6 +151,8 @@ export default async function ServiceDetailPage({
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
+  const faqItems = isIndexableServiceSlug(slug) ? SERVICE_FAQ_ITEMS[slug] : undefined;
+
   return (
     <PageShell>
       <JsonLd data={serviceStructuredData(service, getServiceDescription(service))} />
@@ -139,6 +163,15 @@ export default async function ServiceDetailPage({
           { name: service.name, path: `/services/${slug}` },
         ])}
       />
+      {faqItems && faqItems.length > 0 ? (
+        <JsonLd
+          data={faqStructuredData(
+            `${service.name} FAQ: The Birthwave`,
+            `/services/${slug}`,
+            faqItems,
+          )}
+        />
+      ) : null}
       {slug === "pregnancy-antenatal-care" ? (
         <PregnancyAntenatalLandingPage />
       ) : slug === "birth-preparation" ? (

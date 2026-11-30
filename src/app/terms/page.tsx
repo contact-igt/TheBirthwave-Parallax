@@ -7,13 +7,19 @@ import {
   type LegalSection,
 } from "@/components/legal/legal-document";
 import { contactPlaceholders } from "@/content/contact-content";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, webPageStructuredData } from "@/lib/structured-data";
 import styles from "./terms-page.module.css";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | The Birthwave",
-  description:
-    "The terms that apply when you use The Birthwave website, send an enquiry, register with the clinic or contact our team.",
-};
+const termsDescription =
+  "The terms that apply when you use The Birthwave website, send an enquiry, register with the clinic or contact our team.";
+
+export const metadata: Metadata = pageMetadata(
+  "Terms & Conditions | The Birthwave",
+  termsDescription,
+  "/terms",
+);
 
 /** Update this whenever the wording below changes. */
 const LAST_UPDATED = "11 November 2026";
@@ -486,19 +492,34 @@ const sections: LegalSection[] = [
 
 export default function TermsPage() {
   return (
-    <LegalDocument
-      title={<>Terms &amp; Conditions</>}
-      intro="Please read these terms carefully. They explain how you may use our website and what to expect when you contact or register with The Birthwave."
-      lastUpdated={LAST_UPDATED}
-      appliesTo="This website, bookings, workshops and payments"
-      notice={
-        <LegalNotice title="In a medical emergency,">
-          do not use this website, our enquiry forms, email or WhatsApp. Call{" "}
-          <a href="tel:112">112</a> or <a href="tel:108">108</a>, or go to the
-          nearest hospital emergency department straight away.
-        </LegalNotice>
-      }
-      sections={sections}
-    />
+    <>
+      <JsonLd
+        data={webPageStructuredData({
+          name: "Terms & Conditions: The Birthwave",
+          description: termsDescription,
+          path: "/terms",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbStructuredData([
+          { name: "Home", path: "/" },
+          { name: "Terms & Conditions", path: "/terms" },
+        ])}
+      />
+      <LegalDocument
+        title={<>Terms &amp; Conditions</>}
+        intro="Please read these terms carefully. They explain how you may use our website and what to expect when you contact or register with The Birthwave."
+        lastUpdated={LAST_UPDATED}
+        appliesTo="This website, bookings, workshops and payments"
+        notice={
+          <LegalNotice title="In a medical emergency,">
+            do not use this website, our enquiry forms, email or WhatsApp. Call{" "}
+            <a href="tel:112">112</a> or <a href="tel:108">108</a>, or go to the
+            nearest hospital emergency department straight away.
+          </LegalNotice>
+        }
+        sections={sections}
+      />
+    </>
   );
 }
