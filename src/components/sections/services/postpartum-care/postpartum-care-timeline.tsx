@@ -2,15 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { postpartumTimeline } from "@/content/pages/postpartum-care";
+import firstDays from "../../../../../public/images/services/postpartum-timeline-first-days-illustration.webp";
+import firstWeeks from "../../../../../public/images/services/postpartum-timeline-first-weeks-illustration.webp";
+import followingMonths from "../../../../../public/images/services/postpartum-timeline-following-months-illustration.webp";
+import sixWeekReview from "../../../../../public/images/services/postpartum-timeline-six-week-review-illustration.webp";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";
 
-const phaseImages: Record<string, string> = {
-  "01": "/images/services/postpartum-timeline-first-days.webp",
-  "02": "/images/services/postpartum-timeline-first-weeks.webp",
-  "03": "/images/services/postpartum-timeline-six-week-review.webp",
-  "04": "/images/services/postpartum-timeline-following-months.webp",
-};
+const phaseImages = {
+  "01": firstDays,
+  "02": firstWeeks,
+  "03": sixWeekReview,
+  "04": followingMonths,
+} as const;
 
 /**
  * Section 09 — Recovery Through the Postpartum Period ("Care As Your Needs Change").
@@ -43,18 +47,19 @@ export function PostpartumTimeline() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {postpartumTimeline.phases.map((phase) => (
-            <article key={phase.number} className={styles.careCard}>
+            <article key={phase.number} className="flex min-w-0 flex-col gap-4 rounded-3xl border border-terracotta/35 bg-white p-4 shadow-sm lg:p-5">
+              <div className="relative flex justify-center">
+                <span aria-hidden="true" className="absolute start-0 top-0 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold tabular-nums text-white">
+                  {phase.number}
+                </span>
+                <Image
+                  src={phaseImages[phase.number]}
+                  alt=""
+                  sizes="(min-width: 1024px) 128px, 112px"
+                  className="size-28 object-contain mix-blend-multiply lg:size-32"
+                />
+              </div>
               <div>
-                <div className="relative mb-4 h-28 overflow-hidden rounded-xl bg-paper-dim">
-                  <Image
-                    src={phaseImages[phase.number]}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 90vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-
                 <p className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
                   {phase.stage}
                 </p>

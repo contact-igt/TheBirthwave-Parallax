@@ -10,6 +10,28 @@
   --gyn-shadow: 0 14px 32px -24px rgba(36, 26, 23, 0.2);
 }
 
+.guidanceNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--gyn-border);
+  border-inline-start: 3px solid var(--color-terracotta);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.guidanceNote > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-block-start: 0.2rem;
+  color: var(--color-terracotta-deep);
+}
+
 @media (width < 640px) {
   .page > section h1,
   .page > section h2 {

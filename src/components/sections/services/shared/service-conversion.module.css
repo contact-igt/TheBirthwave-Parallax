@@ -25,6 +25,7 @@
 :global(#newborn-faq) .faqMedia { max-width: 30rem; }
 :global(#newborn-faq) .faqPhoto { width: 100%; }
 .image { object-fit: cover; }
+:global(#lactation-faq) .faqPhoto .image { filter: brightness(1.25) contrast(0.97); }
 .faqMedia figcaption { padding: 0.875rem 1.25rem; font-size: var(--text-xs); color: var(--color-ink-soft); }
 .accordion { display: grid; gap: 1rem; min-width: 0; }
 .faqItem { border-radius: 1rem; border: 1px solid color-mix(in srgb, var(--color-terracotta) 28%, transparent); background: white; overflow: hidden; }

@@ -54,20 +54,16 @@ export function GynaecologyClinician() {
                 key={clinician.id}
                 className="relative overflow-hidden rounded-2xl rounded-tr-[2.75rem] border border-[var(--color-border)] bg-white p-5 shadow-[0_18px_42px_-28px_rgba(36,26,23,0.2)] sm:p-6"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-terracotta via-coral/75 to-sky/75"
-                />
-
-                <div className="grid items-center gap-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                  <div className="relative z-10 mx-auto w-44 sm:mx-0 sm:w-full">
+                <div className="grid items-center gap-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 xl:grid-cols-[15rem_minmax(0,1fr)]">
+                  <div className="relative z-10 mx-auto w-full max-w-52 sm:mx-0 sm:max-w-none">
                     <PortraitPlaceholder
                       photo={clinician.photo}
                       index={index}
                       shape="arch"
                       corner="tr"
                       accentWash
-                      sizes="(max-width: 639px) 176px, 176px"
+                      className="[&_img]:origin-[50%_60%] [&_img]:scale-[1.35]"
+                      sizes="(min-width: 1280px) 324px, (min-width: 640px) 238px, 281px"
                     />
                   </div>
 

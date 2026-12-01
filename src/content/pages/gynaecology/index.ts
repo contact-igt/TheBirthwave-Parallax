@@ -46,14 +46,14 @@ export const gynaecologyImagery: Record<
     gradient: portraitGradient(2),
   },
   visit: {
-    src: "/images/clinic/birthwave.JPG",
-    alt: "The Birthwave clinic interior and illuminated wall sign in Nungambakkam, Chennai",
-    placeholderLabel: "Clinic location — photography pending",
+    src: "/images/about/section1/frame_0030_2.90s.jpg",
+    alt: "The Birthwave clinic exterior and front entrance",
+    placeholderLabel: "The Birthwave clinic entrance",
     gradient: portraitGradient(0),
   },
   closing: {
-    src: "/images/clinic/EXP07701 copy.webp",
-    alt: "A Birthwave clinician reviewing a document during a consultation",
+    src: "/images/web-ready/contactus.jpg",
+    alt: "The Birthwave clinic waiting area with curved seating and warm lighting",
     placeholderLabel: "Closing visual — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 72%, var(--color-sky) 28%), color-mix(in srgb, var(--color-terracotta) 48%, var(--color-paper-dim) 52%))",
@@ -356,7 +356,7 @@ export const gynaecologyClinicians = {
         "As Founder of The Birthwave, she supports a model of care built around clear communication, informed decisions and continuity across women's health, fertility, pregnancy and recovery.",
       ],
       photo: {
-        src: "/images/doctors/dr-santoshi-web.jpg",
+        src: "/images/web-ready/founder.jpg",
         alt: "Portrait of Dr. Santoshi Nandigam",
         placeholderLabel: "Dr. Santoshi Nandigam — portrait placeholder",
       },

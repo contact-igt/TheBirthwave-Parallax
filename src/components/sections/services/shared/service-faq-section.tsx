@@ -9,7 +9,7 @@ interface ServiceFaqProps {
   heading: string;
   description?: string;
   items: readonly { question: string; answer: string; ctaLink?: { label: string; href: string } }[];
-  media?: { src: string; alt: string; objectPosition?: string };
+  media?: { src: string; alt: string; objectPosition?: string; unoptimized?: boolean };
   mediaCaption?: string;
   children?: ReactNode;
 }
@@ -26,7 +26,7 @@ export function ServiceFaqSection({ id, eyebrow, heading, description, items, me
           {media ? (
             <figure className={styles.faqMedia}>
               <div className={styles.faqPhoto}>
-                <Image src={media.src} alt={media.alt} fill sizes="(max-width: 1023px) 90vw, 480px" className={styles.image} style={{ objectPosition: media.objectPosition }} />
+                <Image src={media.src} alt={media.alt} fill sizes="(max-width: 1023px) 90vw, 480px" unoptimized={media.unoptimized} className={styles.image} style={{ objectPosition: media.objectPosition }} />
               </div>
               {mediaCaption ? <figcaption>{mediaCaption}</figcaption> : null}
             </figure>

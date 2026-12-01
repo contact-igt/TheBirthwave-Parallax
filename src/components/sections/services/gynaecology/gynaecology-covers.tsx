@@ -5,6 +5,7 @@ import {
   Compass,
   Droplet,
   Flower2,
+  Info,
   ShieldCheck,
   Sprout,
   Sun,
@@ -102,8 +103,9 @@ export function GynaecologyCovers() {
           })}
         </div>
 
-        <p className="mt-6 max-w-2xl border-l-2 border-terracotta pl-3.5 text-xs leading-[1.6] text-ink-soft sm:text-sm">
-          {gynaecologyCareAreas.supportingNote}
+        <p className={`mt-6 max-w-2xl ${styles.guidanceNote}`}>
+          <Info aria-hidden="true" />
+          <span>{gynaecologyCareAreas.supportingNote}</span>
         </p>
       </GynaecologyReveal>
     </section>

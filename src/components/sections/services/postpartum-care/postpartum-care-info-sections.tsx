@@ -11,7 +11,7 @@ export function PostpartumFaq() {
       eyebrow={postpartumFaq.eyebrow}
       heading={postpartumFaq.heading}
       items={postpartumFaq.items}
-      media={postpartumImagery.hero}
+      media={postpartumImagery.faq}
     />
   );
 }

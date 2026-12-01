@@ -47,9 +47,9 @@
   .deliveryRecoveryBackdrop {
     --recovery-art-width: min(52vw, 52rem);
     background-image:
-      linear-gradient(to bottom, transparent calc(var(--recovery-art-width) * 0.35), var(--color-paper) calc(var(--recovery-art-width) * 0.65)),
-      linear-gradient(to right, var(--color-paper) 18%, transparent 66%),
-      url("/images/services/postpartum-individual-recovery-background.webp");
+      linear-gradient(to bottom, transparent calc(var(--recovery-art-width) * 0.3), var(--color-paper) calc(var(--recovery-art-width) * 2 / 3)),
+      linear-gradient(to right, var(--color-paper) 18%, color-mix(in srgb, var(--color-paper) 40%, transparent) 75%),
+      url("/images/web-ready/space.jpg");
     background-position: top right;
     background-repeat: no-repeat;
     background-size: var(--recovery-art-width) 100%, var(--recovery-art-width) 100%, var(--recovery-art-width) auto;

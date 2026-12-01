@@ -1,27 +1,8 @@
-import {
-  Baby,
-  Briefcase,
-  Clock,
-  Droplet,
-  HeartPulse,
-  ShieldCheck,
-  Sparkles,
-  Sprout,
-} from "lucide-react";
+import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import { lactationCovers } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";
-
-const CARE_ICONS = {
-  baby: Baby,
-  heartPulse: HeartPulse,
-  droplet: Droplet,
-  sparkles: Sparkles,
-  shield: ShieldCheck,
-  clock: Clock,
-  briefcase: Briefcase,
-  sprout: Sprout,
-} as const;
 
 /**
  * Section 03 — Areas of Lactation & Breastfeeding Support ("How We Can Help").
@@ -53,39 +34,35 @@ export function LactationCovers() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {lactationCovers.items.map((item) => {
-            const Icon = CARE_ICONS[item.icon];
-            return (
-              <article key={item.number} className={styles.careCard}>
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-9 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
-                    >
-                      <Icon className="size-[1.125rem]" strokeWidth={1.75} />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-7 min-w-10 shrink-0 items-center justify-center rounded-full border border-terracotta-deep/20 bg-paper-dim px-2.5 font-body text-xs leading-none font-bold tabular-nums text-terracotta-deep"
-                    >
-                      {item.number}
-                    </span>
-                  </div>
+          {lactationCovers.items.map((item) => (
+            <article key={item.number} className={styles.careCard}>
+              <div className="relative grid place-items-center">
+                <span
+                  aria-hidden="true"
+                  className="absolute start-0 top-0 inline-grid size-9 place-items-center rounded-full bg-terracotta-deep font-body text-xs font-bold tabular-nums text-white"
+                >
+                  {item.number}
+                </span>
+                <Image
+                  src={`/images/services/lactation-care-${item.number}.webp`}
+                  alt=""
+                  width={144}
+                  height={144}
+                  className="aspect-square w-32 object-contain sm:w-36"
+                />
+              </div>
 
-                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
-                    {item.title}
-                  </h3>
+              <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
+                {item.title}
+              </h3>
 
-                  <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
-                    {item.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+              <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
+                {item.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[var(--color-border)] border-l-4 border-l-terracotta bg-white p-4 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:items-center sm:px-5 sm:py-4">

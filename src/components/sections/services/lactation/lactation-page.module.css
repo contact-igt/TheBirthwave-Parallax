@@ -301,6 +301,11 @@
     transform var(--duration-fast) var(--ease-signature);
 }
 
+.careAreasBackdrop .careCard {
+  justify-content: flex-start;
+  border-radius: 1.5rem;
+}
+
 .coverCardTitle {
   font-size: var(--text-lg);
   line-height: 1.3;

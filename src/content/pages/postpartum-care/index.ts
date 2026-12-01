@@ -28,9 +28,15 @@ export const postpartumImagery = {
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
   },
+  faq: {
+    src: "/images/about/section1/frame_0030_2.90s.jpg",
+    alt: "The Birthwave clinic exterior and front entrance.",
+    placeholderLabel: "The Birthwave clinic entrance",
+    gradient: "var(--color-paper-dim)",
+  },
   pelvicFloor: {
-    src: "/images/clinic/birthwave-antenatal-movement-coaching.png",
-    alt: "Participants practising supported movement at a Birthwave antenatal workshop.",
+    src: "/images/clinic/consultation2.webp",
+    alt: "A Birthwave clinician speaking with visitors across a consultation desk.",
     placeholderLabel: "Pelvic-floor care — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",

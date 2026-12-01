@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { lactationClinicians } from "@/content/pages/lactation";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
+import { CareTeamCard } from "../care-team-card";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";
 
@@ -49,8 +50,8 @@ export function LactationClinician() {
           </div>
 
           <article className="relative overflow-hidden rounded-2xl rounded-tr-[2.75rem] border border-[var(--color-border)] bg-white p-5 shadow-[0_18px_42px_-28px_rgba(36,26,23,0.2)] sm:p-6">
-            <div className="grid items-center gap-6 sm:grid-cols-[12.5rem_1fr] sm:gap-7">
-              <div className="relative z-10 mx-auto w-48 sm:mx-0 sm:w-full">
+            <div className="grid items-center gap-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-7 xl:grid-cols-[16rem_minmax(0,1fr)]">
+              <div className="relative z-10 mx-auto w-full max-w-56 sm:mx-0 sm:max-w-none">
                 <PortraitPlaceholder
                   photo={lead.photo}
                   index={0}
@@ -58,7 +59,7 @@ export function LactationClinician() {
                   corner="tr"
                   accentWash
                   objectPosition="50% 15%"
-                  sizes="(max-width: 639px) 192px, 200px"
+                  sizes="(min-width: 80rem) 16rem, 14rem"
                 />
               </div>
 
@@ -113,72 +114,15 @@ export function LactationClinician() {
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {lactationClinicians.medicalSupport.map((doctor, index) => {
-              const pathwayWords = doctor.pathwayLabel.split(" ");
-              const pathwayLastWord = pathwayWords.pop();
-              const pathwayLeadingText = pathwayWords.join(" ");
-
-              return (
-                <article
-                  key={doctor.id}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-2xl rounded-tr-[2.25rem] border border-[var(--color-border)] bg-white p-5 shadow-[0_14px_34px_-24px_rgba(36,26,23,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-terracotta/55 hover:shadow-[0_18px_38px_-22px_rgba(36,26,23,0.24)] sm:p-6"
-                >
-                  <div className="grid items-start gap-6 sm:grid-cols-[11.5rem_1fr] sm:gap-6">
-                    <div className="relative z-10 mx-auto w-44 sm:mx-0 sm:w-full">
-                      <PortraitPlaceholder
-                        photo={doctor.photo}
-                        index={index + 1}
-                        shape="arch"
-                        corner="tr"
-                        accentWash
-                        objectPosition={doctor.id === "dr-santoshi-nandigam" ? "46% 18%" : "50% 15%"}
-                        sizes="(max-width: 639px) 176px, 184px"
-                      />
-                    </div>
-
-                    <div className="min-w-0">
-                      <span className="flex w-full items-center justify-center rounded-3xl bg-paper-dim px-5 py-2.5 text-center font-body text-[0.6875rem] leading-relaxed font-semibold tracking-[0.05em] text-balance text-terracotta-deep uppercase sm:inline-flex sm:w-auto sm:rounded-full sm:px-4 sm:py-1.5 sm:leading-snug">
-                        {doctor.role}
-                      </span>
-                      <h4 className="mt-3.5 font-display text-xl leading-snug font-semibold text-ink sm:mt-2.5">
-                        {doctor.name}
-                      </h4>
-                      <p className="mt-0.5 font-body text-xs font-medium text-ink-soft">
-                        {doctor.credentials}
-                      </p>
-
-                      <div className="mt-3 space-y-2 border-t border-[var(--color-border)] pt-3 text-sm leading-[1.6] text-ink-soft">
-                        {doctor.bio.map((paragraph) => (
-                          <p key={paragraph}>{paragraph}</p>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-center gap-3 border-t border-[var(--color-border)] pt-4 sm:justify-between">
-                    <Link
-                      href={doctor.profileHref}
-                      className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-3.5 py-2 text-center font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:min-h-9 sm:w-auto"
-                    >
-                      <span>View profile</span>
-                      <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
-                    </Link>
-                    <Link
-                      href={doctor.pathwayHref}
-                      className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-sky/30 bg-[color-mix(in_srgb,var(--color-sky)_8%,var(--color-paper))] px-3 py-2 text-center font-body text-[0.6875rem] leading-snug font-semibold text-sky-deep transition-colors hover:border-sky/55 hover:bg-[color-mix(in_srgb,var(--color-sky)_14%,var(--color-paper))] sm:min-h-9 sm:w-auto sm:px-3.5 sm:text-xs"
-                    >
-                      <span className="min-w-0 text-balance">
-                        {pathwayLeadingText ? `${pathwayLeadingText} ` : ""}
-                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                          <span>{pathwayLastWord}</span>
-                          <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
-                        </span>
-                      </span>
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
+            {lactationClinicians.medicalSupport.map((doctor, index) => (
+              <CareTeamCard
+                key={doctor.id}
+                doctor={doctor}
+                index={index + 1}
+                objectPosition={doctor.id === "dr-santoshi-nandigam" ? undefined : "50% 15%"}
+                largePortrait
+              />
+            ))}
           </div>
         </div>
       </LactationReveal>

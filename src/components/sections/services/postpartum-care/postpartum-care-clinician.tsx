@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getDoctorBySlug } from "@/content/doctors-content";
 import { postpartumClinicians } from "@/content/pages/postpartum-care";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
+import { CareTeamCard } from "../care-team-card";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";
 
@@ -43,17 +43,13 @@ export function PostpartumClinician() {
           </div>
 
           <article className="relative overflow-hidden rounded-2xl rounded-tr-[2.75rem] border border-[var(--color-border)] bg-white p-5 shadow-[0_18px_42px_-28px_rgba(36,26,23,0.2)] sm:p-6">
-            <div className="grid items-center gap-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <div className="grid items-center gap-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6 xl:grid-cols-[16rem_minmax(0,1fr)]">
               {leadDoctor && (
-                <div className="mx-auto w-full max-w-56 sm:mx-0">
+                <div className="mx-auto w-full max-w-64 sm:mx-0">
                   <PortraitPlaceholder
-                    photo={{
-                      ...leadDoctor.photo,
-                      src: "/images/doctors/dr-santoshi-nandigam.jpg",
-                    }}
+                    photo={{ ...leadDoctor.photo, src: "/images/web-ready/founder-clinician-portrait.webp" }}
                     shape="arch"
-                    objectPosition="46% 30%"
-                    sizes="(min-width: 640px) 176px, 224px"
+                    sizes="(min-width: 1280px) 256px, (min-width: 640px) 208px, 256px"
                   />
                 </div>
               )}
@@ -63,18 +59,9 @@ export function PostpartumClinician() {
                   {lead.role}
                 </span>
 
-                <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className={`font-display text-xl font-semibold text-ink sm:text-2xl ${styles.featuredClinicianName}`}>
-                    {lead.name}
-                  </h3>
-                  <Link
-                    href={lead.profileHref}
-                    className="inline-flex items-center gap-1 font-body text-xs font-medium text-terracotta-deep underline underline-offset-4 hover:text-ink"
-                  >
-                    <span>View profile</span>
-                    <ArrowRight aria-hidden="true" className="size-3" />
-                  </Link>
-                </div>
+                <h3 className={`mt-2.5 font-display text-xl font-semibold text-ink sm:text-2xl ${styles.featuredClinicianName}`}>
+                  {lead.name}
+                </h3>
 
                 <p className="mt-1 font-body text-xs font-medium text-ink-soft">
                   {lead.credentials}
@@ -91,90 +78,57 @@ export function PostpartumClinician() {
                     <span>{lead.cta.label}</span>
                     <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
                   </Link>
+                  <Link
+                    href={lead.profileHref}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-4 py-2.5 font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:w-auto"
+                  >
+                    <span>View profile</span>
+                    <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
+                  </Link>
                 </div>
               </div>
             </div>
           </article>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
-          {postpartumClinicians.teamMembers.map((member) => {
-            const doctor = getDoctorBySlug(member.id);
-            const useWiderCrop = member.id === "deepa";
-            const objectPosition = {
-              "dr-adithi-nair": "50% 0%",
-              "sheethal-sathya": "50% 48%",
-              deepa: "50% 22%",
-              "dr-deepika-sivathanu": doctor?.photoPosition ?? "50% 20%",
-            }[member.id];
-            const sizes = "(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw";
+        <div className="mt-10">
+          <div className="flex items-center gap-3">
+            <h3 className="font-body text-xs leading-[1.4] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+              Your postpartum support team
+            </h3>
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--color-border)]" />
+          </div>
 
-            return (
-              <article key={member.id} className="flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-sm focus-within:border-terracotta/55 hover:border-terracotta/55">
-                {doctor?.photo.src && (
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-paper-dim">
-                    {useWiderCrop && (
-                      <Image
-                        src={doctor.photo.src}
-                        alt=""
-                        fill
-                        sizes={sizes}
-                        className="scale-110 object-cover object-top blur-xl"
-                      />
-                    )}
-                    <div className={useWiderCrop ? "absolute inset-y-0 inset-x-[10%]" : "absolute inset-0"}>
-                      <Image
-                        src={doctor.photo.src}
-                        alt=""
-                        fill
-                        sizes={sizes}
-                        className="object-cover"
-                        style={{ objectPosition }}
-                      />
-                    </div>
-                  </div>
-                )}
-                <div className="flex flex-col p-4 sm:p-5">
-                  <header>
-                    <p className="font-body text-[0.6875rem] font-semibold leading-snug tracking-[0.06em] text-terracotta-deep uppercase">
-                      {member.role}
-                    </p>
-                    <h3 className="mt-1.5 text-card-title text-balance">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 font-body text-xs leading-snug text-pretty text-ink-soft">
-                      {member.credentials}
-                    </p>
-                  </header>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            {postpartumClinicians.teamMembers.map((member, index) => {
+              const doctor = getDoctorBySlug(member.id);
+              const portraitSrc = {
+                "dr-adithi-nair": undefined,
+                "dr-deepika-sivathanu": "/images/doctors/dr-deepika-sivathanu.jpg",
+                "sheethal-sathya": "/images/doctors/sheethal-sathya-clinic.webp",
+                deepa: undefined,
+              }[member.id];
+              const photo = doctor && portraitSrc
+                ? { ...doctor.photo, src: portraitSrc }
+                : doctor?.photo;
+              const objectPosition = {
+                "dr-adithi-nair": "50% 0%",
+                "sheethal-sathya": undefined,
+                deepa: "50% 22%",
+                "dr-deepika-sivathanu": "50% 15%",
+              }[member.id];
 
-                  <div className="mt-3 space-y-1.5 border-t border-[var(--color-border)] pt-3 text-sm leading-[1.55] text-ink-soft sm:mt-3.5 sm:leading-relaxed">
-                    {member.bio.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                  {"pathwayHref" in member && member.pathwayHref ? (
-                    <Link
-                      href={member.pathwayHref}
-                      className="inline-flex min-h-8 items-center gap-1 font-body text-[0.75rem] font-semibold text-terracotta-deep underline-offset-4 hover:underline"
-                    >
-                      <span>{member.pathwayLabel}</span>
-                      <ArrowUpRight aria-hidden="true" className="size-3" />
-                    </Link>
-                  ) : null}
-                  <footer className="pt-4">
-                    <Link
-                      href={member.profileHref}
-                      aria-label={`View profile for ${member.name}`}
-                      className="inline-flex min-h-10 items-center gap-2 rounded-full bg-paper-dim px-3.5 py-2 font-body text-xs font-semibold text-terracotta-deep hover:bg-terracotta/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-deep"
-                    >
-                      <span>View profile</span>
-                      <ArrowRight aria-hidden="true" className="size-3" />
-                    </Link>
-                  </footer>
-                </div>
-              </article>
-            );
-          })}
+              return (
+                <CareTeamCard
+                  key={member.id}
+                  doctor={{ ...member, photo }}
+                  index={index + 1}
+                  objectPosition={objectPosition}
+                  largePortrait
+                />
+              );
+            })}
+          </div>
         </div>
       </PostpartumReveal>
     </section>

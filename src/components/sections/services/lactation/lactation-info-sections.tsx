@@ -11,7 +11,7 @@ export function LactationFaq() {
       eyebrow={lactationFaq.eyebrow}
       heading={lactationFaq.heading}
       items={lactationFaq.items}
-      media={lactationImagery.faq}
+      media={{ ...lactationImagery.faq, unoptimized: true }}
     />
   );
 }

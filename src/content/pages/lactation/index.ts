@@ -22,12 +22,12 @@ export const lactationImagery = {
     objectPosition: "50% 45%",
   },
   understanding: {
-    src: "/images/services/lactation-early-feeding-journey.jpg",
-    alt: "Mother in soft cream loungewear comfortably cradling and nursing her newborn in a calm, sunlit room.",
+    src: "/images/services/lactation-hospital-mother-newborn.jpg",
+    alt: "A mother holds her newborn while resting in a hospital bed.",
     placeholderLabel: "Early feeding journey — placeholder",
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
-    objectPosition: "50% 35%",
+    objectPosition: "50% 50%",
   },
   latching: {
     src: "/images/web-ready/exp04665.jpg",
@@ -543,7 +543,7 @@ export const lactationClinicians = {
         "Maternal recovery, breast-health concerns and other postpartum medical needs may require obstetric or gynaecological assessment.",
       ],
       photo: {
-        src: "/images/doctors/dr-santoshi-nandigam.jpg",
+        src: "/images/web-ready/founder-clinician-portrait.webp",
         alt: "Portrait of Dr. Santoshi Nandigam",
         placeholderLabel: "Dr. Santoshi Nandigam",
       },

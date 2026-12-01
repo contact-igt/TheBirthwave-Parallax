@@ -5,6 +5,7 @@ import {
   Droplet,
   FileText,
   HeartPulse,
+  Info,
   ShieldCheck,
   Sparkles,
   Stethoscope,
@@ -84,8 +85,9 @@ export function GynaecologyWho() {
               })}
             </ul>
 
-            <p className="mt-4 border-l-2 border-terracotta pl-3.5 text-xs leading-[1.6] text-ink-soft sm:text-sm">
-              {gynaecologyWho.reassurance}
+            <p className={`mt-4 ${styles.guidanceNote}`}>
+              <Info aria-hidden="true" />
+              <span>{gynaecologyWho.reassurance}</span>
             </p>
           </div>
 
