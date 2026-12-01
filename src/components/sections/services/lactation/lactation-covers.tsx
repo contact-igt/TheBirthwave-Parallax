@@ -1,42 +1,93 @@
-﻿import { lactationCovers } from "@/content/pages/lactation";
-import { LactationImage } from "./lactation-image";
+import {
+  Baby,
+  Briefcase,
+  Clock,
+  Droplet,
+  HeartPulse,
+  ShieldCheck,
+  Sparkles,
+  Sprout,
+} from "lucide-react";
+import { lactationCovers } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
+import styles from "./lactation-page.module.css";
+
+const CARE_ICONS = {
+  baby: Baby,
+  heartPulse: HeartPulse,
+  droplet: Droplet,
+  sparkles: Sparkles,
+  shield: ShieldCheck,
+  clock: Clock,
+  briefcase: Briefcase,
+  sprout: Sprout,
+} as const;
 
 /**
- * Section 3 — What We Can Talk Through. Carries the `what-we-cover` id the
- * hero's own secondary link targets. Image beside a stacked four-step
- * numbered list, matching `vaginismus-covers.tsx`'s own numbered-steps
- * composition. Step 04 explicitly leaves the next step to the care team's
- * own explanation — never an automatic assessment.
+ * Section 03 — Areas of Lactation & Breastfeeding Support ("How We Can Help").
  */
 export function LactationCovers() {
   return (
-    <section id="what-we-cover" aria-labelledby="lactation-covers-heading" className="relative isolate scroll-mt-[var(--header-height)] bg-paper section-pad">
+    <section
+      id="lactation-covers"
+      aria-labelledby="lactation-covers-heading"
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-[var(--lac-band-alt)] ${styles.sectionCompact}`}
+    >
       <LactationReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <LactationImage imageKey="feeding-support" corner="bl" aspect="aspect-[4/3]" />
-
-          <div className="max-w-xl">
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
+          <div>
             <p className="eyebrow">{lactationCovers.eyebrow}</p>
-            <h2 id="lactation-covers-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
+            <h2
+              id="lactation-covers-heading"
+              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.6rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
               {lactationCovers.heading}
             </h2>
+          </div>
 
-            <div className="mt-8 flex flex-col">
-              {lactationCovers.steps.map((step) => (
-                <div key={step.number} className="flex gap-4 border-t border-[var(--color-border)] py-6 first:border-t-0 first:pt-2">
-                  <span className="mt-0.5 font-body text-sm text-terracotta-deep">{step.number}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm text-ink-soft">{lactationCovers.note}</p>
+          <div className="max-w-xl space-y-1.5 text-sm leading-[1.65] text-ink-soft sm:text-[0.9375rem] lg:justify-self-end">
+            {lactationCovers.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {lactationCovers.items.map((item) => {
+            const Icon = CARE_ICONS[item.icon];
+            return (
+              <article key={item.number} className={styles.careCard}>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+                    >
+                      <Icon className="size-4" strokeWidth={1.75} />
+                    </span>
+                    <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-ink-soft/75">
+                      {item.number}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3.5 font-display text-[1.0625rem] leading-snug font-semibold text-ink">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-2 space-y-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                    {item.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <p className="mt-6 border-l-2 border-terracotta pl-3.5 text-xs leading-[1.6] font-medium text-ink-soft sm:text-sm">
+          {lactationCovers.closingNote}
+        </p>
       </LactationReveal>
     </section>
   );

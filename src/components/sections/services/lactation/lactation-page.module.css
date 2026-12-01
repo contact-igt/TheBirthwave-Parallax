@@ -1,0 +1,141 @@
+.page {
+  /* Derived strictly from The Birthwave Brand Guideline primary ramps:
+     #CA9585 (terracotta), #5DAEDB (sky), #F88379 (coral) + tokens.css neutrals */
+  --lac-surface: #ffffff;
+  --lac-band-alt: color-mix(in srgb, var(--color-paper-dim) 46%, var(--color-paper));
+  --lac-band-sky: color-mix(in srgb, var(--color-sky) 9%, var(--color-paper));
+  --lac-band-coral: color-mix(in srgb, var(--color-coral) 8%, var(--color-paper));
+  --lac-border: color-mix(in srgb, var(--color-ink) 11%, transparent);
+  --lac-border-strong: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --lac-shadow: 0 14px 32px -24px rgba(36, 26, 23, 0.2);
+}
+
+.sectionCompact {
+  padding-block: clamp(2.75rem, 2.2rem + 2.6vw, 4.5rem);
+}
+
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    var(--color-paper) 0%,
+    color-mix(in srgb, var(--color-paper-dim) 50%, var(--color-paper)) 100%
+  );
+  padding-top: calc(var(--header-height) + clamp(1.5rem, 2.5vw, 2.5rem));
+  padding-bottom: clamp(2.75rem, 4vw, 4.25rem);
+}
+
+.heroVisual {
+  border-top-left-radius: clamp(4rem, 7vw, 7rem);
+  border-top-right-radius: var(--radius-md);
+  border-bottom-left-radius: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom-right-radius: var(--radius-md);
+  border: 1px solid var(--lac-border);
+  box-shadow: var(--lac-shadow);
+}
+
+.archVertical {
+  border-top-left-radius: clamp(3rem, 5vw, 4.75rem);
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-right-radius: clamp(2rem, 3.5vw, 3.5rem);
+  border-bottom-left-radius: var(--radius-sm);
+  border: 1px solid var(--lac-border);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-terracotta-deep);
+  color: var(--color-paper);
+  padding: 0.625rem 1.375rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.primaryBtn:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.primaryBtn:active {
+  transform: translateY(1px);
+}
+
+.primaryBtn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--lac-border-strong);
+  background-color: rgba(255, 255, 255, 0.78);
+  color: var(--color-ink);
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--color-terracotta-deep);
+  background-color: var(--lac-surface);
+}
+
+.secondaryBtn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.careCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid var(--lac-border);
+  background-color: var(--lac-surface);
+  padding: 1.25rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.careCard:hover {
+  border-color: color-mix(in srgb, var(--color-terracotta) 65%, transparent);
+  box-shadow: 0 12px 26px -20px rgba(36, 26, 23, 0.22);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careCard,
+  .primaryBtn,
+  .secondaryBtn {
+    transition: none;
+  }
+  .careCard:hover {
+    transform: none;
+  }
+}

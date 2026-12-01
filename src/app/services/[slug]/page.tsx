@@ -27,6 +27,9 @@ import {
 } from "@/lib/structured-data";
 import { fertilityFaq } from "@/content/pages/fertility-preconception";
 import { gynaecologyFaq } from "@/content/pages/gynaecology";
+import { lactationFaq } from "@/content/pages/lactation";
+import { nutritionFaq } from "@/content/pages/nutrition-emotional-wellbeing";
+import { postpartumFaq } from "@/content/pages/postpartum-care";
 import { vaginismusFaq } from "@/content/pages/vaginismus";
 import { pregnancyLandingFaq } from "@/content/pregnancy-antenatal-landing-content";
 import { birthPrepFaq } from "@/content/birth-preparation-landing-content";
@@ -94,6 +97,9 @@ function getServiceDescription(service: (typeof services)[number]): string {
 
 const SERVICE_FAQ_ITEMS: Record<string, ReadonlyArray<{ question: string; answer: string }>> = {
   gynaecology: gynaecologyFaq.items,
+  "nutrition-emotional-wellbeing": nutritionFaq.items,
+  "postpartum-care": postpartumFaq.items,
+  lactation: lactationFaq.items,
   "fertility-preconception": fertilityFaq.items,
   vaginismus: vaginismusFaq.items,
   "pregnancy-antenatal-care": pregnancyLandingFaq.items,

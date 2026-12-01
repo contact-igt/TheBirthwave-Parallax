@@ -1,46 +1,74 @@
-﻿import { nutritionFirstConsultation } from "@/content/pages/nutrition-emotional-wellbeing";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { nutritionFirstConsultation } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionImage } from "./nutrition-emotional-wellbeing-image";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
-import { Button } from "@/components/ui/button";
+import styles from "./nutrition-page.module.css";
 
 /**
- * Section 5 — Your First Conversation. Image beside three steps kept in
- * normal document flow, matching `lactation-first-consultation.tsx`/
- * `postpartum-care-first-consultation.tsx`. No meal plan, counselling,
- * therapy, diagnosis, supplement or test is promised — `note` states
- * plainly that none of those is automatic.
+ * Section 09 — What to Expect From a Consultation ("Your First Step").
  */
 export function NutritionFirstConsultation() {
   return (
-    <section id="nutrition-first-consultation" aria-labelledby="nutrition-first-consultation-heading" className="relative isolate bg-paper section-pad">
+    <section
+      id="nutrition-first-consultation"
+      aria-labelledby="nutrition-first-consultation-heading"
+      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--nutr-band-alt)] ${styles.sectionCompact}`}
+    >
       <NutritionReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <NutritionImage imageKey="first-consultation" corner="tl" aspect="aspect-[4/3]" className="order-2 lg:order-1" />
+        <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-12">
+          <div className="flex flex-col gap-5">
+            <NutritionImage
+              imageKey="firstStep"
+              corner="tl"
+              aspect="aspect-[16/11]"
+              sizes="(max-width: 1023px) 92vw, 440px"
+            />
 
-          <div className="order-1 max-w-xl lg:order-2">
+            <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+              <h3 className="font-display text-base font-semibold text-ink">
+                {nutritionFirstConsultation.reassuranceTitle}
+              </h3>
+              <p className="mt-2 text-sm leading-[1.6] text-ink-soft">
+                {nutritionFirstConsultation.reassuranceBody}
+              </p>
+            </div>
+          </div>
+
+          <div className="max-w-2xl">
             <p className="eyebrow">{nutritionFirstConsultation.eyebrow}</p>
-            <h2 id="nutrition-first-consultation-heading" className="mt-4 max-w-xl text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
+            <h2
+              id="nutrition-first-consultation-heading"
+              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.55rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
               {nutritionFirstConsultation.heading}
             </h2>
-            <p className="mt-4 max-w-[50ch] text-base leading-[var(--leading-relaxed)] text-ink-soft">{nutritionFirstConsultation.intro}</p>
 
-            <div className="mt-10 grid gap-8 sm:grid-cols-3">
-              {nutritionFirstConsultation.steps.map((step) => (
-                <div key={step.number} className="border-t border-[var(--color-border)] pt-5">
-                  <span className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
-                    {step.number} — {step.title}
-                  </span>
-                  <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-                </div>
+            <div className="mt-3 space-y-2 text-sm leading-[1.65] text-ink-soft sm:text-[0.9375rem]">
+              {nutritionFirstConsultation.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <p className="mt-8 max-w-2xl border-l-2 border-terracotta pl-4 text-sm text-ink-soft">{nutritionFirstConsultation.note}</p>
+            <ol className="mt-6 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+              {nutritionFirstConsultation.steps.map((step) => (
+                <li key={step.number} className="grid gap-1.5 py-3.5 sm:grid-cols-[4.75rem_1fr] sm:gap-3">
+                  <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase sm:pt-1">
+                    Step {step.number}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-ink">{step.title}</h3>
+                    <p className="mt-1 text-sm leading-[1.58] text-ink-soft">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
 
-            <div className="mt-10">
-              <Button href={nutritionFirstConsultation.cta.href} variant="primary">
-                {nutritionFirstConsultation.cta.label}
-              </Button>
+            <div className="mt-6">
+              <Link href={nutritionFirstConsultation.cta.href} className={styles.primaryBtn}>
+                <span>{nutritionFirstConsultation.cta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5" />
+              </Link>
             </div>
           </div>
         </div>

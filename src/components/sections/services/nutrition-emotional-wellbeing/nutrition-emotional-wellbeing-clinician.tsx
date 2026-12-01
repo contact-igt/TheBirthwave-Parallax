@@ -1,77 +1,101 @@
-﻿import { nutritionClinician } from "@/content/pages/nutrition-emotional-wellbeing";
-import { getDoctorBySlug, doctors } from "@/content/doctors-content";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { nutritionClinicians } from "@/content/pages/nutrition-emotional-wellbeing";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
-import { Button } from "@/components/ui/button";
-import { CtaLink } from "@/components/ui/cta-link";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
+import styles from "./nutrition-page.module.css";
 
 /**
- * Section 6 — The People Behind Your Care. `doctors-content.ts` maps
- * exactly TWO confirmed team members to this slug via their own
- * `relatedCareSlugs` — Deepa (M.Sc Psychology, "Emotional Well-being
- * Support") and Sherene ("Nutritionist", no further credentials
- * confirmed) — so, matching `postpartum-care-clinician.tsx`'s own
- * two-profile precedent, this section shows both side by side rather than
- * picking one. Each profile's name, credentials, role and portrait status
- * are read directly from that single source of truth, so this section can
- * never drift from the confirmed roster or invent a psychologist,
- * therapist, counsellor, clinical psychologist or dietitian title for
- * either of them. Two profiles, shown as a restrained two-column split
- * (one column on mobile) — not a card grid — matching this page's own "no
- * card-heavy SaaS UI" constraint.
+ * Section 08 — Meet the People Behind Your Care ("The Birthwave Care Team").
+ * Compact 3-member care team grid using built portrait placeholders.
  */
 export function NutritionClinician() {
-  const profiles = nutritionClinician.doctorSlugs
-    .map((slug) => getDoctorBySlug(slug))
-    .filter((doctor): doctor is NonNullable<typeof doctor> => Boolean(doctor));
-
-  if (profiles.length === 0) return null;
-
   return (
-    <section id="nutrition-clinician" aria-labelledby="nutrition-clinician-heading" className="relative isolate border-t border-[var(--color-border)] bg-paper section-pad">
+    <section
+      id="nutrition-clinician"
+      aria-labelledby="nutrition-clinician-heading"
+      className={`relative isolate border-t border-[var(--color-border)] bg-gradient-to-b from-paper-dim/55 via-paper to-paper-dim/35 ${styles.sectionCompact}`}
+    >
       <NutritionReveal className="container-birthwave">
-        <p className="eyebrow">{nutritionClinician.eyebrow}</p>
-        <h2 id="nutrition-clinician-heading" className="mt-4 max-w-xl text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
-          {nutritionClinician.heading.split("\n").map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-px w-6 bg-terracotta" />
+              <p className="eyebrow">{nutritionClinicians.eyebrow}</p>
+            </div>
+            <h2
+              id="nutrition-clinician-heading"
+              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.5rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
+              {nutritionClinicians.heading}
+            </h2>
+          </div>
 
-        <div className="mt-12 grid gap-12 sm:grid-cols-2 lg:gap-16">
-          {profiles.map((doctor) => {
-            const doctorIndex = doctors.findIndex((d) => d.slug === doctor.slug);
-            const customBio =
-              doctor.slug === "deepa" || doctor.slug === "sherene"
-                ? nutritionClinician.customDescriptions[doctor.slug as keyof typeof nutritionClinician.customDescriptions]
-                : doctor.bio;
+          <Link href={nutritionClinicians.cta.href} className={styles.secondaryBtn}>
+            <span>{nutritionClinicians.cta.label}</span>
+            <ArrowRight aria-hidden="true" className="size-3.5" />
+          </Link>
+        </div>
 
-            return (
-              <div key={doctor.slug} className="flex flex-col gap-6 border-t border-[var(--color-border)] pt-8 sm:flex-row sm:items-start">
-                <PortraitPlaceholder photo={doctor.photo} index={doctorIndex} className="w-full max-w-[180px] shrink-0" />
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {nutritionClinicians.clinicians.map((clinician, index) => (
+            <article
+              key={clinician.id}
+              className="relative flex flex-col justify-between overflow-hidden rounded-2xl rounded-tr-[2.25rem] border border-[var(--color-border)] bg-white p-5 shadow-[0_14px_34px_-26px_rgba(36,26,23,0.2)]"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-terracotta via-coral/75 to-sky/75"
+              />
 
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">{doctor.name}</h3>
-                  {doctor.credentials ? <p className="mt-1 text-sm text-ink-soft">{doctor.credentials}</p> : null}
-                  <p className="mt-1 text-sm text-ink-soft">{doctor.role}</p>
+              <div>
+                <div className="flex items-start gap-4">
+                  <div className="w-24 shrink-0">
+                    <PortraitPlaceholder
+                      photo={clinician.photo}
+                      index={index}
+                      shape="arch"
+                      corner="tr"
+                      sizes="(max-width: 639px) 96px, 96px"
+                    />
+                  </div>
 
-                  {customBio ? <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{customBio}</p> : null}
-
-                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <CtaLink href={`/doctors/${doctor.slug}`}>{nutritionClinician.profileLabel}</CtaLink>
+                  <div className="min-w-0 pt-0.5">
+                    <span className="inline-flex items-center rounded-full bg-terracotta/15 px-2.5 py-0.5 font-body text-[0.65rem] font-semibold tracking-[0.05em] text-terracotta-deep uppercase">
+                      {clinician.role}
+                    </span>
+                    <h3 className="mt-2 font-display text-lg leading-snug font-semibold text-ink">
+                      {clinician.name}
+                    </h3>
+                    <p className="mt-0.5 font-body text-xs font-medium text-ink-soft">
+                      {clinician.credentials}
+                    </p>
                   </div>
                 </div>
+
+                <div className="mt-4 space-y-2 border-t border-[var(--color-border)] pt-3.5 text-[0.8125rem] leading-[1.6] text-ink-soft">
+                  {clinician.bio.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
-            );
-          })}
+
+              <div className="mt-4 border-t border-[var(--color-border)] pt-3">
+                <Link
+                  href={clinician.profileHref}
+                  className="inline-flex items-center gap-1.5 font-body text-xs font-semibold text-terracotta-deep underline underline-offset-4 hover:text-ink"
+                >
+                  <span>View profile</span>
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
 
-        <div className="mt-10">
-          <Button href={nutritionClinician.bookHref} variant="primary">
-            {nutritionClinician.bookLabel}
-          </Button>
-        </div>
+        <p className="mt-5 text-xs leading-relaxed text-ink-soft">
+          {nutritionClinicians.note}
+        </p>
       </NutritionReveal>
     </section>
   );
