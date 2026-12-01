@@ -54,7 +54,7 @@ export type VbacImageKey = keyof typeof vbacImagery;
 
 export const vbacHero = {
   eyebrow: "BIRTH AFTER CAESAREAN",
-  heading: "Had a C-section before? Let's talk about your birth options this time.",
+  heading: ["Had a C-section before?", "Let's talk", "about your birth options this time."] as const,
   supportingLine: "A previous caesarean doesn't always mean your next birth must be the same.",
   body: [
     "VBAC (Vaginal Birth After Caesarean) may be an option for some women who have previously had a C-section.",

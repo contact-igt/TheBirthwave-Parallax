@@ -11,7 +11,7 @@ export function GynaecologyHormonalHealth() {
     <section
       id="gynaecology-hormonal-health"
       aria-labelledby="gynaecology-hormonal-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.hormonalBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
@@ -48,17 +48,17 @@ export function GynaecologyHormonalHealth() {
           </div>
 
           <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
-            <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 className={`font-display font-semibold text-ink ${styles.consultationCardTitle}`}>
               {gynaecologyHormonalHealth.exploreHeading}
             </h3>
 
-            <ol className="mt-4 divide-y divide-[var(--color-border)]">
+            <ol role="list" className="mt-4 divide-y divide-[var(--color-border)]">
               {gynaecologyHormonalHealth.exploreItems.map((item) => (
                 <li
                   key={item.number}
-                  className="grid gap-1.5 py-3.5 first:pt-1 last:pb-1 sm:grid-cols-[2.5rem_1fr] sm:gap-3"
+                  className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 py-3.5 first:pt-1 last:pb-1 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-4"
                 >
-                  <span className="font-body text-xs font-semibold tracking-wider text-terracotta-deep sm:pt-1">
+                  <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-paper-dim font-body text-xs font-semibold tabular-nums text-terracotta-deep sm:size-9">
                     {item.number}
                   </span>
                   <div>

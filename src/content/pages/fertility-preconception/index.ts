@@ -34,7 +34,7 @@ export type FertilityImageKey = keyof typeof fertilityImagery;
 
 export const fertilityHero = {
   eyebrow: "FERTILITY & PRECONCEPTION",
-  heading: "Planning a pregnancy?",
+  heading: ["Planning", "a pregnancy?"] as const,
   supportingLine: "Start with your health. Prepare with clarity, not guesswork.",
   body: [
     "Whether you're preparing for pregnancy, have questions about your fertility or have been trying to conceive, understanding your reproductive health is an important first step.",

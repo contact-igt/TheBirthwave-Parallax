@@ -1,4 +1,4 @@
-import { AlertTriangle, PhoneCall } from "lucide-react";
+import { AlertTriangle, CircleAlert, PhoneCall } from "lucide-react";
 import { postpartumSafety } from "@/content/pages/postpartum-care";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";
@@ -11,7 +11,7 @@ export function PostpartumSafety() {
     <section
       id="postpartum-safety"
       aria-labelledby="postpartum-safety-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--pp-band-coral)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.safetyBackdrop}`}
     >
       <PostpartumReveal className="container-birthwave">
         <div className="max-w-2xl">
@@ -27,16 +27,16 @@ export function PostpartumSafety() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <article className="rounded-2xl border border-coral/45 bg-white p-5 sm:p-6">
-            <div className="flex items-center gap-2.5">
+        <div className="mt-8 flex flex-col gap-5 lg:grid lg:grid-cols-2">
+          <article className="min-w-0 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-coral/15 text-terracotta-deep"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-coral/15 text-terracotta-deep sm:size-12"
               >
-                <AlertTriangle className="size-4" strokeWidth={1.75} />
+                <AlertTriangle className="size-6 sm:size-7" strokeWidth={1.75} />
               </span>
-              <h3 className="font-display text-lg font-semibold text-ink">
+              <h3 className={styles.safetyCardTitle}>
                 {postpartumSafety.emergencyHeading}
               </h3>
             </div>
@@ -54,15 +54,15 @@ export function PostpartumSafety() {
             </ul>
           </article>
 
-          <article className="rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
-            <div className="flex items-center gap-2.5">
+          <article className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep sm:size-12"
               >
-                <PhoneCall className="size-4" strokeWidth={1.75} />
+                <PhoneCall className="size-6 sm:size-7" strokeWidth={1.75} />
               </span>
-              <h3 className="font-display text-lg font-semibold text-ink">
+              <h3 className={styles.safetyCardTitle}>
                 {postpartumSafety.promptHeading}
               </h3>
             </div>
@@ -81,11 +81,24 @@ export function PostpartumSafety() {
           </article>
         </div>
 
-        <div className="mt-5 grid gap-2 border-l-2 border-coral pl-4 text-xs leading-[1.6] text-ink-soft sm:text-sm">
-          {postpartumSafety.notes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
-        </div>
+        <aside
+          aria-labelledby="postpartum-safety-notes-heading"
+          className="mt-5 flex flex-col gap-4 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6"
+        >
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-coral/15 text-terracotta-deep sm:size-12">
+              <CircleAlert className="size-6 sm:size-7" strokeWidth={1.75} />
+            </span>
+            <h3 id="postpartum-safety-notes-heading" className={styles.safetyCardTitle}>
+              Important safety notes
+            </h3>
+          </div>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-[1.65] text-ink-soft marker:text-terracotta-deep sm:text-base">
+            {postpartumSafety.notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </aside>
       </PostpartumReveal>
     </section>
   );

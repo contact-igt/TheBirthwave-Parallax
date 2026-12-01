@@ -62,7 +62,7 @@ export function GynaecologyImage({
         src={image.src}
         alt={image.alt}
         fill
-        priority={priority}
+        fetchPriority={priority ? "high" : undefined}
         sizes={sizes}
         loading={priority ? "eager" : "lazy"}
         className="object-cover"

@@ -33,7 +33,7 @@ export function GynaecologyCovers() {
     <section
       id="gynaecology-care-areas"
       aria-labelledby="gynaecology-care-areas-heading"
-      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-[var(--gyn-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.careAreasBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
@@ -64,16 +64,19 @@ export function GynaecologyCovers() {
                     >
                       <Icon className="size-4" strokeWidth={1.75} />
                     </span>
-                    <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-ink-soft/75">
+                    <span
+                      aria-hidden="true"
+                      className="inline-grid h-7 min-w-10 shrink-0 place-items-center rounded-full border border-terracotta/30 bg-paper-dim px-2 font-body text-xs leading-none font-semibold tracking-wide text-terracotta-deep tabular-nums"
+                    >
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 font-display text-[1.0625rem] leading-snug font-semibold text-ink">
+                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.careCardTitle}`}>
                     {item.title}
                   </h3>
 
-                  <div className="mt-2 space-y-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                  <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-ink-soft">
                     {item.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}

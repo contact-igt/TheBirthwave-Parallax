@@ -31,7 +31,7 @@ export function LactationCovers() {
     <section
       id="lactation-covers"
       aria-labelledby="lactation-covers-heading"
-      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-[var(--lac-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.careAreasBackdrop}`}
     >
       <LactationReveal className="container-birthwave">
         <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
@@ -39,7 +39,7 @@ export function LactationCovers() {
             <p className="eyebrow">{lactationCovers.eyebrow}</p>
             <h2
               id="lactation-covers-heading"
-              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.6rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+              className="mt-3 font-display leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
             >
               {lactationCovers.heading}
             </h2>
@@ -61,20 +61,23 @@ export function LactationCovers() {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       aria-hidden="true"
-                      className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+                      className="flex size-9 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
                     >
-                      <Icon className="size-4" strokeWidth={1.75} />
+                      <Icon className="size-[1.125rem]" strokeWidth={1.75} />
                     </span>
-                    <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-ink-soft/75">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-7 min-w-10 shrink-0 items-center justify-center rounded-full border border-terracotta-deep/20 bg-paper-dim px-2.5 font-body text-xs leading-none font-bold tabular-nums text-terracotta-deep"
+                    >
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 font-display text-[1.0625rem] leading-snug font-semibold text-ink">
+                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
                     {item.title}
                   </h3>
 
-                  <div className="mt-2 space-y-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                  <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
                     {item.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -85,9 +88,17 @@ export function LactationCovers() {
           })}
         </div>
 
-        <p className="mt-6 border-l-2 border-terracotta pl-3.5 text-xs leading-[1.6] font-medium text-ink-soft sm:text-sm">
-          {lactationCovers.closingNote}
-        </p>
+        <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[var(--color-border)] border-l-4 border-l-terracotta bg-white p-4 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:items-center sm:px-5 sm:py-4">
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+          >
+            <ShieldCheck className="size-[1.125rem]" strokeWidth={1.75} />
+          </span>
+          <p className="max-w-none font-body text-sm leading-[1.6] font-medium text-ink sm:text-[0.9375rem]">
+            {lactationCovers.closingNote}
+          </p>
+        </div>
       </LactationReveal>
     </section>
   );

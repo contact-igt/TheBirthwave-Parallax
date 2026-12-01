@@ -14,7 +14,7 @@ export function GynaecologyPractical() {
     <section
       id="gynaecology-visit"
       aria-labelledby="gynaecology-visit-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--gyn-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.visitBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
@@ -104,6 +104,7 @@ export function GynaecologyFaq() {
       eyebrow={gynaecologyFaq.eyebrow}
       heading={gynaecologyFaq.heading}
       items={gynaecologyFaq.items}
+      media={gynaecologyFaq.media}
     />
   );
 }

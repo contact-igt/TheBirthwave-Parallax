@@ -12,7 +12,7 @@ export function PostpartumRecovery() {
     <section
       id="postpartum-recovery"
       aria-labelledby="postpartum-recovery-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact} ${styles.deliveryRecoveryBackdrop}`}
     >
       <PostpartumReveal className="container-birthwave">
         <div className="max-w-2xl">
@@ -82,9 +82,12 @@ export function PostpartumRecovery() {
             </div>
           </div>
 
-          <Link href={postpartumDeliveryRecovery.cta.href} className={styles.primaryBtn}>
+          <Link
+            href={postpartumDeliveryRecovery.cta.href}
+            className={`${styles.primaryBtn} w-full text-center sm:w-auto`}
+          >
             <span>{postpartumDeliveryRecovery.cta.label}</span>
-            <ArrowRight aria-hidden="true" className="size-3.5" />
+            <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
           </Link>
         </div>
       </PostpartumReveal>

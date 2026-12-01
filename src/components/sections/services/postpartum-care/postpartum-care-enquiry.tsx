@@ -47,17 +47,17 @@ export function PostpartumEnquiry() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={postpartumEnquiry.primaryCta.href} className={styles.primaryBtn}>
+                  <Link href={postpartumEnquiry.primaryCta.href} className={`${styles.primaryBtn} w-full text-center sm:w-auto`}>
                     <span>{postpartumEnquiry.primaryCta.label}</span>
-                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                    <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
                   </Link>
                   <a
                     href={postpartumEnquiry.secondaryCta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.secondaryBtn}
+                    className={`${styles.secondaryBtn} w-full text-center sm:w-auto`}
                   >
-                    <MessageCircle aria-hidden="true" className="size-3.5" />
+                    <MessageCircle aria-hidden="true" className="size-3.5 shrink-0" />
                     <span>{postpartumEnquiry.secondaryCta.label}</span>
                   </a>
                 </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { postpartumFirstConsultation } from "@/content/pages/postpartum-care";
+import { ConsultationSteps } from "../shared/consultation-steps";
 import { PostpartumImage } from "./postpartum-care-image";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";
@@ -13,7 +14,7 @@ export function PostpartumFirstConsultation() {
     <section
       id="postpartum-first-consultation"
       aria-labelledby="postpartum-first-consultation-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--pp-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.firstConsultationBackdrop}`}
     >
       <PostpartumReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-12">
@@ -22,11 +23,11 @@ export function PostpartumFirstConsultation() {
               imageKey="firstConsultation"
               corner="tl"
               aspect="aspect-[16/11]"
-              sizes="(max-width: 1023px) 92vw, 440px"
+              sizes="(max-width: 1023px) 92vw, 40vw"
             />
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5">
-              <h3 className="font-display text-base font-semibold text-ink">
+              <h3 className="text-card-title">
                 {postpartumFirstConsultation.bringTitle}
               </h3>
               <ul className="mt-3 space-y-2">
@@ -61,24 +62,12 @@ export function PostpartumFirstConsultation() {
               {postpartumFirstConsultation.intro}
             </p>
 
-            <ol className="mt-6 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {postpartumFirstConsultation.steps.map((step) => (
-                <li key={step.number} className="grid gap-1.5 py-3.5 sm:grid-cols-[4.75rem_1fr] sm:gap-3">
-                  <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase sm:pt-1">
-                    Step {step.number}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-[1.58] text-ink-soft">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <ConsultationSteps steps={postpartumFirstConsultation.steps} stackOnMobile />
 
             <div className="mt-6">
-              <Link href={postpartumFirstConsultation.cta.href} className={styles.primaryBtn}>
-                <span>{postpartumFirstConsultation.cta.label}</span>
-                <ArrowRight aria-hidden="true" className="size-3.5" />
+              <Link href={postpartumFirstConsultation.cta.href} className={`${styles.primaryBtn} w-full max-w-full text-center leading-snug sm:w-auto`}>
+                <span className="min-w-0 text-balance">{postpartumFirstConsultation.cta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
             </div>
           </div>

@@ -46,7 +46,7 @@ export type NewbornImageKey = keyof typeof newbornImagery;
 
 export const newbornHero = {
   eyebrow: "NEWBORN & PAEDIATRIC CARE",
-  heading: "Your baby's health deserves clear answers from the very beginning.",
+  heading: ["Your baby's health deserves", "clear answers", "from the very beginning."] as const,
   supportingHeadline: "Newborn and paediatric consultations in Nungambakkam, Chennai.",
   body: [
     "The first days with your baby can bring so many new experiences, little discoveries and unexpected questions.",

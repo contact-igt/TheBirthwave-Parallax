@@ -46,7 +46,7 @@ export function GynaecologyEnquiry() {
                   ))}
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className={`mt-6 gap-3 ${styles.cardActions}`}>
                   <Link href={gynaecologyEnquiry.primaryCta.href} className={styles.primaryBtn}>
                     <span>{gynaecologyEnquiry.primaryCta.label}</span>
                     <ArrowRight aria-hidden="true" className="size-3.5" />

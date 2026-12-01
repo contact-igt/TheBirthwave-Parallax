@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { lactationFirstConsultation } from "@/content/pages/lactation";
+import { ConsultationSteps } from "../shared/consultation-steps";
 import { LactationImage } from "./lactation-image";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";
@@ -13,7 +14,7 @@ export function LactationFirstConsultation() {
     <section
       id="lactation-first-consultation"
       aria-labelledby="lactation-first-consultation-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--lac-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.firstConsultationBackdrop}`}
     >
       <LactationReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-12">
@@ -26,7 +27,7 @@ export function LactationFirstConsultation() {
             />
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5">
-              <h3 className="font-display text-base font-semibold text-ink">
+              <h3 className={`font-display font-semibold text-ink ${styles.coverCardTitle}`}>
                 {lactationFirstConsultation.bringTitle}
               </h3>
               <ul className="mt-3 space-y-2">
@@ -52,7 +53,7 @@ export function LactationFirstConsultation() {
             <p className="eyebrow">{lactationFirstConsultation.eyebrow}</p>
             <h2
               id="lactation-first-consultation-heading"
-              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.55rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+              className="mt-3 font-display leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
             >
               {lactationFirstConsultation.heading}
             </h2>
@@ -61,24 +62,15 @@ export function LactationFirstConsultation() {
               {lactationFirstConsultation.intro}
             </p>
 
-            <ol className="mt-6 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {lactationFirstConsultation.steps.map((step) => (
-                <li key={step.number} className="grid gap-1.5 py-3.5 sm:grid-cols-[4.75rem_1fr] sm:gap-3">
-                  <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase sm:pt-1">
-                    Step {step.number}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-[1.58] text-ink-soft">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <ConsultationSteps steps={lactationFirstConsultation.steps} stackOnMobile />
 
             <div className="mt-6">
-              <Link href={lactationFirstConsultation.cta.href} className={styles.primaryBtn}>
-                <span>{lactationFirstConsultation.cta.label}</span>
-                <ArrowRight aria-hidden="true" className="size-3.5" />
+              <Link
+                href={lactationFirstConsultation.cta.href}
+                className={`${styles.primaryBtn} w-full max-w-full text-center leading-snug sm:w-auto`}
+              >
+                <span className="min-w-0 text-balance">{lactationFirstConsultation.cta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
             </div>
           </div>

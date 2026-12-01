@@ -16,7 +16,7 @@ export function GynaecologyClinician() {
     <section
       id="gynaecology-clinician"
       aria-labelledby="gynaecology-clinician-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-gradient-to-b from-paper-dim/55 via-paper to-paper-dim/35 ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.clinicianBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div
@@ -99,7 +99,7 @@ export function GynaecologyClinician() {
                       ))}
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                    <div className={`mt-5 gap-2.5 ${styles.cardActions}`}>
                       {isSingle ? (
                         <Link href="/contact?service=gynaecology" className={styles.primaryBtn}>
                           <span>BOOK A GYNAECOLOGY CONSULTATION</span>

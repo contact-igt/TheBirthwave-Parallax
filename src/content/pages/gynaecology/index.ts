@@ -21,39 +21,39 @@ export const gynaecologyImagery: Record<
   GynaecologyPlaceholderMedia
 > = {
   hero: {
-    src: null,
-    alt: "Warm editorial portrait of a woman in a calm consultation space at The Birthwave",
+    src: "/images/clinic/consultation.webp",
+    alt: "A clinician speaking with a visitor across a desk at The Birthwave",
     placeholderLabel: "Hero visual placeholder — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 78%, var(--color-terracotta) 22%), color-mix(in srgb, var(--color-terracotta) 55%, var(--color-paper) 45%))",
   },
   understanding: {
-    src: null,
-    alt: "Calm architectural detail and natural greenery in The Birthwave consultation lounge",
+    src: "/images/clinic/writing.webp",
+    alt: "A clinician taking notes during a consultation at The Birthwave",
     placeholderLabel: "Editorial detail — photography pending",
     gradient: portraitGradient(0),
   },
   conditions: {
-    src: null,
-    alt: "Quiet gynaecology consultation room at The Birthwave, Nungambakkam",
+    src: "/images/clinic/consultation3.webp",
+    alt: "A clinician meeting with visitors in a Birthwave consultation room",
     placeholderLabel: "Consultation space — photography pending",
     gradient: portraitGradient(1),
   },
   firstConsultation: {
-    src: null,
-    alt: "Clinician listening attentively during a women's health consultation",
+    src: "/images/clinic/observation.webp",
+    alt: "A Birthwave clinician listening to a visitor during a consultation",
     placeholderLabel: "First consultation — photography pending",
     gradient: portraitGradient(2),
   },
   visit: {
-    src: null,
-    alt: "Reception and consultation area at The Birthwave, Nungambakkam, Chennai",
+    src: "/images/clinic/birthwave.JPG",
+    alt: "The Birthwave clinic interior and illuminated wall sign in Nungambakkam, Chennai",
     placeholderLabel: "Clinic location — photography pending",
     gradient: portraitGradient(0),
   },
   closing: {
-    src: null,
-    alt: "Warm daylight editorial botanical still life for The Birthwave women's wellness",
+    src: "/images/clinic/EXP07701 copy.webp",
+    alt: "A Birthwave clinician reviewing a document during a consultation",
     placeholderLabel: "Closing visual — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 72%, var(--color-sky) 28%), color-mix(in srgb, var(--color-terracotta) 48%, var(--color-paper-dim) 52%))",
@@ -356,7 +356,7 @@ export const gynaecologyClinicians = {
         "As Founder of The Birthwave, she supports a model of care built around clear communication, informed decisions and continuity across women's health, fertility, pregnancy and recovery.",
       ],
       photo: {
-        src: null,
+        src: "/images/doctors/dr-santoshi-web.jpg",
         alt: "Portrait of Dr. Santoshi Nandigam",
         placeholderLabel: "Dr. Santoshi Nandigam — portrait placeholder",
       },
@@ -377,24 +377,28 @@ export const gynaecologyConnectedWellness = {
   items: [
     {
       title: "Nutrition & Metabolic Well-being",
+      icon: "nutrition",
       body: "Guidance on nutrition and lifestyle factors that may be relevant to menstrual, hormonal or metabolic health.",
       href: "/services/weight-metabolic-wellness",
       linkLabel: "Explore metabolic wellness",
     },
     {
       title: "Pelvic Health & Physiotherapy",
+      icon: "physiotherapy",
       body: "Assessment and physiotherapy support for selected pelvic-floor concerns, where clinically appropriate.",
       href: "/services/vaginismus",
       linkLabel: "Explore pelvic health & intimate wellness",
     },
     {
       title: "Emotional Well-being",
+      icon: "emotional",
       body: "Support for emotional concerns that may accompany reproductive health conditions, persistent symptoms or life-stage changes.",
       href: "/services/mental-emotional-wellbeing",
       linkLabel: "Explore emotional well-being",
     },
     {
       title: "Fertility & Preconception",
+      icon: "fertility",
       body: "If you're planning a pregnancy or have reproductive concerns, you can explore a dedicated fertility consultation and preconception care pathway.",
       href: "/services/fertility-preconception",
       linkLabel: "Explore fertility & preconception",
@@ -448,6 +452,11 @@ export const gynaecologyVisit = {
 export const gynaecologyFaq = {
   eyebrow: "GOOD TO KNOW",
   heading: "Questions you may already have.",
+  media: {
+    src: "/images/clinic/observation2.webp",
+    alt: "A Birthwave clinician taking notes during a consultation.",
+    objectPosition: "50% 42%",
+  },
   items: [
     {
       question: "1. When should I consult a gynaecologist?",

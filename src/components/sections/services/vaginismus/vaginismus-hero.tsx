@@ -14,7 +14,7 @@ export function VaginismusHero() {
       primaryCta={vaginismusHero.primaryCta}
       secondaryCta={vaginismusHero.secondaryCta}
       image={{ src: image.src, alt: image.alt, focalPoint: image.focalPoint }}
-      disclosure="AI-generated illustration"
+      disclosure=""
     />
   );
 }

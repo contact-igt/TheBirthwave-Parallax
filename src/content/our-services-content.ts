@@ -5,7 +5,7 @@
 
 export const ourServicesHero = {
   eyebrow: "OUR SERVICES",
-  heading: "Women's healthcare for every stage of life.",
+  heading: ["Women's healthcare for", "every stage", "of life."] as const,
   paragraphs: [
     "At The Birthwave, we bring together gynaecology, fertility, maternity care, preventive health and supportive wellness services to help women understand their health and access appropriate care.",
     "Our approach considers physical, hormonal, emotional and lifestyle factors, with care tailored to individual needs.",

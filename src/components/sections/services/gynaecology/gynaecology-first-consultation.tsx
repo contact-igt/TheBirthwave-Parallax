@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { gynaecologyFirstConsultation } from "@/content/pages/gynaecology";
+import { ConsultationSteps } from "../shared/consultation-steps";
 import { GynaecologyImage } from "./gynaecology-image";
 import { GynaecologyReveal } from "./gynaecology-reveal";
 import styles from "./gynaecology-page.module.css";
@@ -13,7 +14,7 @@ export function GynaecologyFirstConsultation() {
     <section
       id="gynaecology-first-consultation"
       aria-labelledby="gynaecology-first-consultation-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--gyn-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.firstVisitBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-12">
@@ -50,19 +51,7 @@ export function GynaecologyFirstConsultation() {
               ))}
             </div>
 
-            <ol className="mt-6 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {gynaecologyFirstConsultation.steps.map((step) => (
-                <li key={step.number} className="grid gap-1.5 py-3.5 sm:grid-cols-[4.75rem_1fr] sm:gap-3">
-                  <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase sm:pt-1">
-                    Step {step.number}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-[1.58] text-ink-soft">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <ConsultationSteps steps={gynaecologyFirstConsultation.steps} stackOnMobile />
 
             <div className="mt-6">
               <Link href={gynaecologyFirstConsultation.cta.href} className={styles.primaryBtn}>

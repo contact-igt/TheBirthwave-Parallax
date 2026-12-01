@@ -1,19 +1,26 @@
 import Link from "next/link";
-import { ArrowRight, HelpCircle } from "lucide-react";
+import { Activity, ArrowRight, Droplet, Footprints, HeartHandshake } from "lucide-react";
 import { postpartumUnderstanding } from "@/content/pages/postpartum-care";
 import { PostpartumImage } from "./postpartum-care-image";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";
 
+const questionIcons = {
+  bleeding: Droplet,
+  physicalRecovery: Activity,
+  activity: Footprints,
+  emotionalSupport: HeartHandshake,
+};
+
 /**
- * Section 02 — Understanding Postpartum Recovery ("After Childbirth").
+ * Section 02 â€” Understanding Postpartum Recovery ("After Childbirth").
  */
 export function PostpartumIntro() {
   return (
     <section
       id="postpartum-intro"
       aria-labelledby="postpartum-intro-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.introBackdrop}`}
     >
       <PostpartumReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.16fr_0.56fr] lg:items-start lg:gap-10">
@@ -39,9 +46,9 @@ export function PostpartumIntro() {
             </div>
 
             <div className="mt-6">
-              <Link href={postpartumUnderstanding.cta.href} className={styles.primaryBtn}>
-                <span>{postpartumUnderstanding.cta.label}</span>
-                <ArrowRight aria-hidden="true" className="size-3.5" />
+              <Link href={postpartumUnderstanding.cta.href} className={`${styles.primaryBtn} max-w-full text-center leading-snug`}>
+                <span className="min-w-0 text-balance">{postpartumUnderstanding.cta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
             </div>
           </div>
@@ -52,22 +59,26 @@ export function PostpartumIntro() {
             </h3>
 
             <dl className="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {postpartumUnderstanding.questions.map((item) => (
-                <div key={item.question} className="py-3.5">
-                  <dt className="flex items-start gap-2.5 font-display text-base leading-snug font-semibold text-ink">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-paper-dim/75 text-terracotta-deep"
-                    >
-                      <HelpCircle className="size-3.5" strokeWidth={1.75} />
-                    </span>
-                    <span>{item.question}</span>
-                  </dt>
-                  <dd className="mt-1.5 pl-8.5 text-sm leading-[1.58] text-ink-soft">
-                    {item.answer}
-                  </dd>
-                </div>
-              ))}
+              {postpartumUnderstanding.questions.map((item) => {
+                const Icon = questionIcons[item.icon];
+
+                return (
+                  <div key={item.question} className="py-3.5">
+                    <dt className="flex items-start gap-2.5 font-display text-base leading-snug font-semibold text-ink">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-paper-dim/75 text-terracotta-deep"
+                      >
+                        <Icon className="size-3.5" strokeWidth={1.75} />
+                      </span>
+                      <span>{item.question}</span>
+                    </dt>
+                    <dd className="mt-1.5 pl-8.5 text-sm leading-[1.58] text-ink-soft">
+                      {item.answer}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </div>
 

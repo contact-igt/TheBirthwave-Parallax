@@ -1,8 +1,7 @@
 /**
- * Lactation & Breastfeeding Support — landing page content & placeholder imagery.
+ * Lactation & Breastfeeding Support — landing page content & imagery.
  *
  * Brand spelling uses "The Birthwave" consistently throughout.
- * All imagery slots currently use `src: null` placeholders ready for future photography.
  */
 
 export interface LactationPlaceholderMedia {
@@ -15,46 +14,60 @@ export interface LactationPlaceholderMedia {
 
 export const lactationImagery = {
   hero: {
-    src: null,
-    alt: "Mother cradling her newborn comfortably during a lactation consultation at The Birthwave.",
+    src: "/images/services/EXP044901-200kb.jpeg",
+    alt: "A Birthwave workshop facilitator speaking to a group.",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
       "radial-gradient(circle at 24% 24%, color-mix(in srgb, var(--color-terracotta) 28%, var(--color-paper)), color-mix(in srgb, var(--color-sky) 16%, var(--color-paper-dim)) 72%, color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
+    objectPosition: "50% 45%",
   },
   understanding: {
-    src: null,
-    alt: "Quiet, sunlit nursing room representing patient, unhurried feeding support.",
+    src: "/images/services/lactation-early-feeding-journey.jpg",
+    alt: "Mother in soft cream loungewear comfortably cradling and nursing her newborn in a calm, sunlit room.",
     placeholderLabel: "Early feeding journey — placeholder",
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
+    objectPosition: "50% 35%",
   },
   latching: {
-    src: null,
-    alt: "Supportive feeding-position review focused on maternal and baby comfort.",
+    src: "/images/web-ready/exp04665.jpg",
+    alt: "Clinicians demonstrating newborn care and feeding positioning during a session at The Birthwave.",
     placeholderLabel: "Latching & positioning — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
+    objectPosition: "50% 35%",
   },
   pumping: {
-    src: null,
-    alt: "Calm expressing and milk-storage guidance setup for changing family routines.",
+    src: "/images/services/service5.jpg",
+    alt: "A Birthwave clinician discussing feeding routines and practical questions with parents.",
     placeholderLabel: "Pumping & milk storage — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
+    objectPosition: "50% 30%",
   },
   firstConsultation: {
-    src: null,
-    alt: "Private consultation room prepared for a lactation and breastfeeding session.",
+    src: "/images/clinic/consultation3.webp",
+    alt: "A clinician meeting with visitors in a Birthwave consultation room.",
     placeholderLabel: "Lactation consultation — placeholder",
     gradient:
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
+    objectPosition: "50% 35%",
   },
   closing: {
-    src: null,
-    alt: "Warm natural light detail representing steady feeding support at The Birthwave.",
+    src: "/images/clinic/observation.webp",
+    alt: "A Birthwave clinician listening to a visitor during a consultation.",
     placeholderLabel: "Feeding support — placeholder",
     gradient:
       "linear-gradient(135deg, color-mix(in srgb, var(--color-terracotta) 26%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 16%, var(--color-paper-dim)))",
+    objectPosition: "50% 35%",
+  },
+  faq: {
+    src: "/images/services/afterbirth.jpg",
+    alt: "A Birthwave clinician speaking across her desk with a parent cradling a newborn baby.",
+    placeholderLabel: "Lactation FAQ — placeholder",
+    gradient:
+      "linear-gradient(145deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
+    objectPosition: "50% 50%",
   },
 } satisfies Record<string, LactationPlaceholderMedia>;
 
@@ -89,21 +102,25 @@ export const lactationUnderstanding = {
   questionsHeading: "You might be asking...",
   questions: [
     {
+      icon: "latch",
       question: "“Why is my baby struggling to latch?”",
       answer:
         "Attachment difficulties can affect feeding comfort and milk transfer. Reviewing positioning and attachment may help identify what needs attention.",
     },
     {
+      icon: "discomfort",
       question: "“Is breastfeeding supposed to hurt?”",
       answer:
         "Some initial sensitivity may occur, but persistent pain or damaged nipples should be assessed rather than ignored.",
     },
     {
+      icon: "milkSupply",
       question: "“How do I know my baby is getting enough milk?”",
       answer:
         "Feeding behaviour, swallowing, wet nappies and appropriate weight changes can help assess intake. No single sign tells the whole story.",
     },
     {
+      icon: "bottleSupport",
       question: "“Can I get help even if I've already started formula or bottle-feeding?”",
       answer:
         "Yes. Support can include discussing your current feeding pattern, your preferences and what options may be appropriate for your baby.",
@@ -211,18 +228,22 @@ export const lactationLatching = {
   assessedHeading: "What might be assessed?",
   assessedItems: [
     {
+      icon: "move",
       title: "Positioning",
       body: "How you support your baby and whether the position feels comfortable for both of you.",
     },
     {
+      icon: "baby",
       title: "Attachment",
       body: "How your baby opens their mouth, attaches to the breast and maintains the latch during feeding.",
     },
     {
+      icon: "droplet",
       title: "Sucking & Swallowing",
       body: "Whether feeding movements and swallowing suggest effective milk transfer.",
     },
     {
+      icon: "heartPulse",
       title: "Feeding Comfort",
       body: "Any nipple pain, discomfort, repeated repositioning or physical difficulties you're experiencing.",
     },
@@ -486,9 +507,9 @@ export const lactationClinicians = {
       "When a concern requires medical evaluation, care can be coordinated with the appropriate healthcare professional.",
     ],
     photo: {
-      src: null,
-      alt: "Portrait placeholder for Sheethal Sathya",
-      placeholderLabel: "Sheethal Sathya — placeholder",
+      src: "/images/doctors/sheethal-sathya-clinic.webp",
+      alt: "Portrait of Sheethal Sathya",
+      placeholderLabel: "Sheethal Sathya",
     },
     profileHref: "/doctors/sheethal-sathya",
     cta: { label: "REQUEST A LACTATION CONSULTATION", href: "/contact?service=lactation" },
@@ -505,9 +526,9 @@ export const lactationClinicians = {
         "A paediatric consultation can help assess relevant medical concerns and determine appropriate management.",
       ],
       photo: {
-        src: null,
-        alt: "Portrait placeholder for Dr. Deepika Sivathanu",
-        placeholderLabel: "Dr. Deepika Sivathanu — placeholder",
+        src: "/images/doctors/dr-deepika-sivathanu.jpg",
+        alt: "Portrait of Dr. Deepika Sivathanu",
+        placeholderLabel: "Dr. Deepika Sivathanu",
       },
       profileHref: "/doctors/dr-deepika-sivathanu",
       pathwayHref: "/services/newborn-pediatric-care",
@@ -522,9 +543,9 @@ export const lactationClinicians = {
         "Maternal recovery, breast-health concerns and other postpartum medical needs may require obstetric or gynaecological assessment.",
       ],
       photo: {
-        src: null,
-        alt: "Portrait placeholder for Dr. Santoshi Nandigam",
-        placeholderLabel: "Dr. Santoshi Nandigam — placeholder",
+        src: "/images/doctors/dr-santoshi-nandigam.jpg",
+        alt: "Portrait of Dr. Santoshi Nandigam",
+        placeholderLabel: "Dr. Santoshi Nandigam",
       },
       profileHref: "/doctors/dr-santoshi-nandigam",
       pathwayHref: "/services/postpartum-care",

@@ -14,6 +14,125 @@
   padding-block: clamp(2.75rem, 2.2rem + 2.6vw, 4.5rem);
 }
 
+.introBackdrop {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to bottom, var(--color-paper) 45%, transparent 100%),
+    url("/images/services/postpartum-recovery-background.webp");
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 36rem) auto;
+}
+
+@media (min-width: 64rem) {
+  .introBackdrop {
+    background-image:
+      linear-gradient(to right, var(--color-paper), color-mix(in srgb, var(--color-paper) 84%, transparent) 65%, color-mix(in srgb, var(--color-paper) 24%, transparent)),
+      url("/images/services/postpartum-recovery-background.webp");
+    background-size: cover;
+  }
+}
+
+.careAreasBackdrop {
+  background-color: var(--pp-band-alt);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--pp-band-alt) 52%, transparent), var(--pp-band-alt) clamp(20rem, 32vw, 34rem)),
+    url("/images/services/postpartum-care-areas-background.webp");
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 52rem) auto;
+}
+
+@media (min-width: 75rem) {
+  .deliveryRecoveryBackdrop {
+    --recovery-art-width: min(52vw, 52rem);
+    background-image:
+      linear-gradient(to bottom, transparent calc(var(--recovery-art-width) * 0.35), var(--color-paper) calc(var(--recovery-art-width) * 0.65)),
+      linear-gradient(to right, var(--color-paper) 18%, transparent 66%),
+      url("/images/services/postpartum-individual-recovery-background.webp");
+    background-position: top right;
+    background-repeat: no-repeat;
+    background-size: var(--recovery-art-width) 100%, var(--recovery-art-width) 100%, var(--recovery-art-width) auto;
+  }
+}
+
+.pelvicBackdrop {
+  background-color: var(--pp-band-sky);
+  background-image:
+    radial-gradient(ellipse at center, var(--pp-band-sky) 20%, color-mix(in srgb, var(--pp-band-sky) 26%, transparent) 100%),
+    url("/images/services/postpartum-pelvic-rehab-corners.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.feedingBackdrop {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to bottom, var(--color-paper) 22%, color-mix(in srgb, var(--color-paper) 52%, transparent)),
+    url("/images/services/postpartum-feeding-background.webp");
+  background-position: bottom left;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 42rem) auto;
+}
+
+.emotionalBackdrop {
+  background-color: var(--pp-band-alt);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--pp-band-alt) 48%, transparent), var(--pp-band-alt) clamp(22rem, 38vw, 42rem)),
+    url("/images/services/postpartum-emotional-wellbeing-background.webp");
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 44rem) auto;
+}
+
+.safetyBackdrop {
+  background-color: var(--pp-band-coral);
+}
+
+@media (min-width: 64rem) {
+  .safetyBackdrop {
+    --safety-art-width: min(80vw, 90rem);
+    background-image:
+      linear-gradient(to bottom, transparent 9rem, var(--pp-band-coral) min(27rem, calc(var(--safety-art-width) * 0.54))),
+      linear-gradient(to right, var(--pp-band-coral) 8%, color-mix(in srgb, var(--pp-band-coral) 22%, transparent) 72%),
+      url("/images/services/postpartum-safety-background.webp");
+    background-position: top right;
+    background-repeat: no-repeat;
+    background-size: var(--safety-art-width) 100%, var(--safety-art-width) 100%, var(--safety-art-width) auto;
+  }
+}
+
+.timelineBackdrop {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 46%, transparent), var(--color-paper) clamp(20rem, 30vw, 34rem)),
+    url("/images/services/postpartum-timeline-background.webp");
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 40rem) auto;
+}
+
+.firstConsultationBackdrop {
+  background-color: var(--pp-band-alt);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--pp-band-alt) 48%, transparent), var(--pp-band-alt) clamp(20rem, 32vw, 36rem)),
+    url("/images/services/postpartum-first-consultation-background.webp");
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 40rem) auto;
+}
+
+.careTeamBackdrop {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-paper-dim) 48%, transparent), var(--color-paper) clamp(20rem, 32vw, 36rem)),
+    url("/images/services/postpartum-care-team-background.webp");
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 42rem) auto;
+}
+
 .heroSection {
   position: relative;
   isolation: isolate;
@@ -41,6 +160,17 @@
   border-bottom-right-radius: clamp(2rem, 3.5vw, 3.5rem);
   border-bottom-left-radius: var(--radius-sm);
   border: 1px solid var(--pp-border);
+}
+
+@media (width < 40rem) {
+  .page section h2 {
+    font-size: clamp(1.625rem, 7.5vw, 2rem);
+  }
+
+  .safetyCardTitle,
+  .featuredClinicianName {
+    font-size: var(--text-card-title);
+  }
 }
 
 .primaryBtn {
@@ -123,6 +253,27 @@
     transform var(--duration-fast) var(--ease-signature);
 }
 
+.timelineCardTitle,
+.pelvicItemTitle {
+  line-height: var(--leading-snug);
+}
+
+.pelvicItemTitle,
+.coverCardTitle {
+  font-size: var(--text-lg);
+}
+
+.coverCardTitle {
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .pelvicItemTitle,
+  .coverCardTitle {
+    font-size: var(--text-card-title);
+  }
+}
+
 .careCard:hover {
   border-color: color-mix(in srgb, var(--color-terracotta) 65%, transparent);
   box-shadow: 0 12px 26px -20px rgba(36, 26, 23, 0.22);
@@ -138,4 +289,23 @@
   .careCard:hover {
     transform: none;
   }
+}
+
+.feedingHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.55rem);
+  line-height: 1.15;
+}
+
+.feedingListHeading {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.feedingSupportHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  line-height: 1.25;
 }

@@ -35,7 +35,7 @@ export function LactationEnquiry() {
                 <p className="eyebrow">{lactationEnquiry.eyebrow}</p>
                 <h2
                   id="lactation-enquiry-heading"
-                  className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.5rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+                  className="mt-3 font-display leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
                 >
                   {lactationEnquiry.heading}
                 </h2>
@@ -47,18 +47,18 @@ export function LactationEnquiry() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={lactationEnquiry.primaryCta.href} className={styles.primaryBtn}>
-                    <span>{lactationEnquiry.primaryCta.label}</span>
-                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                  <Link href={lactationEnquiry.primaryCta.href} className={`${styles.primaryBtn} sm:w-auto`}>
+                    <span className="min-w-0 text-balance">{lactationEnquiry.primaryCta.label}</span>
+                    <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
                   </Link>
                   <a
                     href={lactationEnquiry.secondaryCta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.secondaryBtn}
+                    className={`${styles.secondaryBtn} sm:w-auto`}
                   >
-                    <MessageCircle aria-hidden="true" className="size-3.5" />
-                    <span>{lactationEnquiry.secondaryCta.label}</span>
+                    <MessageCircle aria-hidden="true" className="size-3.5 shrink-0" />
+                    <span className="min-w-0 text-balance">{lactationEnquiry.secondaryCta.label}</span>
                   </a>
                 </div>
               </div>
@@ -134,8 +134,8 @@ export function LactationMobileEnquiryBar() {
         tabIndex={show ? 0 : -1}
         className={`${styles.primaryBtn} w-full justify-center`}
       >
-        <span>{lactationMobileCta.label}</span>
-        <ArrowRight aria-hidden="true" className="size-3.5" />
+        <span className="min-w-0 text-balance">{lactationMobileCta.label}</span>
+        <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
       </Link>
     </div>
   );

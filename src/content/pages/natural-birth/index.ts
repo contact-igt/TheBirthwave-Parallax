@@ -61,7 +61,7 @@ export type NaturalBirthImageKey = keyof typeof naturalBirthImagery;
 
 export const naturalBirthHero = {
   eyebrow: "YOUR BIRTH, YOUR PREFERENCES",
-  heading: "Natural Birth",
+  heading: ["Natural", "Birth"] as const,
   supportingHeadline:
     "Prepare for the birth you hope for, with informed choices and individualised care.",
   body: [

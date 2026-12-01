@@ -24,7 +24,7 @@ export function PostpartumHero() {
               className="mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink"
             >
               {postpartumHero.headingLead}{" "}
-              <span className="serif-emphasis font-medium text-terracotta-deep">
+              <span className="serif-emphasis text-terracotta-deep">
                 {postpartumHero.headingEmphasis}
               </span>{" "}
               {postpartumHero.headingTail}
@@ -41,11 +41,11 @@ export function PostpartumHero() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={postpartumHero.primaryCta.href} className={styles.primaryBtn}>
-                <span>{postpartumHero.primaryCta.label}</span>
-                <ArrowRight aria-hidden="true" className="size-3.5" />
+              <Link href={postpartumHero.primaryCta.href} className={`${styles.primaryBtn} max-w-full text-center leading-snug`}>
+                <span className="min-w-0 text-balance">{postpartumHero.primaryCta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
-              <a href={postpartumHero.secondaryCta.href} className={styles.secondaryBtn}>
+              <a href={postpartumHero.secondaryCta.href} className={`${styles.secondaryBtn} max-w-full text-center leading-snug`}>
                 {postpartumHero.secondaryCta.label}
               </a>
             </div>
@@ -56,12 +56,13 @@ export function PostpartumHero() {
             </p>
           </div>
 
-          <div className="w-full">
+          <div className="order-first w-full lg:order-none">
             <PostpartumImage
               imageKey="hero"
               corner="none"
               aspect="aspect-[4/3] lg:aspect-[5/4]"
               className={styles.heroVisual}
+              sizes="(max-width: 1023px) 92vw, 45vw"
               priority
             />
           </div>

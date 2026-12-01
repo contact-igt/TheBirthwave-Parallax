@@ -33,7 +33,7 @@ export function GynaecologyWho() {
     <section
       id="gynaecology-who"
       aria-labelledby="gynaecology-who-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.consultationBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.86fr_1.18fr_0.58fr] lg:items-start lg:gap-10">
@@ -61,7 +61,7 @@ export function GynaecologyWho() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 className={`font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase ${styles.consultationListHeading}`}>
               {gynaecologyWho.listHeading}
             </h3>
 

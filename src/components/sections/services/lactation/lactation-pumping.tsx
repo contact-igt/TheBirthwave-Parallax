@@ -13,7 +13,7 @@ export function LactationPumping() {
     <section
       id="lactation-pumping"
       aria-labelledby="lactation-pumping-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--lac-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.pumpingBackdrop}`}
     >
       <LactationReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
@@ -22,7 +22,7 @@ export function LactationPumping() {
               <p className="eyebrow">{lactationPumping.eyebrow}</p>
               <h2
                 id="lactation-pumping-heading"
-                className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.55rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+                className="mt-3 font-display leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
               >
                 {lactationPumping.heading}
               </h2>
@@ -42,7 +42,7 @@ export function LactationPumping() {
             />
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5">
-              <h3 className="font-display text-base font-semibold text-ink">
+              <h3 className={`font-display font-semibold text-ink ${styles.coverCardTitle}`}>
                 {lactationPumping.practicalTitle}
               </h3>
               <div className="mt-2 space-y-1.5 text-sm leading-[1.6] text-ink-soft">
@@ -53,9 +53,9 @@ export function LactationPumping() {
             </div>
 
             <div>
-              <Link href={lactationPumping.cta.href} className={styles.primaryBtn}>
-                <span>{lactationPumping.cta.label}</span>
-                <ArrowRight aria-hidden="true" className="size-3.5" />
+              <Link href={lactationPumping.cta.href} className={`${styles.primaryBtn} sm:w-auto`}>
+                <span className="min-w-0 text-balance">{lactationPumping.cta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
             </div>
           </div>
@@ -64,13 +64,16 @@ export function LactationPumping() {
             {lactationPumping.items.map((item) => (
               <article key={item.number} className={styles.careCard}>
                 <div>
-                  <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-7 min-w-10 shrink-0 items-center justify-center rounded-full border border-terracotta-deep/20 bg-paper-dim px-2.5 font-body text-xs leading-none font-bold tabular-nums text-terracotta-deep"
+                  >
                     {item.number}
                   </span>
-                  <h3 className="mt-2 font-display text-base leading-snug font-semibold text-ink">
+                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[0.8125rem] leading-[1.58] text-ink-soft">{item.body}</p>
+                  <p className="mt-2 text-sm leading-[1.58] text-ink-soft">{item.body}</p>
                 </div>
               </article>
             ))}

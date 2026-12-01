@@ -1,4 +1,4 @@
-import { lactationFaq } from "@/content/pages/lactation";
+import { lactationFaq, lactationImagery } from "@/content/pages/lactation";
 import { ServiceFaqSection } from "../shared/service-faq-section";
 
 /**
@@ -11,6 +11,7 @@ export function LactationFaq() {
       eyebrow={lactationFaq.eyebrow}
       heading={lactationFaq.heading}
       items={lactationFaq.items}
+      media={lactationImagery.faq}
     />
   );
 }

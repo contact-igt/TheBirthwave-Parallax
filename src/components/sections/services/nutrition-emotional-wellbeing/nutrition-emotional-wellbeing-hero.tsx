@@ -24,7 +24,7 @@ export function NutritionHero() {
               className="mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink"
             >
               {nutritionHero.headingLead}{" "}
-              <span className="serif-emphasis font-medium text-terracotta-deep">
+              <span className="serif-emphasis text-terracotta-deep">
                 {nutritionHero.headingEmphasis}
               </span>{" "}
               {nutritionHero.headingTail}
@@ -56,7 +56,7 @@ export function NutritionHero() {
             </p>
           </div>
 
-          <div className="w-full">
+          <div className="order-first w-full lg:order-none">
             <NutritionImage
               imageKey="hero"
               corner="none"

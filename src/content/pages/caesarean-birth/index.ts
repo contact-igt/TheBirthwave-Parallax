@@ -37,7 +37,7 @@ export const caesareanBirthImagery = {
 
 export const caesareanBirthHero = {
   eyebrow: "CAESAREAN BIRTH & DELIVERY CARE",
-  heading: "Caesarean Birth",
+  heading: ["Caesarean", "Birth"] as const,
   supportingHeadline:
     "A different way to give birth. The same need for care, understanding and support.",
   body: [

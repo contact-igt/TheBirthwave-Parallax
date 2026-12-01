@@ -1,3 +1,4 @@
+import { HeartHandshake } from "lucide-react";
 import { lactationBirthExperiences } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";
@@ -10,7 +11,7 @@ export function LactationBirthExperiences() {
     <section
       id="lactation-birth-experiences"
       aria-labelledby="lactation-birth-experiences-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.birthExperiencesBackdrop}`}
     >
       <LactationReveal className="container-birthwave">
         <div className="grid gap-4 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:gap-10">
@@ -18,7 +19,7 @@ export function LactationBirthExperiences() {
             <p className="eyebrow">{lactationBirthExperiences.eyebrow}</p>
             <h2
               id="lactation-birth-experiences-heading"
-              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.55rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+              className="mt-3 font-display leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
             >
               {lactationBirthExperiences.heading}
             </h2>
@@ -33,13 +34,16 @@ export function LactationBirthExperiences() {
           {lactationBirthExperiences.items.map((item) => (
             <article key={item.number} className={styles.careCard}>
               <div>
-                <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-7 min-w-10 shrink-0 items-center justify-center rounded-full border border-terracotta-deep/20 bg-paper-dim px-2.5 font-body text-xs leading-none font-bold tabular-nums text-terracotta-deep"
+                >
                   {item.number}
                 </span>
-                <h3 className="mt-2 font-display text-base leading-snug font-semibold text-ink">
+                <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
                   {item.title}
                 </h3>
-                <div className="mt-2 space-y-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
                   {item.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -49,9 +53,17 @@ export function LactationBirthExperiences() {
           ))}
         </div>
 
-        <p className="mt-6 border-l-2 border-terracotta pl-3.5 text-xs leading-[1.6] font-medium text-ink-soft sm:text-sm">
-          {lactationBirthExperiences.closingNote}
-        </p>
+        <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[var(--color-border)] border-l-4 border-l-terracotta bg-white p-4 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:items-center sm:px-5 sm:py-4">
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+          >
+            <HeartHandshake className="size-[1.125rem]" strokeWidth={1.75} />
+          </span>
+          <p className="max-w-none font-body text-sm leading-[1.6] font-medium text-ink sm:text-[0.9375rem]">
+            {lactationBirthExperiences.closingNote}
+          </p>
+        </div>
       </LactationReveal>
     </section>
   );

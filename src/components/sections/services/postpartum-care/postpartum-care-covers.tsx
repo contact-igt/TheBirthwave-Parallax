@@ -31,7 +31,7 @@ export function PostpartumCovers() {
     <section
       id="postpartum-covers"
       aria-labelledby="postpartum-covers-heading"
-      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-[var(--pp-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.careAreasBackdrop}`}
     >
       <PostpartumReveal className="container-birthwave">
         <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
@@ -61,20 +61,23 @@ export function PostpartumCovers() {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       aria-hidden="true"
-                      className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+                      className="flex size-9 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
                     >
-                      <Icon className="size-4" strokeWidth={1.75} />
+                      <Icon className="size-[1.125rem]" strokeWidth={1.75} />
                     </span>
-                    <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-ink-soft/75">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-7 min-w-10 shrink-0 items-center justify-center rounded-full border border-terracotta-deep/20 bg-paper-dim px-2.5 font-body text-xs leading-none font-bold tabular-nums text-terracotta-deep"
+                    >
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 font-display text-[1.0625rem] leading-snug font-semibold text-ink">
+                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
                     {item.title}
                   </h3>
 
-                  <div className="mt-2 space-y-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                  <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
                     {item.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -86,9 +89,14 @@ export function PostpartumCovers() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
-          <h3 className="font-display text-base font-semibold text-ink">
-            {postpartumCovers.closingTitle}
-          </h3>
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep">
+              <ShieldCheck className="size-[1.125rem]" strokeWidth={1.75} />
+            </span>
+            <p className="font-display text-base leading-snug font-semibold text-ink">
+              {postpartumCovers.closingTitle}
+            </p>
+          </div>
           <p className="mt-1 text-sm leading-[1.6] text-ink-soft sm:mt-0">
             {postpartumCovers.closingBody}
           </p>

@@ -40,7 +40,7 @@ export function GynaecologyHero() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className={`mt-6 gap-3 ${styles.cardActions}`}>
               <Link href={gynaecologyHero.primaryCta.href} className={styles.primaryBtn}>
                 <span>{gynaecologyHero.primaryCta.label}</span>
                 <ArrowRight aria-hidden="true" className="size-3.5" />
@@ -56,12 +56,13 @@ export function GynaecologyHero() {
             </p>
           </div>
 
-          <div className="w-full">
+          <div className="order-first w-full lg:order-none">
             <GynaecologyImage
               imageKey="hero"
               corner="none"
               aspect="aspect-[4/3] lg:aspect-[5/4]"
               className={styles.heroVisual}
+              sizes="(max-width: 1023px) 100vw, 45vw"
               priority
             />
           </div>

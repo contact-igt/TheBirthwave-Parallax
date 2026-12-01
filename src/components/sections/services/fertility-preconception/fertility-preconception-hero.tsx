@@ -14,7 +14,7 @@ export function FertilityHero() {
       primaryCta={fertilityHero.primaryCta}
       secondaryCta={fertilityHero.secondaryCta}
       image={{ src: image.src, alt: image.alt, objectPosition: image.objectPosition }}
-      disclosure="AI-generated illustration"
+      disclosure=""
       location={`${fertilityHero.location} · ${fertilityHero.locationNote}`}
     />
   );

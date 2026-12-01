@@ -12,7 +12,7 @@ export function GynaecologyConditions() {
     <section
       id="gynaecology-conditions"
       aria-labelledby="gynaecology-conditions-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--gyn-band-sky)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.conditionsBackdrop}`}
     >
       <GynaecologyReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-12">
@@ -31,20 +31,20 @@ export function GynaecologyConditions() {
               ))}
             </div>
 
-            <h3 className="mt-6 font-body text-sm font-semibold text-ink">
+            <h3 className={`mt-6 font-display font-semibold text-ink ${styles.explanationHeading}`}>
               {gynaecologyConditions.explainHeading}
             </h3>
 
-            <ul className="mt-3 space-y-2">
+            <ul role="list" className="mt-3 divide-y divide-[var(--color-border)]">
               {gynaecologyConditions.explainPoints.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
+                <li key={point} className="flex items-start gap-3 py-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-paper text-sky-deep"
+                    className="grid size-6 shrink-0 place-items-center rounded-full bg-paper text-sky-deep"
                   >
                     <Check className="size-3" strokeWidth={2.25} />
                   </span>
-                  <span className="text-sm leading-[1.55] text-ink-soft">{point}</span>
+                  <span className="text-[0.9375rem] leading-relaxed text-ink-soft">{point}</span>
                 </li>
               ))}
             </ul>
@@ -52,15 +52,15 @@ export function GynaecologyConditions() {
 
           <div className="flex flex-col gap-5">
             <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
-              <h3 className="font-display text-lg font-semibold text-ink sm:text-xl">
+              <h3 className={`font-display font-semibold text-ink ${styles.consultationCardTitle}`}>
                 {gynaecologyConditions.laparoscopyTitle}
               </h3>
-              <div className="mt-3 space-y-2.5 text-sm leading-[1.62] text-ink-soft">
+              <div className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-ink-soft">
                 {gynaecologyConditions.laparoscopyParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <p className="mt-4 border-t border-[var(--color-border)] pt-3.5 text-sm font-medium leading-[1.58] text-ink">
+              <p className="mt-5 rounded-lg border-l-2 border-terracotta bg-paper px-4 py-3 text-[0.9375rem] font-medium leading-relaxed text-ink">
                 {gynaecologyConditions.closingNote}
               </p>
             </div>

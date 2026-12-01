@@ -28,7 +28,7 @@ export function NewbornUrgentCare() {
         <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-8">
           <div className="overflow-hidden rounded-md border border-terracotta-deep bg-paper lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0">
             <h3 className="flex items-center gap-3 border-b border-terracotta-deep bg-paper-dim px-5 py-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)]! leading-tight! text-ink sm:px-7">
-              <CircleAlert aria-hidden="true" className="size-6 shrink-0 text-terracotta-deep" />
+              <CircleAlert aria-hidden="true" className="size-6 shrink-0 text-terracotta-deep sm:size-7" />
               <span>{care.immediateHeading}</span>
             </h3>
             <ul className="list-disc space-y-3 py-5 pr-5 pl-9 text-base leading-[var(--leading-relaxed)] text-ink marker:text-terracotta-deep sm:pr-7 sm:pl-11">
@@ -38,7 +38,7 @@ export function NewbornUrgentCare() {
 
           <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-paper lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0">
             <h3 className="flex items-center gap-3 border-b border-[var(--color-border)] bg-[var(--newborn-sky-wash)] px-5 py-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)]! leading-tight! text-ink sm:px-7">
-              <Clock aria-hidden="true" className="size-6 shrink-0 text-terracotta-deep" />
+              <Clock aria-hidden="true" className="size-6 shrink-0 text-terracotta-deep sm:size-7" />
               <span>{care.promptHeading}</span>
             </h3>
             <ul className="list-disc space-y-3 py-5 pr-5 pl-9 text-base leading-[var(--leading-relaxed)] text-ink marker:text-terracotta-deep sm:pr-7 sm:pl-11">
@@ -48,7 +48,7 @@ export function NewbornUrgentCare() {
         </div>
 
         <div className="mt-5 flex items-start gap-3 rounded-md border border-terracotta-deep bg-paper p-4 sm:gap-4 sm:p-6 lg:mt-8">
-          <TriangleAlert aria-hidden="true" className="mt-1 size-6 shrink-0 text-terracotta-deep" />
+          <TriangleAlert aria-hidden="true" className="mt-1 size-6 shrink-0 text-terracotta-deep sm:size-7" />
           <div>
             <p className="max-w-none text-lg leading-[var(--leading-relaxed)] text-ink"><strong>{care.emergencyInstruction}</strong></p>
             <p className="mt-2 max-w-none text-base leading-[var(--leading-relaxed)] text-ink-soft">{care.contactNote}</p>

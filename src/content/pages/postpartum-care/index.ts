@@ -2,7 +2,7 @@
  * Postpartum Recovery & Care — landing page content & placeholder imagery.
  *
  * Brand spelling uses "The Birthwave" consistently throughout.
- * All imagery slots currently use `src: null` placeholders ready for future photography.
+ * Imagery slots with `src: null` use gradient placeholders.
  */
 
 export interface PostpartumPlaceholderMedia {
@@ -15,43 +15,50 @@ export interface PostpartumPlaceholderMedia {
 
 export const postpartumImagery = {
   hero: {
-    src: null,
-    alt: "Mother resting calmly during a postnatal medical consultation at The Birthwave.",
+    src: "/images/clinic/postpartum-consultation.webp",
+    alt: "A Birthwave clinician speaking with two visitors during a postpartum consultation.",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
       "radial-gradient(circle at 24% 24%, color-mix(in srgb, var(--color-terracotta) 28%, var(--color-paper)), color-mix(in srgb, var(--color-sky) 16%, var(--color-paper-dim)) 72%, color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
   },
   understanding: {
-    src: null,
-    alt: "Soft botanical light representing gentle recovery after childbirth.",
+    src: "/images/clinic/consultation.webp",
+    alt: "A Birthwave clinician speaking with a visitor during a consultation.",
     placeholderLabel: "Postpartum recovery — placeholder",
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
   },
   pelvicFloor: {
-    src: null,
-    alt: "Calm rehabilitation and physiotherapy space for postnatal pelvic-floor care.",
+    src: "/images/clinic/birthwave-antenatal-movement-coaching.png",
+    alt: "Participants practising supported movement at a Birthwave antenatal workshop.",
     placeholderLabel: "Pelvic-floor care — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
   },
   breastfeeding: {
-    src: null,
-    alt: "Supportive lactation consultation moment with a new mother.",
+    src: "/images/clinic/birthwave-workshop-facilitator.png",
+    alt: "A Birthwave workshop facilitator demonstrating with an infant doll.",
+    objectPosition: "center",
     placeholderLabel: "Lactation support — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
   },
+  feedingSupport: {
+    src: "/images/services/postpartum-feeding-support.webp",
+    alt: "A newborn's hand curled around a parent's finger.",
+    placeholderLabel: "Feeding support",
+    gradient: "var(--color-paper-dim)",
+  },
   firstConsultation: {
-    src: null,
-    alt: "Welcoming consultation room prepared for a postnatal follow-up visit.",
+    src: "/images/clinic/consultation3.webp",
+    alt: "A clinician meeting with visitors in a Birthwave consultation room.",
     placeholderLabel: "Postnatal consultation — placeholder",
     gradient:
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
   },
   closing: {
-    src: null,
-    alt: "Warm floral light detail representing continuing care after childbirth at The Birthwave.",
+    src: "/images/clinic/observation.webp",
+    alt: "A Birthwave clinician listening to a visitor during a consultation.",
     placeholderLabel: "Postpartum care — placeholder",
     gradient:
       "linear-gradient(135deg, color-mix(in srgb, var(--color-terracotta) 26%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 16%, var(--color-paper-dim)))",
@@ -88,21 +95,25 @@ export const postpartumUnderstanding = {
   questionsHeading: "You might find yourself asking:",
   questions: [
     {
+      icon: "bleeding",
       question: "“Is this bleeding normal?”",
       answer:
         "Some vaginal bleeding and discharge are expected after childbirth. However, the amount, pattern and associated symptoms matter. Heavy or worsening bleeding needs medical attention.",
     },
     {
+      icon: "physicalRecovery",
       question: "“Why does my body still feel different?”",
       answer:
         "Pregnancy and childbirth affect muscles, tissues and everyday physical comfort. Recovery varies, and some symptoms may benefit from further evaluation.",
     },
     {
+      icon: "activity",
       question: "“When will I feel ready for my usual activities?”",
       answer:
         "There isn't one timeline that suits everyone. Healing, energy levels, delivery type and any complications all influence your return to everyday activities.",
     },
     {
+      icon: "emotionalSupport",
       question: "“What if I'm struggling emotionally?”",
       answer:
         "Emotional changes can occur after birth. If sadness, anxiety or distress persists or affects your daily life, professional support is important.",
@@ -244,7 +255,7 @@ export const postpartumDeliveryRecovery = {
     "Whether you had a vaginal delivery or a C-section, your postnatal care should consider physical healing, pelvic health, emotional well-being, feeding concerns and appropriate medical follow-up.",
     "There isn't a correct speed at which every woman should recover.",
   ],
-  cta: { label: "BOOK A RECOVERY CONSULTATION", href: "/contact?service=postpartum-care" },
+  cta: { label: "BOOK A RECOVERY VISIT", href: "/contact?service=postpartum-care" },
 } as const;
 
 export const postpartumPelvicRehab = {
@@ -373,7 +384,7 @@ export const postpartumEmotional = {
   ],
   importantNote:
     "Important: Thoughts of harming yourself or your baby, hallucinations, severe confusion or rapidly changing behaviour require immediate emergency medical assessment.",
-  cta: { label: "ENQUIRE ABOUT EMOTIONAL WELL-BEING SUPPORT", href: "/contact?service=postpartum-care" },
+  cta: { label: "Enquire about emotional support", href: "/contact?service=postpartum-care" },
 } as const;
 
 export const postpartumSafety = {
@@ -513,13 +524,8 @@ export const postpartumClinicians = {
       "Postnatal consultations can help women discuss medical recovery, symptoms following childbirth, healing concerns and relevant reproductive health questions.",
       "Her approach considers the mother's individual experience and the need for appropriate follow-up beyond delivery.",
     ],
-    photo: {
-      src: null,
-      alt: "Portrait placeholder for Dr. Santoshi Nandigam",
-      placeholderLabel: "Dr. Santoshi Nandigam — placeholder",
-    },
     profileHref: "/doctors/dr-santoshi-nandigam",
-    cta: { label: "BOOK A POSTNATAL CONSULTATION", href: "/contact?service=postpartum-care" },
+    cta: { label: "BOOK A POSTNATAL VISIT", href: "/contact?service=postpartum-care" },
   },
   teamMembers: [
     {
@@ -531,11 +537,6 @@ export const postpartumClinicians = {
         "Dr. Adithi Nair is part of The Birthwave's pelvic-health care team.",
         "Women experiencing relevant pelvic-floor difficulties, discomfort or intimacy-related concerns after childbirth may enquire about an appropriate pelvic-health assessment and support pathway.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Dr. Adithi Nair",
-        placeholderLabel: "Dr. Adithi Nair — placeholder",
-      },
       profileHref: "/doctors/dr-adithi-nair",
     },
     {
@@ -547,11 +548,6 @@ export const postpartumClinicians = {
         "Sheethal brings lactation and childbirth education experience to The Birthwave's supportive-care team.",
         "Mothers with breastfeeding concerns can enquire about guidance related to latching, positioning, feeding comfort and early feeding experiences.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Sheethal Sathya",
-        placeholderLabel: "Sheethal Sathya — placeholder",
-      },
       profileHref: "/doctors/sheethal-sathya",
     },
     {
@@ -563,11 +559,6 @@ export const postpartumClinicians = {
         "Deepa is part of The Birthwave's emotional well-being team.",
         "Women experiencing emotional adjustment concerns can discuss the appropriate support pathway with the clinic, including whether assessment or treatment by another qualified mental health professional is needed.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Deepa",
-        placeholderLabel: "Deepa — placeholder",
-      },
       profileHref: "/doctors/deepa",
     },
     {
@@ -578,11 +569,6 @@ export const postpartumClinicians = {
       bio: [
         "For questions about your baby's health, feeding, growth and early development, The Birthwave also offers a dedicated newborn and paediatric care pathway.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Dr. Deepika Sivathanu",
-        placeholderLabel: "Dr. Deepika Sivathanu — placeholder",
-      },
       profileHref: "/doctors/dr-deepika-sivathanu",
       pathwayHref: "/services/newborn-pediatric-care",
       pathwayLabel: "Explore Newborn & Paediatric Care",
@@ -681,7 +667,7 @@ export const postpartumEnquiry = {
     "At The Birthwave, postpartum care begins by understanding how you're recovering and what kind of support may be appropriate for you.",
     "You don't need to have everything figured out before reaching out.",
   ],
-  primaryCta: { label: "BOOK A POSTNATAL CONSULTATION", href: "/contact?service=postpartum-care" },
+  primaryCta: { label: "BOOK POSTNATAL VISIT", href: "/contact?service=postpartum-care" },
   secondaryCta: { label: "CHAT WITH OUR TEAM", href: "https://wa.me/917904251378" },
   clinicName: "The Birthwave",
   address: "No. 8/15, Mahalingapuram Main Road, Nungambakkam, Chennai – 600034",

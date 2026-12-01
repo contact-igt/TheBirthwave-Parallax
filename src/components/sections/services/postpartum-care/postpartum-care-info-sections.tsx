@@ -1,4 +1,4 @@
-import { postpartumFaq } from "@/content/pages/postpartum-care";
+import { postpartumFaq, postpartumImagery } from "@/content/pages/postpartum-care";
 import { ServiceFaqSection } from "../shared/service-faq-section";
 
 /**
@@ -11,6 +11,7 @@ export function PostpartumFaq() {
       eyebrow={postpartumFaq.eyebrow}
       heading={postpartumFaq.heading}
       items={postpartumFaq.items}
+      media={postpartumImagery.hero}
     />
   );
 }

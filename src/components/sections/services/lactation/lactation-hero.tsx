@@ -21,10 +21,10 @@ export function LactationHero() {
 
             <h1
               id="lactation-hero-heading"
-              className="mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink"
+              className="mt-3.5 font-display leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink"
             >
               {lactationHero.headingLead}{" "}
-              <span className="serif-emphasis font-medium text-terracotta-deep">
+              <span className="serif-emphasis text-terracotta-deep">
                 {lactationHero.headingEmphasis}
               </span>{" "}
               {lactationHero.headingTail}
@@ -41,12 +41,12 @@ export function LactationHero() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={lactationHero.primaryCta.href} className={styles.primaryBtn}>
-                <span>{lactationHero.primaryCta.label}</span>
-                <ArrowRight aria-hidden="true" className="size-3.5" />
+              <Link href={lactationHero.primaryCta.href} className={`${styles.primaryBtn} sm:w-auto`}>
+                <span className="min-w-0 text-balance">{lactationHero.primaryCta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
-              <a href={lactationHero.secondaryCta.href} className={styles.secondaryBtn}>
-                {lactationHero.secondaryCta.label}
+              <a href={lactationHero.secondaryCta.href} className={`${styles.secondaryBtn} sm:w-auto`}>
+                <span className="min-w-0 text-balance">{lactationHero.secondaryCta.label}</span>
               </a>
             </div>
 
@@ -56,7 +56,7 @@ export function LactationHero() {
             </p>
           </div>
 
-          <div className="w-full">
+          <div className="order-first w-full lg:order-none">
             <LactationImage
               imageKey="hero"
               corner="none"
