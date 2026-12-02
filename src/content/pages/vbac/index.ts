@@ -202,7 +202,7 @@ export const vbacFirstVisit = {
       body: "Discuss whether VBAC may be appropriate and what the next steps could involve.",
     },
   ],
-  cta: { label: "BOOK A VBAC CONSULTATION ↗", href: "/contact" },
+  cta: { label: "BOOK A VBAC CONSULTATION ↗", href: "/contact#contact-form" },
 } as const;
 
 export const vbacClinician = {
@@ -219,7 +219,7 @@ export const vbacClinician = {
       "Dr. Santoshi's approach focuses on understanding your previous experience, reviewing your current pregnancy and discussing your birth options with you.",
     ],
     photo: "/images/doctors/dr-santoshi-web.jpg",
-    primaryCta: { label: "BOOK A CONSULTATION ↗", href: "/contact" },
+    primaryCta: { label: "BOOK A CONSULTATION ↗", href: "/contact#contact-form" },
     secondaryCta: { label: "VIEW FULL PROFILE ↗", href: "/doctors/dr-santoshi-nandigam" },
   },
 } as const;
@@ -267,7 +267,7 @@ export const vbacPractical = {
       lines: ["+91 79042 51378"],
     },
   ],
-  cta: { label: "BOOK A CONSULTATION ↗", href: "/contact" },
+  cta: { label: "BOOK A CONSULTATION ↗", href: "/contact#contact-form" },
 } as const;
 
 export const vbacFaq = {
@@ -347,7 +347,7 @@ export const vbacEnquiry = {
 
 export const vbacMobileCta = {
   label: "Book a VBAC Consultation",
-  href: "/contact",
+  href: "/contact#contact-form",
 } as const;
 
 export const vbacRelatedCare = {

@@ -49,7 +49,7 @@ export function VaginismusPractical() {
                 <Phone className="size-4 text-terracotta-deep" aria-hidden="true" />
                 <span>{vaginismusPractical.phone}</span>
               </a>
-              <Button href="/contact" variant="primary">
+              <Button href="/contact#contact-form" variant="primary">
                 BOOK A PRIVATE CONSULTATION
               </Button>
             </div>

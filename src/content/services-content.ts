@@ -599,7 +599,7 @@ export const servicesHero = {
   supporting:
     "Explore care for women’s health, pregnancy preparation, pregnancy, recovery and your baby’s early years. Start with what matters to you, and find the support that fits your stage of life.",
   primaryCta: { label: "Find your care", href: "#find-care" },
-  secondaryCta: { label: "Request an appointment", href: "/contact" },
+  secondaryCta: { label: "Request an appointment", href: "/contact#contact-form" },
   note: "Consultations by appointment · Chennai",
   media: {
     alt: "A mother and newborn together in a calm, softly lit consultation setting.",
@@ -670,7 +670,7 @@ export const doorwaysCareFinder = {
   helpPanel: {
     heading: "Unsure where to begin?",
     linkText: "Talk to our team",
-    linkHref: "/contact",
+    linkHref: "/contact#contact-form",
   },
 } as const;
 
@@ -795,7 +795,7 @@ export const servicesFinalCta = {
   headingLines: ["Ready to begin, or not sure", "where to start?"],
   supporting:
     "Whether you know exactly which service you need or simply want guidance on the right place to begin, our care team is here to listen and help you take the next step.",
-  primaryCta: { label: "Request an appointment", href: "/contact" },
+  primaryCta: { label: "Request an appointment", href: "/contact#contact-form" },
   secondaryCta: {
     label: "Chat on WhatsApp",
     href: "https://wa.me/917904251378",

@@ -23,7 +23,7 @@ export const pregnancyLandingHero = {
     "At The Birthwave, pregnancy care brings together obstetric consultations, pregnancy monitoring, guidance on recommended tests and scans, nutrition, physical and emotional wellbeing, and preparation for childbirth.",
     "Every pregnancy is different. Your care is planned around your medical needs, personal concerns and the changes that happen along the way.",
   ],
-  primaryCta: { label: "REQUEST A CONSULTATION ↗", href: "/contact" },
+  primaryCta: { label: "REQUEST A CONSULTATION ↗", href: "/contact#contact-form" },
   secondaryCta: { label: "Explore Your First Visit ↗", href: "#pregnancy-first" },
   location: "The Birthwave · Nungambakkam, Chennai",
 } as const;
@@ -347,7 +347,7 @@ export const pregnancyLandingRelatedCare = {
 
 export const pregnancyLandingMobileCta = {
   label: "Request a Consultation",
-  href: "/contact",
+  href: "/contact#contact-form",
 } as const;
 
 export const pregnancyLandingFinalCta = {
@@ -357,7 +357,7 @@ export const pregnancyLandingFinalCta = {
     "Whether you're early in pregnancy, planning your care pathway, or seeking a supportive second opinion, our team is here to listen and guide you forward.",
   primaryCta: {
     label: "Request a consultation",
-    href: "/contact",
+    href: "/contact#contact-form",
   },
   secondaryCta: {
     label: "Ask a question",

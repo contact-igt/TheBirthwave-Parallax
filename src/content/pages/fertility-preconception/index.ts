@@ -40,7 +40,7 @@ export const fertilityHero = {
     "Whether you're preparing for pregnancy, have questions about your fertility or have been trying to conceive, understanding your reproductive health is an important first step.",
     "At The Birthwave, fertility and preconception care begins with understanding your health, menstrual cycle, lifestyle, concerns and pregnancy plans. From preparing for natural conception to exploring fertility treatments when medically appropriate, the focus is on helping you understand your options and make informed decisions.",
   ],
-  primaryCta: { label: "BOOK A FERTILITY CONSULTATION →", href: "/contact" },
+  primaryCta: { label: "BOOK A FERTILITY CONSULTATION →", href: "/contact#contact-form" },
   secondaryCta: { label: "Explore Your Fertility Options ↓", href: "#fertility-options" },
   location: "Nungambakkam, Chennai",
   locationNote: "Consultations by appointment",
@@ -205,7 +205,7 @@ export const fertilityClinicians = {
         "Her consultations consider medical guidance alongside nutrition, emotional well-being and supportive lifestyle practices, helping you understand the options relevant to your reproductive health.",
       ],
       bookLabel: "BOOK CONSULTATION →",
-      bookHref: "/contact",
+      bookHref: "/contact#contact-form",
       viewProfileLabel: "View Full Profile →",
       profileHref: "/doctors/dr-santoshi-nandigam",
     },
@@ -236,7 +236,7 @@ export const fertilityFirstConsultation = {
       body: "Your doctor can explain whether preconception guidance, follow-up, investigations or fertility treatment may be appropriate based on your individual circumstances.",
     },
   ],
-  cta: { label: "BOOK A FERTILITY CONSULTATION →", href: "/contact" },
+  cta: { label: "BOOK A FERTILITY CONSULTATION →", href: "/contact#contact-form" },
 } as const;
 
 export const fertilityVisit = {
@@ -275,7 +275,7 @@ export const fertilityVisit = {
   ],
   closing:
     "Don't have all these details? You can still book a consultation and discuss what information may be needed.",
-  cta: { label: "BOOK AN APPOINTMENT →", href: "/contact" },
+  cta: { label: "BOOK AN APPOINTMENT →", href: "/contact#contact-form" },
   directionsLabel: "Open in Maps",
 } as const;
 
@@ -403,5 +403,5 @@ export const fertilityEnquiry = {
 
 export const fertilityMobileCta = {
   label: "Book a Fertility Consultation",
-  href: "/contact",
+  href: "/contact#contact-form",
 } as const;

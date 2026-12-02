@@ -220,7 +220,7 @@ export const caesareanBirthRelatedCare = {
     { title: "Pregnancy & Antenatal Care ↗", description: "Pregnancy monitoring, consultations and preparation.", href: "/services/pregnancy-antenatal-care" },
     { title: "Birth Preparation & Childbirth Education ↗", description: "Understand labour, birth options, birth preferences and newborn care.", href: "/services/birth-preparation" },
     { title: "Natural Birth ↗", description: "Learn about supporting physiological labour when clinically appropriate.", href: "/services/natural-birth" },
-    { title: "Vaginal Delivery ↗", description: "Explore vaginal birth and individual birth planning.", href: "/contact?service=vaginal-birth" },
+    { title: "Vaginal Delivery ↗", description: "Explore vaginal birth and individual birth planning.", href: "/contact?service=vaginal-birth#contact-form" },
     { title: "VBAC (Vaginal Birth After Caesarean) ↗", description: "Understand birth options following a previous Caesarean.", href: "/services/vbac" },
     { title: "Postpartum Recovery & Care ↗", description: "Support for physical recovery, lactation and emotional wellbeing after childbirth.", href: "/services#postpartum-care" },
     { title: "Newborn & Paediatric Care ↗", description: "Medical care and guidance for your newborn's health and development.", href: "/services#newborn-care" },

@@ -69,5 +69,5 @@ export const aboutClinicStrip = {
   directionsHref:
     "https://maps.google.com/?q=No.+8%2F15%2C+Mahalingapuram+Main+Road%2C+Nungambakkam%2C+Chennai+%E2%80%93+600034",
   appointmentLabel: "Book an Appointment",
-  appointmentHref: "/contact",
+  appointmentHref: "/contact#contact-form",
 } as const;

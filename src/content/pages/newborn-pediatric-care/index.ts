@@ -54,7 +54,7 @@ export const newbornHero = {
     "At The BirthWave, newborn and paediatric care focuses on understanding your child's health, supporting healthy growth and development, and helping you make informed decisions as a parent.",
     "From newborn health assessments and vaccination guidance to feeding concerns and childhood illnesses, our paediatric care is here for the questions and health needs that arise as your child grows.",
   ],
-  primaryCta: { label: "Book a Paediatric Consultation", href: "/contact" },
+  primaryCta: { label: "Book a Paediatric Consultation", href: "/contact#contact-form" },
   secondaryCta: { label: "Explore Newborn Care", href: "#what-we-cover" },
   location: "The BirthWave · Nungambakkam, Chennai · By appointment",
 } as const;
@@ -184,7 +184,7 @@ export const newbornHealthChecks = {
   ],
   closingHeading: "Early check-ups are not only for babies who are unwell.",
   closingBody: "They are also an opportunity to understand your baby's needs and address your questions.",
-  cta: { label: "Book a Newborn Check-up", href: "/contact" },
+  cta: { label: "Book a Newborn Check-up", href: "/contact#contact-form" },
 } as const;
 
 export const newbornFeeding = {
@@ -357,7 +357,7 @@ export const childhoodHealthConcerns = {
   ],
   closingHeading: "Avoid self-medicating infants.",
   closingBody: "Medicines, including antibiotics and cough preparations, should not be given without age-appropriate medical advice.",
-  cta: { label: "Book a Child Health Consultation", href: "/contact" },
+  cta: { label: "Book a Child Health Consultation", href: "/contact#contact-form" },
 } as const;
 
 export const newbornEverydayCare = {
@@ -441,7 +441,7 @@ export const newbornFirstConsultation = {
     "You can contact The BirthWave to enquire about a paediatric consultation, even if your baby was born elsewhere.",
     "The team can clarify available appointments and any records needed.",
   ],
-  cta: { label: "Book Your Baby's Consultation", href: "/contact" },
+  cta: { label: "Book Your Baby's Consultation", href: "/contact#contact-form" },
 } as const;
 
 export const newbornClinician = {
@@ -460,7 +460,7 @@ export const newbornClinician = {
   ],
   profileLabel: "View Full Profile",
   bookLabel: "Book a Consultation with Dr. Deepika",
-  bookHref: "/contact",
+  bookHref: "/contact#contact-form",
   availabilityNote: "Consultations are subject to the doctor's availability.",
 } as const;
 

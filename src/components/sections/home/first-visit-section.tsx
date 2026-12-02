@@ -297,7 +297,7 @@ export function FirstVisitSection() {
           ease="power2.out"
           className="mt-14 sm:mt-16 lg:mt-20 flex justify-center"
         >
-          <Button href="/contact" variant="primary">
+          <Button href="/contact#contact-form" variant="primary">
             Request a Consultation
           </Button>
         </AnimatedContent>

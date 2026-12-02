@@ -319,7 +319,7 @@ export const doctorsHero = {
     "The Birthwave brings together specialists across women's health, pregnancy, birth, recovery and newborn care so that support continues across the full journey.",
   primaryCta: {
     label: "Book a Consultation",
-    href: "/contact",
+    href: "/contact#contact-form",
     todo: "Placeholder destination — no booking flow exists yet (see site-content.ts's own finalCta/hero TODOs).",
   },
   secondaryCta: {
@@ -486,7 +486,7 @@ export const doctorsAppointmentCta = {
     "Tell us where you are in your journey and we'll help you find the right place to begin.",
   primaryCta: {
     label: "Book an Appointment",
-    href: "/contact",
+    href: "/contact#contact-form",
     todo: "Placeholder destination — no booking flow exists yet (see site-content.ts's own finalCta TODO).",
   },
   secondaryCta: {
@@ -534,7 +534,7 @@ export const doctorsEnquiryForm = {
 
 export const founderSectionContent = {
   eyebrow: "Founder",
-  cta: { label: "Book an Appointment", href: "/contact" },
+  cta: { label: "Book an Appointment", href: "/contact#contact-form" },
 } as const;
 
 export const medicalTeamGridContent = {

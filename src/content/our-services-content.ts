@@ -11,7 +11,7 @@ export const ourServicesHero = {
     "Our approach considers physical, hormonal, emotional and lifestyle factors, with care tailored to individual needs.",
   ],
   primaryCta: { label: "FIND YOUR CARE →", href: "#service-navigation" },
-  secondaryCta: { label: "BOOK A CONSULTATION →", href: "/contact" },
+  secondaryCta: { label: "BOOK A CONSULTATION →", href: "/contact#contact-form" },
 } as const;
 
 export const serviceNavigation = {
@@ -100,7 +100,7 @@ export const womensHealthSection = {
     {
       title: "Mental & Emotional Well-being",
       body: "Psychological and emotional well-being support for concerns arising during adolescence, reproductive years, pregnancy, postpartum, perimenopause and menopause.",
-      cta: { label: "ENQUIRE ABOUT EMOTIONAL WELL-BEING →", href: "/contact?service=emotional-wellbeing" },
+      cta: { label: "ENQUIRE ABOUT EMOTIONAL WELL-BEING →", href: "/contact?service=emotional-wellbeing#contact-form" },
     },
     {
       title: "Perimenopause, Menopause & Post-Menopause",
@@ -137,22 +137,22 @@ export const fertilityPreconceptionSection = {
     {
       title: "Planned Egg Freezing (Social Egg Freezing)",
       body: "Planned egg freezing, medically known as oocyte cryopreservation, involves collecting and freezing eggs for possible future use. Women considering this option can discuss fertility preservation, age-related considerations, medical assessment, potential limitations and specialist treatment pathways. Egg freezing does not guarantee a future pregnancy.",
-      cta: { label: "ENQUIRE ABOUT EGG FREEZING →", href: "/contact?service=egg-freezing" },
+      cta: { label: "ENQUIRE ABOUT EGG FREEZING →", href: "/contact?service=egg-freezing#contact-form" },
     },
     {
       title: "Oncofertility & Fertility Preservation",
       body: "Some cancer treatments may affect future fertility. Oncofertility care involves timely discussions about reproductive health and fertility preservation before treatments that may affect ovarian function. Depending on the medical circumstances, options such as egg, embryo or ovarian tissue freezing may be considered through an appropriate fertility preservation specialist. Decisions require coordination with the treating oncology team and should not unnecessarily delay cancer treatment.",
-      cta: { label: "ENQUIRE ABOUT ONCOFERTILITY →", href: "/contact?service=oncofertility" },
+      cta: { label: "ENQUIRE ABOUT ONCOFERTILITY →", href: "/contact?service=oncofertility#contact-form" },
     },
     {
       title: "Preconception Nutrition",
       body: "Nutritional assessment and individual guidance to address dietary needs, nutritional deficiencies and relevant metabolic concerns while preparing for pregnancy.",
-      cta: { label: "ENQUIRE ABOUT NUTRITION SUPPORT →", href: "/contact?service=nutrition" },
+      cta: { label: "ENQUIRE ABOUT NUTRITION SUPPORT →", href: "/contact?service=nutrition#contact-form" },
     },
     {
       title: "Strength & Conditioning",
       body: "Appropriate exercise and strength-conditioning guidance to support physical fitness, mobility and general well-being before pregnancy.",
-      cta: { label: "EXPLORE FITNESS & WELLNESS →", href: "/contact?service=fitness-movement" },
+      cta: { label: "EXPLORE FITNESS & WELLNESS →", href: "/contact?service=fitness-movement#contact-form" },
     },
   ],
 } as const;
@@ -278,7 +278,7 @@ export const birthOptionsSection = {
     {
       title: "Water Birth",
       body: "Water birth involves delivering a baby while immersed in water. Water immersion during labour is a separate option. Women interested in water birth can discuss their preferences, medical suitability, potential risks and the arrangements required for safe monitoring and delivery. Availability depends on the necessary facilities, trained professionals, clinical protocols and individual assessment.",
-      cta: { label: "DISCUSS WATER BIRTH →", href: "/contact?service=water-birth" },
+      cta: { label: "DISCUSS WATER BIRTH →", href: "/contact?service=water-birth#contact-form" },
     },
   ],
 } as const;
@@ -331,32 +331,32 @@ export const postpartumSection = {
     {
       title: "Postpartum Recovery",
       body: "Postnatal consultations to assess recovery, healing, physical symptoms and maternal well-being following childbirth.",
-      cta: { label: "ENQUIRE ABOUT POSTPARTUM CARE →", href: "/contact?service=postpartum-care" },
+      cta: { label: "ENQUIRE ABOUT POSTPARTUM CARE →", href: "/contact?service=postpartum-care#contact-form" },
     },
     {
       title: "Lactation & Breastfeeding Support",
       body: "Professional guidance for breastfeeding, latching difficulties, feeding concerns, milk-supply questions and early infant feeding.",
-      cta: { label: "ENQUIRE ABOUT LACTATION SUPPORT →", href: "/contact?service=lactation" },
+      cta: { label: "ENQUIRE ABOUT LACTATION SUPPORT →", href: "/contact?service=lactation#contact-form" },
     },
     {
       title: "Pelvic Health & Physiotherapy",
       body: "Assessment and appropriate physiotherapy guidance for postpartum pelvic-floor concerns, musculoskeletal symptoms and physical recovery.",
-      cta: { label: "ENQUIRE ABOUT PELVIC HEALTH →", href: "/contact?service=pelvic-health" },
+      cta: { label: "ENQUIRE ABOUT PELVIC HEALTH →", href: "/contact?service=pelvic-health#contact-form" },
     },
     {
       title: "Postpartum Mental Health",
       body: "Support for emotional changes, anxiety, low mood, stress, adjustment difficulties and other psychological concerns after childbirth. Concerns suggestive of postpartum depression or other mental health conditions may require further professional assessment and treatment.",
-      cta: { label: "ENQUIRE ABOUT MATERNAL MENTAL HEALTH →", href: "/contact?service=maternal-mental-health" },
+      cta: { label: "ENQUIRE ABOUT MATERNAL MENTAL HEALTH →", href: "/contact?service=maternal-mental-health#contact-form" },
     },
     {
       title: "Physical Fitness & Postpartum Wellness",
       body: "Individual guidance on returning to physical activity, rebuilding functional strength and addressing recovery-related fitness concerns.",
-      cta: { label: "ENQUIRE ABOUT POSTPARTUM WELLNESS →", href: "/contact?service=postpartum-fitness" },
+      cta: { label: "ENQUIRE ABOUT POSTPARTUM WELLNESS →", href: "/contact?service=postpartum-fitness#contact-form" },
     },
     {
       title: "Parenting & Family Adjustment",
       body: "Supportive guidance for parents navigating newborn care, changing routines, feeding, sleep-related questions and the emotional adjustments of parenthood.",
-      cta: { label: "ENQUIRE ABOUT PARENTING SUPPORT →", href: "/contact?service=parenting-support" },
+      cta: { label: "ENQUIRE ABOUT PARENTING SUPPORT →", href: "/contact?service=parenting-support#contact-form" },
     },
   ],
 } as const;
@@ -397,7 +397,7 @@ export const newbornPediatricSection = {
   ],
   cta: {
     label: "ENQUIRE ABOUT PAEDIATRIC CARE →",
-    href: "/contact?service=paediatric-care",
+    href: "/contact?service=paediatric-care#contact-form",
   },
 } as const;
 
@@ -411,7 +411,7 @@ export const findYourCareSection = {
     "Tell us what you would like help with, and the team can guide you towards an appropriate consultation.",
   ],
   primaryCta: { label: "FIND YOUR CARE →", href: "#service-navigation" },
-  secondaryCta: { label: "CONTACT OUR TEAM →", href: "/contact" },
+  secondaryCta: { label: "CONTACT OUR TEAM →", href: "/contact#contact-form" },
 } as const;
 
 export const ourApproachSection = {
@@ -431,7 +431,7 @@ export const ourServicesFinalCta = {
   eyebrow: "START WITH A CONVERSATION",
   heading: "Whatever your concern, start with a conversation.",
   body: "Whether you have a gynaecological concern, are exploring fertility options, preparing for childbirth, recovering after delivery or seeking newborn and paediatric care, The Birthwave provides consultations across different areas of women's and children's health.",
-  primaryCta: { label: "BOOK A CONSULTATION →", href: "/contact" },
+  primaryCta: { label: "BOOK A CONSULTATION →", href: "/contact#contact-form" },
   secondaryCta: {
     label: "CHAT ON WHATSAPP →",
     href: "https://wa.me/917904251378",

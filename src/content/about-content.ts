@@ -193,6 +193,6 @@ export const aboutAppointmentCta = {
     "Whether you are seeking women's healthcare, planning a pregnancy, preparing for childbirth or navigating recovery, The Birthwave offers a place to begin with a conversation.",
   primaryCta: {
     label: "Book a Consultation",
-    href: "/contact",
+    href: "/contact#contact-form",
   },
 } as const;

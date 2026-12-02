@@ -71,7 +71,7 @@ export const gynaecologyHero = {
     "At The Birthwave, we provide gynaecological consultations that begin with understanding your symptoms, medical history, concerns and individual health needs.",
     "Whether you're visiting a gynaecologist for the first time, managing an ongoing condition or simply looking for clarity, we're here to help you understand your health and the care options available.",
   ],
-  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology" },
+  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
   secondaryCta: { label: "EXPLORE AREAS OF CARE", href: "#gynaecology-care-areas" },
   location: "The Birthwave · Nungambakkam, Chennai · By appointment",
 } as const;
@@ -339,7 +339,7 @@ export const gynaecologyFirstConsultation = {
   importantNoteTitle: "An important thing to know",
   importantNoteBody:
     "Not every gynaecology appointment requires an internal examination. You can ask why an examination is recommended, discuss your concerns and make decisions about your care with appropriate information and consent.",
-  cta: { label: "BOOK YOUR FIRST CONSULTATION", href: "/contact?service=gynaecology" },
+  cta: { label: "BOOK YOUR FIRST CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
 } as const;
 
 export const gynaecologyClinicians = {
@@ -446,7 +446,7 @@ export const gynaecologyVisit = {
     "Nungambakkam, Chennai – 600034.",
   ],
   note: "Consultations are available by appointment.",
-  cta: { label: "REQUEST AN APPOINTMENT", href: "/contact?service=gynaecology" },
+  cta: { label: "REQUEST AN APPOINTMENT", href: "/contact?service=gynaecology#contact-form" },
 } as const;
 
 export const gynaecologyFaq = {
@@ -528,7 +528,7 @@ export const gynaecologyEnquiry = {
     "Whether you're looking for answers about your periods, managing a hormonal condition, navigating menopause or seeking preventive gynaecological guidance, The Birthwave offers a place to discuss your health and understand your options.",
     "You don't need to know exactly which treatment or investigation you may need before reaching out.",
   ],
-  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology" },
+  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
   secondaryCta: { label: "CHAT WITH OUR TEAM", href: "https://wa.me/917904251378" },
   clinicName: "The Birthwave",
   address: "No. 8/15, Mahalingapuram Main Road, Nungambakkam, Chennai – 600034",
@@ -546,5 +546,5 @@ export const gynaecologyEnquiry = {
 
 export const gynaecologyMobileCta = {
   label: "Book a Gynaecology Consultation",
-  href: "/contact?service=gynaecology",
+  href: "/contact?service=gynaecology#contact-form",
 } as const;

@@ -85,7 +85,7 @@ export const postpartumHero = {
     "At The Birthwave, postpartum care brings together medical follow-up and relevant support for physical healing, pelvic health, breastfeeding and emotional well-being.",
     "Because caring for your baby and caring for yourself are both important.",
   ],
-  primaryCta: { label: "BOOK A POSTNATAL CONSULTATION", href: "/contact?service=postpartum-care" },
+  primaryCta: { label: "BOOK A POSTNATAL CONSULTATION", href: "/contact?service=postpartum-care#contact-form" },
   secondaryCta: { label: "EXPLORE POSTPARTUM CARE", href: "#postpartum-covers" },
   location: "The Birthwave · Nungambakkam, Chennai · By appointment",
 } as const;
@@ -129,7 +129,7 @@ export const postpartumUnderstanding = {
     "You don't need to decide on your own whether a symptom is part of recovery or needs attention.",
     "A postnatal consultation can help you understand what you're experiencing.",
   ],
-  cta: { label: "DISCUSS YOUR RECOVERY", href: "/contact?service=postpartum-care" },
+  cta: { label: "DISCUSS YOUR RECOVERY", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumCovers = {
@@ -261,7 +261,7 @@ export const postpartumDeliveryRecovery = {
     "Whether you had a vaginal delivery or a C-section, your postnatal care should consider physical healing, pelvic health, emotional well-being, feeding concerns and appropriate medical follow-up.",
     "There isn't a correct speed at which every woman should recover.",
   ],
-  cta: { label: "BOOK A RECOVERY VISIT", href: "/contact?service=postpartum-care" },
+  cta: { label: "BOOK A RECOVERY VISIT", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumPelvicRehab = {
@@ -305,7 +305,7 @@ export const postpartumPelvicRehab = {
     "Pelvic-floor recovery is not always about strengthening alone.",
     "Some women may need help with muscle coordination, relaxation, pain management or other concerns. An individual assessment is important before deciding on a rehabilitation programme.",
   ],
-  cta: { label: "ENQUIRE ABOUT PELVIC HEALTH SUPPORT", href: "/contact?service=postpartum-care" },
+  cta: { label: "ENQUIRE ABOUT PELVIC HEALTH SUPPORT", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumBreastfeeding = {
@@ -343,7 +343,7 @@ export const postpartumBreastfeeding = {
     "The Birthwave's care team includes lactation and paediatric professionals who can support relevant feeding and newborn-care concerns according to individual needs.",
     "Your recovery and your baby's well-being are connected, but each deserves appropriate attention.",
   ],
-  cta: { label: "EXPLORE LACTATION & BREASTFEEDING SUPPORT", href: "/contact?service=postpartum-care" },
+  cta: { label: "EXPLORE LACTATION & BREASTFEEDING SUPPORT", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumEmotional = {
@@ -390,7 +390,7 @@ export const postpartumEmotional = {
   ],
   importantNote:
     "Important: Thoughts of harming yourself or your baby, hallucinations, severe confusion or rapidly changing behaviour require immediate emergency medical assessment.",
-  cta: { label: "Enquire about emotional support", href: "/contact?service=postpartum-care" },
+  cta: { label: "Enquire about emotional support", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumSafety = {
@@ -473,7 +473,7 @@ export const postpartumTimeline = {
   individualTitle: "Your follow-up should be individual",
   individualBody:
     "Regular postnatal check-ups are important. Your obstetrician or treating team can explain the timing of appointments, including any early reviews required because of your delivery or medical history.",
-  cta: { label: "DISCUSS YOUR POSTNATAL FOLLOW-UP", href: "/contact?service=postpartum-care" },
+  cta: { label: "DISCUSS YOUR POSTNATAL FOLLOW-UP", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumFirstConsultation = {
@@ -512,7 +512,7 @@ export const postpartumFirstConsultation = {
     "Questions about recovery, feeding, pelvic health, intimacy or contraception.",
   ] as const,
   bringNote: "You can still begin with a consultation if you do not have every document.",
-  cta: { label: "BOOK YOUR POSTNATAL CONSULTATION", href: "/contact?service=postpartum-care" },
+  cta: { label: "BOOK YOUR POSTNATAL CONSULTATION", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumClinicians = {
@@ -531,7 +531,7 @@ export const postpartumClinicians = {
       "Her approach considers the mother's individual experience and the need for appropriate follow-up beyond delivery.",
     ],
     profileHref: "/doctors/dr-santoshi-nandigam",
-    cta: { label: "BOOK A POSTNATAL VISIT", href: "/contact?service=postpartum-care" },
+    cta: { label: "BOOK A POSTNATAL VISIT", href: "/contact?service=postpartum-care#contact-form" },
   },
   teamMembers: [
     {
@@ -673,7 +673,7 @@ export const postpartumEnquiry = {
     "At The Birthwave, postpartum care begins by understanding how you're recovering and what kind of support may be appropriate for you.",
     "You don't need to have everything figured out before reaching out.",
   ],
-  primaryCta: { label: "BOOK POSTNATAL VISIT", href: "/contact?service=postpartum-care" },
+  primaryCta: { label: "BOOK POSTNATAL VISIT", href: "/contact?service=postpartum-care#contact-form" },
   secondaryCta: { label: "CHAT WITH OUR TEAM", href: "https://wa.me/917904251378" },
   clinicName: "The Birthwave",
   address: "No. 8/15, Mahalingapuram Main Road, Nungambakkam, Chennai – 600034",
@@ -685,5 +685,5 @@ export const postpartumEnquiry = {
 
 export const postpartumMobileCta = {
   label: "BOOK A POSTNATAL CONSULTATION",
-  href: "/contact?service=postpartum-care",
+  href: "/contact?service=postpartum-care#contact-form",
 } as const;

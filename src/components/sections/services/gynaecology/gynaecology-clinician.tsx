@@ -97,7 +97,7 @@ export function GynaecologyClinician() {
 
                     <div className={`mt-5 gap-2.5 ${styles.cardActions}`}>
                       {isSingle ? (
-                        <Link href="/contact?service=gynaecology" className={styles.primaryBtn}>
+                        <Link href="/contact?service=gynaecology#contact-form" className={styles.primaryBtn}>
                           <span>BOOK A GYNAECOLOGY CONSULTATION</span>
                           <ArrowRight aria-hidden="true" className="size-3.5" />
                         </Link>

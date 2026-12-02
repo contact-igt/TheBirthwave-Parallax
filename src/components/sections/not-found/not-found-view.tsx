@@ -78,7 +78,7 @@ const SEARCHABLE_ITEMS: SearchResultItem[] = [
   {
     title: "Care Concierge & Appointments",
     category: "Support",
-    href: "/contact",
+    href: "/contact#contact-form",
     hint: "Speak with patient navigators or schedule visits",
   },
 ];
@@ -531,7 +531,7 @@ export function NotFoundView() {
               </div>
               <div>
                 <Link
-                  href="/contact?service=emotional-wellbeing"
+                  href="/contact?service=emotional-wellbeing#contact-form"
                   className="hover:text-[#8c4d38] transition-colors"
                 >
                   Perinatal Mental Health

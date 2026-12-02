@@ -80,7 +80,7 @@ export const nutritionHero = {
   ],
   primaryCta: {
     label: "BOOK A WELL-BEING CONSULTATION",
-    href: "/contact?service=nutrition-emotional-wellbeing",
+    href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
   },
   secondaryCta: {
     label: "EXPLORE HOW WE CAN HELP",
@@ -198,7 +198,7 @@ export const nutritionEmotionalSupport = {
   closingNote: "You don't have to wait until your concerns become overwhelming to talk about them.",
   cta: {
     label: "ENQUIRE ABOUT EMOTIONAL WELL‑BEING SUPPORT",
-    href: "/contact?service=nutrition-emotional-wellbeing",
+    href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
   },
 } as const;
 
@@ -257,7 +257,7 @@ export const nutritionCovers = {
   ],
   cta: {
     label: "ENQUIRE ABOUT PREGNANCY NUTRITION",
-    href: "/contact?service=nutrition-emotional-wellbeing",
+    href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
   },
 } as const;
 
@@ -449,7 +449,7 @@ export const nutritionFirstConsultation = {
     "If something feels unclear, or you have concerns about a suggested approach, you can discuss those before deciding how to proceed.",
   cta: {
     label: "REQUEST A CONSULTATION",
-    href: "/contact?service=nutrition-emotional-wellbeing",
+    href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
   },
 } as const;
 
@@ -579,7 +579,7 @@ export const nutritionEnquiry = {
   ],
   primaryCta: {
     label: "BOOK A WELL-BEING CONSULTATION",
-    href: "/contact?service=nutrition-emotional-wellbeing",
+    href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
   },
   secondaryCta: {
     label: "CHAT WITH OUR TEAM",
@@ -592,5 +592,5 @@ export const nutritionEnquiry = {
 
 export const nutritionMobileCta = {
   label: "BOOK A WELL-BEING CONSULTATION",
-  href: "/contact?service=nutrition-emotional-wellbeing",
+  href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
 } as const;

@@ -163,7 +163,7 @@ function RelatedCareCta({ doctor, className }: { doctor: DoctorContent; classNam
   // generic booking link, never a guessed service mapping.
   return (
     <Link
-      href="/contact"
+      href="/contact#contact-form"
       aria-label={`Book a Consultation with ${doctor.name}`}
       className={cx(
         "group inline-flex w-fit items-center gap-1.5 rounded-xs py-1 font-body text-sm font-semibold text-terracotta-deep transition-colors duration-[var(--duration-fast)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus-ring)]",

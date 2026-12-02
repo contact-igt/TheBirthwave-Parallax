@@ -85,7 +85,7 @@ export const lactationHero = {
     "At The Birthwave, our lactation support focuses on understanding your feeding experience, addressing practical difficulties and helping you make informed decisions about feeding your baby.",
     "Whether you're preparing to breastfeed, finding the early days challenging or adjusting to a new feeding routine, you can reach out for guidance suited to your needs.",
   ],
-  primaryCta: { label: "BOOK A LACTATION CONSULTATION", href: "/contact?service=lactation" },
+  primaryCta: { label: "BOOK A LACTATION CONSULTATION", href: "/contact?service=lactation#contact-form" },
   secondaryCta: { label: "EXPLORE BREASTFEEDING SUPPORT", href: "#lactation-covers" },
   location: "The Birthwave · Nungambakkam, Chennai · By appointment",
 } as const;
@@ -130,7 +130,7 @@ export const lactationUnderstanding = {
     "Your questions deserve more than a quick answer.",
     "Lactation counselling offers an opportunity to understand feeding concerns in the context of both your health and your baby's needs.",
   ],
-  cta: { label: "TALK TO OUR LACTATION TEAM", href: "/contact?service=lactation" },
+  cta: { label: "TALK TO OUR LACTATION TEAM", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationCovers = {
@@ -259,7 +259,7 @@ export const lactationLatching = {
     "If a possible tongue-tie or another medical concern is suspected, an appropriately qualified clinician can assess whether further investigation or treatment is indicated.",
   ],
   closingNote: "Breastfeeding should not mean enduring ongoing pain without help.",
-  cta: { label: "GET HELP WITH LATCHING & POSITIONING", href: "/contact?service=lactation" },
+  cta: { label: "GET HELP WITH LATCHING & POSITIONING", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationSupply = {
@@ -310,7 +310,7 @@ export const lactationSupply = {
     "There is no single food, drink, supplement or technique that reliably resolves every low milk-supply concern.",
     "A suitable plan should consider both the mother's health and the baby's nutritional needs.",
   ],
-  cta: { label: "DISCUSS MILK SUPPLY CONCERNS", href: "/contact?service=lactation" },
+  cta: { label: "DISCUSS MILK SUPPLY CONCERNS", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationBirthExperiences = {
@@ -401,7 +401,7 @@ export const lactationPumping = {
     "A feeding routine should take account of your baby's nutritional needs, your health and the circumstances of your day.",
     "Milk storage and pump-cleaning recommendations should follow current, reliable guidance.",
   ],
-  cta: { label: "ENQUIRE ABOUT PUMPING & FEEDING GUIDANCE", href: "/contact?service=lactation" },
+  cta: { label: "ENQUIRE ABOUT PUMPING & FEEDING GUIDANCE", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationTimeline = {
@@ -490,7 +490,7 @@ export const lactationFirstConsultation = {
     "Questions about latching, pain, milk supply, pumping or weaning.",
   ] as const,
   bringNote: "You can begin with a consultation even if you don't have all these details.",
-  cta: { label: "BOOK A LACTATION CONSULTATION", href: "/contact?service=lactation" },
+  cta: { label: "BOOK A LACTATION CONSULTATION", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationClinicians = {
@@ -512,7 +512,7 @@ export const lactationClinicians = {
       placeholderLabel: "Sheethal Sathya",
     },
     profileHref: "/doctors/sheethal-sathya",
-    cta: { label: "REQUEST A LACTATION CONSULTATION", href: "/contact?service=lactation" },
+    cta: { label: "REQUEST A LACTATION CONSULTATION", href: "/contact?service=lactation#contact-form" },
   },
   medicalSupportHeading: "Medical Support When Needed",
   medicalSupport: [
@@ -685,7 +685,7 @@ export const lactationEnquiry = {
     "At The Birthwave, lactation and breastfeeding support begins with understanding both your experience and your baby's needs.",
     "You don't need to have all the answers before reaching out.",
   ],
-  primaryCta: { label: "BOOK A LACTATION CONSULTATION", href: "/contact?service=lactation" },
+  primaryCta: { label: "BOOK A LACTATION CONSULTATION", href: "/contact?service=lactation#contact-form" },
   secondaryCta: { label: "CHAT WITH OUR TEAM", href: "https://wa.me/917904251378" },
   clinicName: "The Birthwave",
   address: "No. 8/15, Mahalingapuram Main Road, Nungambakkam, Chennai – 600034",
@@ -697,5 +697,5 @@ export const lactationEnquiry = {
 
 export const lactationMobileCta = {
   label: "BOOK A LACTATION CONSULTATION",
-  href: "/contact?service=lactation",
+  href: "/contact?service=lactation#contact-form",
 } as const;
