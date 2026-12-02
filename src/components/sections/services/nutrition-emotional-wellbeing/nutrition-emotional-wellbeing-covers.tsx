@@ -1,25 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  Activity,
-  Apple,
-  ArrowRight,
-  Calendar,
-  Droplet,
-  Stethoscope,
-  Utensils,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { nutritionCovers } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionImage } from "./nutrition-emotional-wellbeing-image";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
 import styles from "./nutrition-page.module.css";
 
-const NUTRITION_ICONS = {
-  utensils: Utensils,
-  calendar: Calendar,
-  apple: Apple,
-  droplet: Droplet,
-  activity: Activity,
-  stethoscope: Stethoscope,
+const COVER_ARTWORK = {
+  utensils: "nutrition-covers-balanced.webp",
+  calendar: "nutrition-covers-stages.webp",
+  apple: "nutrition-covers-nausea.webp",
+  droplet: "nutrition-covers-nutrients.webp",
+  activity: "nutrition-covers-metabolic.webp",
+  stethoscope: "nutrition-covers-medical.webp",
 } as const;
 
 /**
@@ -30,7 +23,7 @@ export function NutritionCovers() {
     <section
       id="nutrition-covers"
       aria-labelledby="nutrition-covers-heading"
-      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact} ${styles.consultationBackground}`}
     >
       <NutritionReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
@@ -55,7 +48,7 @@ export function NutritionCovers() {
               imageKey="nutrition"
               corner="tl"
               aspect="aspect-[16/10]"
-              sizes="(max-width: 1023px) 92vw, 440px"
+              sizes="(max-width: 1023px) 92vw, 42vw"
             />
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-paper-dim/55 p-5">
@@ -70,7 +63,7 @@ export function NutritionCovers() {
             </div>
 
             <div>
-              <Link href={nutritionCovers.cta.href} className={styles.primaryBtn}>
+              <Link href={nutritionCovers.cta.href} className={`${styles.primaryBtn} ${styles.responsiveCta}`}>
                 <span>{nutritionCovers.cta.label}</span>
                 <ArrowRight aria-hidden="true" className="size-3.5" />
               </Link>
@@ -78,39 +71,46 @@ export function NutritionCovers() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 className="font-display text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)]! leading-tight font-semibold text-ink">
               {nutritionCovers.gridHeading}
             </h3>
 
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ol role="list" className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {nutritionCovers.items.map((item) => {
-                const Icon = NUTRITION_ICONS[item.icon];
                 return (
-                  <article key={item.number} className={styles.careCard}>
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
-                        >
-                          <Icon className="size-4" strokeWidth={1.75} />
-                        </span>
-                        <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-ink-soft/75">
-                          {item.number}
-                        </span>
-                      </div>
+                  <li
+                    key={item.number}
+                    className="flex min-w-0 flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-white p-4 shadow-sm transition-colors duration-[var(--duration-fast)] hover:border-terracotta/65 lg:p-5"
+                  >
+                    <div className="relative flex justify-center">
+                      <span
+                        aria-hidden="true"
+                        className="absolute start-0 top-0 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold tabular-nums text-white"
+                      >
+                        {item.number}
+                      </span>
+                      <Image
+                        src={`/images/services/${COVER_ARTWORK[item.icon]}`}
+                        alt=""
+                        width={320}
+                        height={320}
+                        sizes="(min-width: 1024px) 128px, 112px"
+                        className="size-28 object-contain mix-blend-multiply lg:size-32"
+                      />
+                    </div>
 
-                      <h4 className="mt-3.5 font-display text-[1.0625rem] leading-snug font-semibold text-ink">
+                    <div className="min-w-0">
+                      <h4 className="font-display text-card-title leading-tight font-semibold text-ink">
                         {item.title}
                       </h4>
-                      <p className="mt-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                      <p className="mt-2 text-sm leading-[1.62] text-ink-soft sm:text-[0.9375rem]">
                         {item.body}
                       </p>
                     </div>
-                  </article>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           </div>
         </div>
       </NutritionReveal>

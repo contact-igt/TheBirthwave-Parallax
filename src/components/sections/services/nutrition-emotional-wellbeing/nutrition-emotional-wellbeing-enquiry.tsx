@@ -27,7 +27,7 @@ export function NutritionEnquiry() {
               imageKey="closing"
               corner="none"
               aspect="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[20rem]"
-              sizes="(max-width: 1023px) 92vw, 480px"
+              sizes="(max-width: 1023px) 92vw, (max-width: 1399px) 40vw, 565px"
             />
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
@@ -47,7 +47,7 @@ export function NutritionEnquiry() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={nutritionEnquiry.primaryCta.href} className={styles.primaryBtn}>
+                  <Link href={nutritionEnquiry.primaryCta.href} className={`${styles.primaryBtn} ${styles.responsiveCta}`}>
                     <span>{nutritionEnquiry.primaryCta.label}</span>
                     <ArrowRight aria-hidden="true" className="size-3.5" />
                   </Link>
@@ -55,7 +55,7 @@ export function NutritionEnquiry() {
                     href={nutritionEnquiry.secondaryCta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.secondaryBtn}
+                    className={`${styles.secondaryBtn} ${styles.responsiveCta}`}
                   >
                     <MessageCircle aria-hidden="true" className="size-3.5" />
                     <span>{nutritionEnquiry.secondaryCta.label}</span>

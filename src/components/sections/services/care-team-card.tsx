@@ -18,12 +18,16 @@ export function CareTeamCard({
   doctor,
   index,
   objectPosition,
+  portraitClassName,
   largePortrait = false,
+  nameHeading: NameHeading = "h4",
 }: {
   doctor: CareTeamMember;
   index: number;
   objectPosition?: string;
+  portraitClassName?: string;
   largePortrait?: boolean;
+  nameHeading?: "h3" | "h4";
 }) {
   const pathwayWords = (doctor.pathwayLabel ?? "").split(" ");
   const pathwayLastWord = pathwayWords.pop();
@@ -44,6 +48,7 @@ export function CareTeamCard({
               shape="arch"
               corner="tr"
               accentWash
+              className={portraitClassName}
               objectPosition={objectPosition}
               sizes={largePortrait ? "(min-width: 1280px) 240px, (min-width: 640px) 208px, 240px" : "(max-width: 639px) 176px, 184px"}
             />
@@ -54,9 +59,9 @@ export function CareTeamCard({
           <span className="flex w-full items-center justify-center rounded-3xl bg-paper-dim px-5 py-2.5 text-center font-body text-[0.6875rem] leading-relaxed font-semibold tracking-[0.05em] text-balance text-terracotta-deep uppercase sm:inline-flex sm:w-auto sm:rounded-full sm:px-4 sm:py-1.5 sm:leading-snug">
             {doctor.role}
           </span>
-          <h4 className="mt-3.5 font-display text-xl leading-snug font-semibold text-ink sm:mt-2.5">
+          <NameHeading className="mt-3.5 font-display text-xl leading-snug font-semibold text-ink sm:mt-2.5">
             {doctor.name}
-          </h4>
+          </NameHeading>
           <p className="mt-0.5 font-body text-xs font-medium text-ink-soft">
             {doctor.credentials}
           </p>

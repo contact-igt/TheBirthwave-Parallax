@@ -1,8 +1,15 @@
-import { HelpCircle } from "lucide-react";
+import { Brain, MessageCircle, Utensils, Waves } from "lucide-react";
 import { nutritionUnderstanding } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionImage } from "./nutrition-emotional-wellbeing-image";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
 import styles from "./nutrition-page.module.css";
+
+const questionIcons = {
+  anxiety: Brain,
+  nutrition: Utensils,
+  overwhelm: Waves,
+  support: MessageCircle,
+};
 
 /**
  * Section 02 — Understanding Your Well-being ("More Than Physical Changes").
@@ -12,7 +19,7 @@ export function NutritionIntro() {
     <section
       id="nutrition-intro"
       aria-labelledby="nutrition-intro-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] bg-paper ${styles.sectionCompact} ${styles.introBackground}`}
     >
       <NutritionReveal className="container-birthwave">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.16fr_0.56fr] lg:items-start lg:gap-10">
@@ -42,22 +49,25 @@ export function NutritionIntro() {
             </h3>
 
             <dl className="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {nutritionUnderstanding.questions.map((item) => (
-                <div key={item.question} className="py-3.5">
-                  <dt className="flex items-start gap-2.5 font-display text-base leading-snug font-semibold text-ink">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-paper-dim/75 text-terracotta-deep"
-                    >
-                      <HelpCircle className="size-3.5" strokeWidth={1.75} />
-                    </span>
-                    <span>{item.question}</span>
-                  </dt>
-                  <dd className="mt-1.5 pl-8.5 text-sm leading-[1.58] text-ink-soft">
-                    {item.answer}
-                  </dd>
-                </div>
-              ))}
+              {nutritionUnderstanding.questions.map((item) => {
+                const Icon = questionIcons[item.icon];
+                return (
+                  <div key={item.question} className="py-3.5">
+                    <dt className="flex items-start gap-2.5 font-display text-base leading-snug font-semibold text-ink">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-paper-dim/75 text-terracotta-deep"
+                      >
+                        <Icon className="size-3.5" strokeWidth={1.75} />
+                      </span>
+                      <span>{item.question}</span>
+                    </dt>
+                    <dd className="mt-1.5 pl-8.5 text-sm leading-[1.58] text-ink-soft">
+                      {item.answer}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </div>
 

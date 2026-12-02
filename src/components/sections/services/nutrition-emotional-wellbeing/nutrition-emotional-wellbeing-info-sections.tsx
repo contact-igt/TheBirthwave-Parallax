@@ -11,6 +11,7 @@ export function NutritionFaq() {
       eyebrow={nutritionFaq.eyebrow}
       heading={nutritionFaq.heading}
       items={nutritionFaq.items}
+      media={nutritionFaq.media}
     />
   );
 }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { nutritionTogether } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
 import styles from "./nutrition-page.module.css";
@@ -10,7 +11,7 @@ export function NutritionTogether() {
     <section
       id="nutrition-together"
       aria-labelledby="nutrition-together-heading"
-      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--nutr-band-sky)] ${styles.sectionCompact}`}
+      className={`relative isolate border-t border-[var(--color-border)] bg-[var(--nutr-band-sky)] ${styles.sectionCompact} ${styles.connectedCareBackground}`}
     >
       <NutritionReveal className="container-birthwave">
         <div className="grid gap-6 lg:grid-cols-[1fr_0.95fr] lg:items-end lg:gap-12">
@@ -33,22 +34,24 @@ export function NutritionTogether() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {nutritionTogether.pillars.map((pillar) => (
-            <article key={pillar.number} className={styles.careCard}>
-              <div>
-                <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-sky-deep">
-                  {pillar.number}
-                </span>
-                <h3 className="mt-2 font-display text-lg font-semibold text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.6] text-ink-soft">{pillar.body}</p>
+            <article key={pillar.title} className={styles.careCard}>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl">
+                <Image
+                  src={pillar.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1400px) 400px, (min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                />
               </div>
+              <h3 className={`mt-4 text-ink ${styles.careCardTitle}`}>{pillar.title}</h3>
+              <p className="mt-2 text-sm leading-[1.6] text-ink-soft sm:text-base">{pillar.body}</p>
             </article>
           ))}
         </div>
 
         <div className="mt-5 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
-          <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+          <h3 className={`text-ink ${styles.careCardTitle}`}>
             {nutritionTogether.coordinationTitle}
           </h3>
           <div className="mt-2.5 grid gap-3 text-sm leading-[1.62] text-ink-soft md:grid-cols-3 md:gap-6">

@@ -1,25 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CloudSun,
-  HeartPulse,
-  Moon,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { nutritionEmotionalSupport } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionImage } from "./nutrition-emotional-wellbeing-image";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
 import styles from "./nutrition-page.module.css";
 
-const EMOTIONAL_ICONS = {
-  heartPulse: HeartPulse,
-  cloudSun: CloudSun,
-  shield: ShieldCheck,
-  moon: Moon,
-  sparkles: Sparkles,
-  users: Users,
+const emotionalArtwork = {
+  heartPulse: "nutrition-support-anxiety.webp",
+  cloudSun: "nutrition-support-low-mood.webp",
+  shield: "nutrition-support-labour.webp",
+  moon: "nutrition-support-stress-sleep.webp",
+  sparkles: "nutrition-support-identity.webp",
+  users: "nutrition-support-relationships.webp",
 } as const;
 
 /**
@@ -30,7 +23,7 @@ export function NutritionEmotionalSupport() {
     <section
       id="nutrition-emotional"
       aria-labelledby="nutrition-emotional-heading"
-      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-[var(--nutr-band-alt)] ${styles.sectionCompact}`}
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] bg-[var(--nutr-band-alt)] ${styles.sectionCompact} ${styles.emotionalBackground}`}
     >
       <NutritionReveal className="container-birthwave">
         <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
@@ -54,37 +47,35 @@ export function NutritionEmotionalSupport() {
             imageKey="emotional"
             corner="tr"
             aspect="aspect-[16/10]"
-            sizes="(max-width: 1023px) 92vw, 480px"
+            sizes="(max-width: 1023px) 92vw, 42vw"
           />
         </div>
 
-        <h3 className="mt-9 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+        <h3 className="mt-9 font-display text-[clamp(1.375rem,1.15rem+0.9vw,2rem)]! leading-tight font-semibold tracking-[var(--tracking-tight)] text-ink">
           {nutritionEmotionalSupport.cardsHeading}
         </h3>
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {nutritionEmotionalSupport.items.map((item) => {
-            const Icon = EMOTIONAL_ICONS[item.icon];
             return (
-              <article key={item.number} className={styles.careCard}>
+              <article key={item.number} className={`relative min-w-0 rounded-3xl border border-[var(--color-border)] p-5 shadow-sm lg:p-6 ${styles.emotionalCard}`}>
+                <span aria-hidden="true" className="absolute start-5 top-5 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold text-white lg:start-6 lg:top-6">
+                  {item.number}
+                </span>
+                <Image
+                  src={`/images/services/${emotionalArtwork[item.icon]}`}
+                  alt=""
+                  width={320}
+                  height={320}
+                  sizes="(min-width: 1024px) 128px, 112px"
+                  className="mx-auto mb-4 size-28 object-contain lg:size-32"
+                />
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
-                    >
-                      <Icon className="size-4" strokeWidth={1.75} />
-                    </span>
-                    <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-ink-soft/75">
-                      {item.number}
-                    </span>
-                  </div>
-
-                  <h4 className="mt-3.5 font-display text-[1.0625rem] leading-snug font-semibold text-ink">
+                  <h4 className="font-display text-[clamp(1.125rem,1rem+0.5vw,1.5rem)]! leading-tight font-semibold text-ink">
                     {item.title}
                   </h4>
 
-                  <div className="mt-2 space-y-2 text-[0.8125rem] leading-[1.58] text-ink-soft">
+                  <div className="mt-2 space-y-3 text-base leading-relaxed text-ink-soft">
                     {item.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -99,9 +90,9 @@ export function NutritionEmotionalSupport() {
           <p className="text-xs font-medium text-ink-soft sm:text-sm">
             {nutritionEmotionalSupport.closingNote}
           </p>
-          <Link href={nutritionEmotionalSupport.cta.href} className={styles.primaryBtn}>
-            <span>{nutritionEmotionalSupport.cta.label}</span>
-            <ArrowRight aria-hidden="true" className="size-3.5" />
+          <Link href={nutritionEmotionalSupport.cta.href} className={`${styles.primaryBtn} w-full px-4 sm:w-auto sm:px-[1.375rem]`}>
+            <span className="text-balance text-center sm:text-start">{nutritionEmotionalSupport.cta.label}</span>
+            <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
           </Link>
         </div>
       </NutritionReveal>

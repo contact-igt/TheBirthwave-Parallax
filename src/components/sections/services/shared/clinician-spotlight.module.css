@@ -1,0 +1,15 @@
+.careTeamBackdrop {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-paper-dim) 48%, transparent), var(--color-paper) clamp(20rem, 32vw, 36rem)),
+    url("/images/services/postpartum-care-team-background.webp");
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(100%, 42rem) auto;
+}
+
+@media (width < 40rem) {
+  .featuredClinicianName {
+    font-size: var(--text-card-title);
+  }
+}

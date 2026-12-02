@@ -2,7 +2,7 @@
  * Nutrition & Emotional Well-being — landing page content & placeholder imagery.
  *
  * Brand spelling uses "The Birthwave" consistently throughout.
- * All imagery slots currently use `src: null` placeholders ready for future photography.
+ * Imagery slots with `src: null` show placeholders.
  */
 
 export interface NutritionPlaceholderMedia {
@@ -15,43 +15,48 @@ export interface NutritionPlaceholderMedia {
 
 export const nutritionImagery = {
   hero: {
-    src: null,
-    alt: "Expectant mother in a calm, supportive well-being conversation in a sunlit consultation room at The Birthwave.",
+    src: "/images/clinic/consultation2.webp",
+    alt: "A clinician smiles while speaking with two visitors across a desk at The Birthwave.",
+    objectPosition: "center 44%",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
       "radial-gradient(circle at 24% 24%, color-mix(in srgb, var(--color-terracotta) 28%, var(--color-paper)), color-mix(in srgb, var(--color-sky) 16%, var(--color-paper-dim)) 72%, color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
   },
   wellbeing: {
-    src: null,
-    alt: "Warm natural botanical detail symbolizing emotional steadiness and attentive care.",
+    src: "/images/clinic/consultation.webp",
+    alt: "A clinician smiles at a visitor during a consultation at The Birthwave.",
     placeholderLabel: "Understanding your well-being — placeholder",
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
   },
   emotional: {
-    src: null,
-    alt: "Quiet consultation space dedicated to emotional listening and mental well-being support.",
+    src: "/images/clinic/EXP07701 copy.webp",
+    alt: "A Birthwave clinician reviews a document with a visitor during a consultation.",
+    objectPosition: "center 46%",
     placeholderLabel: "Emotional well-being space — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-coral) 18%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper-dim)))",
   },
   nutrition: {
-    src: null,
-    alt: "Balanced everyday home-cooked pregnancy nourishment consultation.",
+    src: "/images/services/nutrition-everyday-nourishment.webp",
+    alt: "A pregnant woman seated comfortably at a wooden dining table with a balanced home-cooked meal of steamed rice, phulkas, dal, green vegetables and curd.",
+    objectPosition: "50% 62%",
     placeholderLabel: "Everyday pregnancy nutrition — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
   },
   firstStep: {
-    src: null,
-    alt: "Calm consultation room prepared for a first nutrition or well-being appointment.",
+    src: "/images/web-ready/exp07705.jpg",
+    alt: "A clinician and a visitor sit across a desk during a consultation at The Birthwave.",
+    objectPosition: "50% 50%",
     placeholderLabel: "First consultation — placeholder",
     gradient:
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
   },
   closing: {
-    src: null,
-    alt: "Warm floral light detail representing calm, continuous pregnancy support at The Birthwave.",
+    src: "/images/clinic/observation.webp",
+    alt: "A Birthwave clinician listens to a visitor across a desk.",
+    objectPosition: "50% 45%",
     placeholderLabel: "Well-being support — placeholder",
     gradient:
       "linear-gradient(135deg, color-mix(in srgb, var(--color-terracotta) 26%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 16%, var(--color-paper-dim)))",
@@ -97,21 +102,25 @@ export const nutritionUnderstanding = {
   questionsHeading: "You might be wondering...",
   questions: [
     {
+      icon: "anxiety",
       question: "“Why am I feeling anxious when everything seems fine?”",
       answer:
         "Pregnancy-related worry can happen even when medical check-ups are reassuring. Persistent or difficult-to-manage anxiety deserves attention.",
     },
     {
+      icon: "nutrition",
       question: "“Am I eating the right foods for my pregnancy?”",
       answer:
         "Nutritional needs change during pregnancy. Individual advice can help you make informed choices without following unnecessarily restrictive diets.",
     },
     {
+      icon: "overwhelm",
       question: "“Why am I feeling overwhelmed so often?”",
       answer:
         "Physical changes, interrupted sleep, work, relationships and uncertainty about the future can all contribute to emotional strain.",
     },
     {
+      icon: "support",
       question: "“Can I ask for help even if I don't have a diagnosis?”",
       answer:
         "Yes. You don't need to know whether a concern is medical, nutritional or emotional before seeking professional guidance.",
@@ -188,7 +197,7 @@ export const nutritionEmotionalSupport = {
   ] as const,
   closingNote: "You don't have to wait until your concerns become overwhelming to talk about them.",
   cta: {
-    label: "ENQUIRE ABOUT EMOTIONAL WELL-BEING SUPPORT",
+    label: "ENQUIRE ABOUT EMOTIONAL WELL‑BEING SUPPORT",
     href: "/contact?service=nutrition-emotional-wellbeing",
   },
 } as const;
@@ -262,18 +271,18 @@ export const nutritionTogether = {
   ],
   pillars: [
     {
-      number: "01",
       title: "Nutrition guidance",
+      image: "/images/clinic/consultation3.webp",
       body: "Focuses on dietary intake, nutritional needs, eating patterns, food-related concerns and clinically appropriate dietary changes.",
     },
     {
-      number: "02",
       title: "Emotional well-being support",
+      image: "/images/clinic/EXP07701 copy.webp",
       body: "Focuses on discussing emotional concerns, coping with life changes, recognising possible mental health symptoms and identifying when further assessment or treatment is needed.",
     },
     {
-      number: "03",
       title: "Medical pregnancy care",
+      image: "/images/clinic/postpartum-consultation.webp",
       body: "Focuses on maternal and fetal health, pregnancy monitoring, investigations, diagnosis, medical treatment and clinical decision-making.",
     },
   ] as const,
@@ -366,6 +375,7 @@ export const nutritionApproach = {
 export const nutritionClinicians = {
   eyebrow: "MEET THE PEOPLE BEHIND YOUR CARE · THE BIRTHWAVE CARE TEAM",
   heading: "Different needs. The right people to support you.",
+  intro: "Our approach brings together nutrition guidance, emotional well-being support and medical care based on your needs during pregnancy.",
   clinicians: [
     {
       id: "dr-santoshi-nandigam",
@@ -377,11 +387,6 @@ export const nutritionClinicians = {
         "Her approach considers physical health alongside the personal questions, emotional concerns and supportive-care needs that can arise during pregnancy.",
         "Where appropriate, your obstetric care may be coordinated with nutrition or mental health professionals.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Dr. Santoshi Nandigam",
-        placeholderLabel: "Dr. Santoshi Nandigam — placeholder",
-      },
       profileHref: "/doctors/dr-santoshi-nandigam",
     },
     {
@@ -393,11 +398,6 @@ export const nutritionClinicians = {
         "Sherene is part of The Birthwave's nutrition support team.",
         "Nutrition consultations can help women discuss their dietary habits, food preferences and pregnancy-related nutritional needs, with advice adapted to their individual circumstances and medical recommendations.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Sherene",
-        placeholderLabel: "Sherene — placeholder",
-      },
       profileHref: "/doctors/sherene",
     },
     {
@@ -409,11 +409,6 @@ export const nutritionClinicians = {
         "Deepa is part of The Birthwave's emotional well-being support team.",
         "Women experiencing pregnancy-related worry, emotional difficulties or adjustment concerns can contact the team to discuss the appropriate consultation pathway, including whether medical or specialist mental health assessment is needed.",
       ],
-      photo: {
-        src: null,
-        alt: "Portrait placeholder for Deepa",
-        placeholderLabel: "Deepa — placeholder",
-      },
       profileHref: "/doctors/deepa",
     },
   ] as const,
@@ -495,6 +490,11 @@ export const nutritionStages = {
 export const nutritionFaq = {
   eyebrow: "FREQUENTLY ASKED QUESTIONS · GOOD TO KNOW",
   heading: "Questions you may already have.",
+  media: {
+    src: "/images/services/faq.jpg",
+    alt: "A person holds a pen over an open notebook during a consultation.",
+    objectPosition: "50% 58%",
+  },
   items: [
     {
       question: "1. Is anxiety during pregnancy normal?",
