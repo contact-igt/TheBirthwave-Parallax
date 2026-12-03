@@ -60,7 +60,7 @@ export const vbacHero = {
     "VBAC (Vaginal Birth After Caesarean) may be an option for some women who have previously had a C-section.",
     "At The Birthwave, Dr. Santoshi Nandigam helps you understand your previous birth, assess your current pregnancy and explore the birth options that may be appropriate for you.",
   ],
-  primaryCta: { label: "DISCUSS VBAC WITH DR. SANTOSHINI ↗", href: "#vbac-enquiry" },
+  primaryCta: { label: "DISCUSS VBAC WITH DR. SANTOSHI NANDIGAM ↗", href: "#vbac-enquiry" },
   secondaryCta: { label: "UNDERSTAND VBAC ↓", href: "#vbac-story" },
 } as const;
 
