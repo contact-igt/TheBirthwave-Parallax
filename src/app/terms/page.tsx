@@ -321,19 +321,6 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "reviews",
-    title: "Reviews and patient stories",
-    content: (
-      <>
-        <p>
-          Reviews and stories shared on this website reflect individual
-          experiences. They are not a guarantee or prediction of your own care
-          or outcome, which will depend on your personal circumstances.
-        </p>
-      </>
-    ),
-  },
-  {
     id: "privacy",
     title: "Privacy and confidentiality",
     content: (
