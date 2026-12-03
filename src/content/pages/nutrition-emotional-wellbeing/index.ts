@@ -56,7 +56,7 @@ export const nutritionHero = {
   body: "Your nutritional and emotional needs can change while preparing for pregnancy, during pregnancy and after birth.",
   bodySecondary:
     "At The Birthwave, nutrition and emotional well-being are supported by dedicated professionals, so you can ask questions, understand what your body and mind may need, and receive guidance relevant to your stage of care.",
-  primaryCta: { label: "BOOK A CONSULTATION ↗", href: "/contact" },
+  primaryCta: { label: "BOOK A CONSULTATION ↗", href: "/contact?service=nutrition-emotional-wellbeing#contact-form" },
   secondaryCta: { label: "Explore Support Options ↓", href: "#nutrition-intro" },
 } as const;
 
@@ -78,7 +78,7 @@ export const nutritionIntro = {
       body: "Talk through stress, emotional changes, adjustment, overwhelm or other concerns affecting how you're feeling during your fertility, pregnancy or postpartum journey.",
     },
   ],
-  cta: { label: "BOOK A CONSULTATION ↗", href: "/contact" },
+  cta: { label: "BOOK A CONSULTATION ↗", href: "/contact?service=nutrition-emotional-wellbeing#contact-form" },
 } as const;
 
 export const nutritionCovers = {
@@ -159,7 +159,7 @@ export const nutritionFirstConsultation = {
     },
   ],
   note: "Recommendations and follow-up are individualised according to the consultation and the professional's scope of care.",
-  cta: { label: "BOOK A WELL-BEING CONSULTATION ↗", href: "/contact" },
+  cta: { label: "BOOK A WELL-BEING CONSULTATION ↗", href: "/contact?service=nutrition-emotional-wellbeing#contact-form" },
 } as const;
 
 export const nutritionClinician = {
@@ -172,7 +172,7 @@ export const nutritionClinician = {
   },
   profileLabel: "View Full Profile ↗",
   bookLabel: "BOOK A CONSULTATION ↗",
-  bookHref: "/contact",
+  bookHref: "/contact?service=nutrition-emotional-wellbeing#contact-form",
 } as const;
 
 export const nutritionPractical = {
@@ -311,5 +311,5 @@ export const nutritionEnquiry = {
 
 export const nutritionMobileCta = {
   label: "BOOK A CONSULTATION",
-  href: "/contact",
+  href: "/contact?service=nutrition-emotional-wellbeing#contact-form",
 } as const;

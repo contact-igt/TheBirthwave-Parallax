@@ -49,7 +49,7 @@ export function GynaecologyPractical() {
                 <Phone className="size-4 text-terracotta-deep" aria-hidden="true" />
                 <span>{gynaecologyPractical.phone}</span>
               </a>
-              <Button href="/contact" variant="primary">
+              <Button href="/contact?service=gynaecology#contact-form" variant="primary">
                 BOOK YOUR CONSULTATION
               </Button>
             </div>

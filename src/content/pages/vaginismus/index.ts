@@ -56,7 +56,7 @@ export const vaginismusHero = {
     "Vaginismus can involve involuntary tightening of the pelvic-floor muscles around the vaginal opening, making penetration, intimacy or vaginal examinations difficult or painful.",
   body:
     "At The Birthwave, you can begin with a private, respectful conversation about what you are experiencing. Our approach brings together gynaecological care, pelvic-floor physiotherapy and emotional well-being support according to your individual needs.",
-  primaryCta: { label: "BOOK A PRIVATE CONSULTATION", href: "/contact" },
+  primaryCta: { label: "BOOK A PRIVATE CONSULTATION", href: "/contact#contact-form" },
   secondaryCta: { label: "Understand Vaginismus ↓", href: "#vaginismus-what-is" },
 } as const;
 
@@ -253,7 +253,7 @@ export const vaginismusCovers = {
   note: "You can ask questions throughout your consultation. Any intimate examination requires your informed consent, and your concerns should be addressed before proceeding.",
   cta: {
     label: "BOOK YOUR FIRST CONSULTATION",
-    href: "/contact",
+    href: "/contact#contact-form",
   },
 } as const;
 
@@ -455,7 +455,7 @@ export const vaginismusClinicians = {
   ],
   closing:
     "Your care plan may involve one or more professionals. The appropriate combination of support depends on your individual assessment and preferences.",
-  cta: { label: "BOOK A CONSULTATION", href: "/contact" },
+  cta: { label: "BOOK A CONSULTATION", href: "/contact#contact-form" },
 } as const;
 
 export const vaginismusFirstConsultation = {
@@ -479,7 +479,7 @@ export const vaginismusFirstConsultation = {
       body: "Your clinician can explain whether further assessment, pelvic-floor therapy or another form of support may be appropriate.",
     },
   ],
-  cta: { label: "BOOK A PRIVATE CONSULTATION", href: "/contact" },
+  cta: { label: "BOOK A PRIVATE CONSULTATION", href: "/contact#contact-form" },
 } as const;
 
 export const vaginismusPractical = {
@@ -523,7 +523,7 @@ export const vaginismusPractical = {
     },
   ],
   phone: "+91 79042 51378",
-  cta: { label: "BOOK A PRIVATE CONSULTATION", href: "/contact" },
+  cta: { label: "BOOK A PRIVATE CONSULTATION", href: "/contact#contact-form" },
 } as const;
 
 export const vaginismusFaq = {
@@ -694,5 +694,5 @@ export const vaginismusEnquiry = {
 
 export const vaginismusMobileCta = {
   label: "Book a Private Consultation",
-  href: "/contact",
+  href: "/contact#contact-form",
 } as const;

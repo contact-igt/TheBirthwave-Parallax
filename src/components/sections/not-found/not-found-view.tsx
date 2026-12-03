@@ -78,7 +78,7 @@ const SEARCHABLE_ITEMS: SearchResultItem[] = [
   {
     title: "Care Concierge & Appointments",
     category: "Support",
-    href: "/contact",
+    href: "/contact#contact-form",
     hint: "Speak with patient navigators or schedule visits",
   },
 ];

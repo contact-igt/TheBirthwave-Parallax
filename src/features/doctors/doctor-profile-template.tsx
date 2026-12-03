@@ -54,7 +54,7 @@ export function DoctorProfileTemplate({ doctor }: { doctor: DoctorContent }) {
             {doctor.bio ? <p className="mt-8 text-lg leading-[var(--leading-relaxed)] text-ink-soft">{doctor.bio}</p> : null}
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Button href="/contact" variant="primary">
+              <Button href="/contact#contact-form" variant="primary">
                 Book an Appointment
               </Button>
             </div>

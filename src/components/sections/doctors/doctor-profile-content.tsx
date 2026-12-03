@@ -178,7 +178,7 @@ export function DoctorProfileContent({
         ) : null}
 
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <Button href="/contact" variant="primary" className={styles.bookButton}>
+          <Button href="/contact#contact-form" variant="primary" className={styles.bookButton}>
             Book a Consultation
           </Button>
           <Link

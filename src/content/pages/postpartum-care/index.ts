@@ -51,7 +51,7 @@ export const postpartumHero = {
   body: "Recovery after birth can look different for every person.",
   bodySecondary:
     "You may have questions about healing, physical changes, feeding, rest, emotional adjustment or what is normal for your recovery. A postpartum consultation gives you space to talk through what you are experiencing and understand what may need attention next.",
-  primaryCta: { label: "Book a Postpartum Consultation", href: "/contact" },
+  primaryCta: { label: "Book a Postpartum Consultation", href: "/contact?service=postpartum-care#contact-form" },
   secondaryCta: { label: "Explore postpartum support ↓", href: "#what-we-cover" },
 } as const;
 
@@ -69,7 +69,7 @@ export const postpartumIntro = {
     { title: "Day-to-day adjustment", body: "Discuss how recovery, rest, feeding and caring for your baby are affecting you." },
     { title: "Questions after birth", body: "Bring anything that feels unclear, different or difficult to interpret." },
   ],
-  cta: { label: "Book a Postpartum Consultation", href: "/contact" },
+  cta: { label: "Book a Postpartum Consultation", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumCovers = {
@@ -108,7 +108,7 @@ export const postpartumFirstConsultation = {
     { number: "03", title: "Understand your next step", body: "Ask what follow-up, additional assessment or related care may be appropriate." },
   ],
   note: "Observation, physical assessment and any particular intervention depend on what is appropriate for your consultation — none is automatic.",
-  cta: { label: "Book a Postpartum Consultation", href: "/contact" },
+  cta: { label: "Book a Postpartum Consultation", href: "/contact?service=postpartum-care#contact-form" },
 } as const;
 
 export const postpartumClinician = {
@@ -117,7 +117,7 @@ export const postpartumClinician = {
   doctorSlugs: ["dr-amudha-varshini", "dr-adithi-nair"],
   profileLabel: "View Full Profile",
   bookLabel: "Book Consultation",
-  bookHref: "/contact",
+  bookHref: "/contact?service=postpartum-care#contact-form",
 } as const;
 
 export const postpartumPractical = {
@@ -211,5 +211,5 @@ export const postpartumEnquiry = {
 
 export const postpartumMobileCta = {
   label: "Book a Postpartum Consultation",
-  href: "/contact",
+  href: "/contact?service=postpartum-care#contact-form",
 } as const;

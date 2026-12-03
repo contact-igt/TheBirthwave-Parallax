@@ -34,7 +34,7 @@ export function SiteActionRail() {
     ...(whatsappHref ? [{ id: "whatsapp", href: whatsappHref, label: "Chat with The Birthwave on WhatsApp", title: "WhatsApp", icon: <WhatsAppIcon />, external: true }] : []),
     ...(phoneHref ? [{ id: "call", href: phoneHref, label: "Call The Birthwave", title: "Call us", icon: <Phone aria-hidden="true" className={styles.icon} strokeWidth={1.8} />, primary: true }] : []),
     ...(instagramHref ? [{ id: "instagram", href: instagramHref, label: "The Birthwave on Instagram", title: "Instagram", icon: <InstagramIcon className={styles.icon} />, external: true }] : []),
-    { id: "appointment", href: "/contact", label: "Book an appointment with The Birthwave", title: "Book an appointment", icon: <CalendarDays aria-hidden="true" className={styles.icon} strokeWidth={1.8} />, internal: true },
+    { id: "appointment", href: "/contact#contact-form", label: "Book an appointment with The Birthwave", title: "Book an appointment", icon: <CalendarDays aria-hidden="true" className={styles.icon} strokeWidth={1.8} />, internal: true },
     { id: "youtube", href: "https://www.youtube.com/@thebirthwaveclinic", label: "The Birthwave on YouTube", title: "YouTube", icon: <YouTubeIcon className={styles.icon} />, external: true },
   ];
   const actionsById = new Map(actions.map((action) => [action.id, action]));

@@ -20,14 +20,14 @@ export const navigation = {
     { label: "Our Care", href: "/services" },
     { label: "Doctors", href: "/doctors" },
     { label: "Blog", href: "/blog" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact Us", href: "/contact#contact-form" },
   ],
   cta: {
     label: "Book a Consult",
     // The real contact page (confirmed phone, email, address and the enquiry
     // form), not `/#connect` — that only scrolled to the homepage's closing
     // CTA, which itself sends visitors to /contact.
-    href: "/contact",
+    href: "/contact#contact-form",
     todo: "No booking system exists yet, and the /contact enquiry form does not send anywhere (it only shows a preview state) — needs a booking/form integration from the client.",
   },
 } as const;

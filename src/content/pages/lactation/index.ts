@@ -56,7 +56,7 @@ export const lactationHero = {
   supportingHeadline: "Support for the questions that can begin before birth and continue after your baby arrives.",
   body: "Breastfeeding can bring questions at different stages — while you are preparing during pregnancy, when feeding begins after birth, or as you and your baby adjust over time.",
   bodySecondary: "A lactation consultation gives you space to talk about what you are experiencing, understand what may need attention and discuss the next step with The Birthwave care team.",
-  primaryCta: { label: "Book a Lactation Consultation", href: "/contact" },
+  primaryCta: { label: "Book a Lactation Consultation", href: "/contact?service=lactation#contact-form" },
   secondaryCta: { label: "Explore how support works ↓", href: "#what-we-cover" },
 } as const;
 
@@ -74,7 +74,7 @@ export const lactationIntro = {
     { title: "In the early days", body: "Talk about your experience once feeding has started and bring forward anything you are unsure about." },
     { title: "As feeding changes", body: "Return with new questions as you and your baby move through different stages." },
   ],
-  cta: { label: "Book a Consultation", href: "/contact" },
+  cta: { label: "Book a Consultation", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationCovers = {
@@ -113,7 +113,7 @@ export const lactationFirstConsultation = {
     { number: "03", title: "Understand your next step", body: "Ask what follow-up, further assessment or additional care may be appropriate for you and your baby." },
   ],
   note: "Observation, physical assessment and any particular intervention depend on what is appropriate for your consultation — none is automatic.",
-  cta: { label: "Book a Lactation Consultation", href: "/contact" },
+  cta: { label: "Book a Lactation Consultation", href: "/contact?service=lactation#contact-form" },
 } as const;
 
 export const lactationClinician = {
@@ -122,7 +122,7 @@ export const lactationClinician = {
   doctorSlug: "sheethal-sathya",
   profileLabel: "View Full Profile",
   bookLabel: "Book a Lactation Consultation",
-  bookHref: "/contact",
+  bookHref: "/contact?service=lactation#contact-form",
 } as const;
 
 export const lactationPractical = {
@@ -215,5 +215,5 @@ export const lactationEnquiry = {
 
 export const lactationMobileCta = {
   label: "Book a Lactation Consultation",
-  href: "/contact",
+  href: "/contact?service=lactation#contact-form",
 } as const;

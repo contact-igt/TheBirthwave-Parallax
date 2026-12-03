@@ -54,7 +54,7 @@ export const gynaecologyHero = {
   heading: "Gynaecology care for every stage of a woman's life.",
   supportingHeadline: "From periods and reproductive health to contraception, preconception and changing concerns — start with care that listens before deciding what comes next.",
   body: "Whether something has recently changed or you have been managing a concern for some time, a gynaecology consultation gives you space to discuss your symptoms, understand possible next steps and receive care based on your individual health needs.",
-  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact" },
+  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
   secondaryCta: { label: "Explore what we can help with ↓", href: "#gynaecology-covers" },
 } as const;
 
@@ -148,7 +148,7 @@ export const gynaecologyClinicians = {
       profileHref: "/doctors/dr-santoshi-nandigam",
       viewProfileLabel: "View Full Profile",
       bookLabel: "BOOK CONSULTATION",
-      bookHref: "/contact",
+      bookHref: "/contact?service=gynaecology#contact-form",
     },
   ],
 } as const;
@@ -180,7 +180,7 @@ export const gynaecologyFirstConsultation = {
       body: "Your doctor will explain whether treatment, further assessment, investigations, follow-up or another type of care may be appropriate.",
     },
   ],
-  cta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact" },
+  cta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
 } as const;
 
 export const gynaecologyPractical = {
@@ -311,5 +311,5 @@ export const gynaecologyEnquiry = {
 
 export const gynaecologyMobileCta = {
   label: "Book a Consultation",
-  href: "/contact",
+  href: "/contact?service=gynaecology#contact-form",
 } as const;

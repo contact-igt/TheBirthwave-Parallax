@@ -42,7 +42,7 @@ export const hero = {
     label: "Book a Consultation",
     // /contact (confirmed phone, email, address + enquiry form) rather than
     // the self-referencing `#connect` closing section.
-    href: "/contact",
+    href: "/contact#contact-form",
     todo: "No booking system exists yet and the /contact enquiry form does not send anywhere — needs a booking/form integration.",
   },
   secondaryCta: {
@@ -325,7 +325,7 @@ export const finalCta = {
   note: "Not sure which service you need? Tell us what you're looking for and our team can help you find the right place to start.",
   primaryCta: {
     label: "Book a Consultation",
-    href: "/contact",
+    href: "/contact#contact-form",
     todo: "No booking system exists yet and the /contact enquiry form does not send anywhere — needs a booking/form integration.",
   },
   // Not "WhatsApp Us": the project has two conflicting WhatsApp numbers
@@ -446,7 +446,7 @@ export const footer = {
     { label: "Our Care Team", href: "/doctors" },
     { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact Us", href: "/contact#contact-form" },
   ],
   // Only routes that exist. A Medical Disclaimer has no approved page yet.
   legalLinks: [

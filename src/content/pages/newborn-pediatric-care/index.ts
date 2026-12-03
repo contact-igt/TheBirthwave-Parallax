@@ -56,7 +56,7 @@ export const newbornHero = {
   body: "The early days with a newborn can bring new routines, new observations and plenty of questions.",
   bodySecondary:
     "You may want to ask about feeding, growth, behaviour, general health or something that simply feels different from what you expected. A pediatric consultation gives you space to describe what you are noticing and understand what may need attention next.",
-  primaryCta: { label: "Book a Pediatric Consultation", href: "/contact" },
+  primaryCta: { label: "Book a Pediatric Consultation", href: "/contact#contact-form" },
   secondaryCta: { label: "Explore what the visit may cover ↓", href: "#what-we-cover" },
 } as const;
 
@@ -74,7 +74,7 @@ export const newbornIntro = {
     { title: "General health", body: "Discuss concerns about your baby or child's health and what your paediatrician recommends next." },
     { title: "Ongoing questions", body: "As your child grows, new questions may come up and can be discussed in follow-up care." },
   ],
-  cta: { label: "Book a Consultation", href: "/contact" },
+  cta: { label: "Book a Consultation", href: "/contact#contact-form" },
 } as const;
 
 export const newbornCovers = {
@@ -111,7 +111,7 @@ export const newbornFirstConsultation = {
     { number: "03", title: "Understand the next step", body: "Ask what follow-up, further assessment or additional care may be appropriate." },
   ],
   note: "Diagnosis in one visit, tests, medications, vaccinations, procedures and specific growth assessments are never assumed — what's appropriate depends on your child's individual consultation.",
-  cta: { label: "Book a Pediatric Consultation", href: "/contact" },
+  cta: { label: "Book a Pediatric Consultation", href: "/contact#contact-form" },
 } as const;
 
 export const newbornClinician = {
@@ -120,7 +120,7 @@ export const newbornClinician = {
   doctorSlug: "dr-deepika-sivathanu",
   profileLabel: "View Full Profile",
   bookLabel: "Book Consultation",
-  bookHref: "/contact",
+  bookHref: "/contact#contact-form",
 } as const;
 
 export const newbornPractical = {
@@ -210,5 +210,5 @@ export const newbornEnquiry = {
 
 export const newbornMobileCta = {
   label: "Book a Pediatric Consultation",
-  href: "/contact",
+  href: "/contact#contact-form",
 } as const;

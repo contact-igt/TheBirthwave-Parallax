@@ -51,7 +51,7 @@ export function ContactEnquiryForm() {
   return (
     <div
       id="contact-form"
-      className="scroll-mt-[calc(var(--header-height)+2rem)] rounded-md border border-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] bg-paper p-8 sm:p-10 lg:p-12 shadow-[0_8px_32px_rgba(36,26,23,0.03)] relative overflow-hidden"
+      className="scroll-mt-[calc(var(--header-height)+env(safe-area-inset-top)+2rem)] rounded-md border border-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] bg-paper p-8 sm:p-10 lg:p-12 shadow-[0_8px_32px_rgba(36,26,23,0.03)] relative overflow-hidden"
     >
       {/* Subtle thin terracotta accent top line */}
       <div className="absolute inset-x-0 top-0 h-[2px] bg-terracotta/40" />
