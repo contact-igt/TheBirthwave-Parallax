@@ -1,37 +1,42 @@
+import { CalendarClock, Check, CircleAlert, ClipboardCheck, ClipboardPlus, Heart, MessagesSquare } from "lucide-react";
 import { normalBirthConsultation } from "@/content/normal-birth-delivery-landing-content";
-import { NormalBirthReveal } from "./normal-birth-delivery-reveal";
 import { Button } from "@/components/ui/button";
+import { CareStepsSection } from "../shared/care-steps-section";
 
-/** Section 6 — Delivery-Care Consultation. Three steps kept in normal
- * document flow, matching `pregnancy-antenatal-care-includes.tsx`'s own
- * first-consultation steps and `birth-preparation-info-sections.tsx`'s own
- * how-to-begin steps. */
+const stepIcons = [Heart, MessagesSquare, ClipboardPlus, CalendarClock, ClipboardCheck] as const;
+
 export function NormalBirthConsultation() {
+  const { eyebrow, heading, intro, steps, checklist, cta } = normalBirthConsultation;
+
   return (
-    <section id="nbd-consultation" aria-labelledby="nbd-consultation-heading" className="relative isolate bg-paper section-pad">
-      <NormalBirthReveal className="container-birthwave">
-        <p className="eyebrow">{normalBirthConsultation.eyebrow}</p>
-        <h2 id="nbd-consultation-heading" className="mt-4 max-w-xl text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
-          {normalBirthConsultation.heading}
-        </h2>
-
-        <div className="mt-10 grid gap-8 sm:grid-cols-3">
-          {normalBirthConsultation.steps.map((step) => (
-            <div key={step.number} className="border-t border-[var(--color-border)] pt-5">
-              <span className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
-                {step.number} — {step.title}
-              </span>
-              <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-            </div>
-          ))}
+    <CareStepsSection
+      id="nbd-consultation"
+      eyebrow={eyebrow}
+      heading={heading}
+      intro={intro}
+      steps={steps.map((step, index) => ({ ...step, icon: stepIcons[index] }))}
+      decorateLastStep
+    >
+      <div className="mt-7 grid items-center gap-5 rounded-3xl bg-linear-to-r from-[#f8ddd5] to-[#f9e5df] p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-6">
+        <span className="grid size-14 place-items-center rounded-full bg-paper/70 text-terracotta-deep sm:size-20">
+          <CircleAlert aria-hidden="true" className="size-8 sm:size-10" />
+        </span>
+        <div className="min-w-0 sm:border-s sm:border-terracotta/60 sm:ps-5">
+          <h3 className="text-[clamp(1.25rem,1.1rem+0.45vw,1.625rem)]! font-semibold leading-tight text-ink">{checklist.title}</h3>
+          <ul role="list" className="mt-3 grid gap-x-5 gap-y-2 text-base leading-snug text-ink-soft md:grid-cols-2">
+            {checklist.items.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-terracotta-deep text-white"><Check className="size-3" /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-base leading-snug text-ink-soft">{checklist.note}</p>
         </div>
-
-        <div className="mt-10">
-          <Button href={normalBirthConsultation.cta.href} variant="primary">
-            {normalBirthConsultation.cta.label}
-          </Button>
+        <div className="flex justify-center sm:col-span-full">
+          <Button href={cta.href} variant="primary" className="max-w-full rounded-full text-center whitespace-normal [&>svg]:shrink-0">{cta.label}</Button>
         </div>
-      </NormalBirthReveal>
-    </section>
+      </div>
+    </CareStepsSection>
   );
 }

@@ -1,42 +1,63 @@
-﻿import { gynaecologyFirstConsultation } from "@/content/pages/gynaecology";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { gynaecologyFirstConsultation } from "@/content/pages/gynaecology";
+import { ConsultationSteps } from "../shared/consultation-steps";
 import { GynaecologyImage } from "./gynaecology-image";
 import { GynaecologyReveal } from "./gynaecology-reveal";
-import { Button } from "@/components/ui/button";
+import styles from "./gynaecology-page.module.css";
 
 /**
- * Section 6 — Your First Consultation. Image beside three steps kept in
- * normal document flow, matching `fertility-preconception-first-consultation.tsx`.
- * No same-day diagnosis, test, scan, procedure, medication or outcome is
- * promised.
+ * Section 07 — Your First Consultation ("Start With a Conversation").
  */
 export function GynaecologyFirstConsultation() {
   return (
-    <section id="gynaecology-first-consultation" aria-labelledby="gynaecology-first-consultation-heading" className="relative isolate bg-paper section-pad">
+    <section
+      id="gynaecology-first-consultation"
+      aria-labelledby="gynaecology-first-consultation-heading"
+      className={`relative isolate border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.firstVisitBackdrop}`}
+    >
       <GynaecologyReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <GynaecologyImage imageKey="first-consultation" corner="tl" aspect="aspect-[4/5]" className="order-2 lg:order-1" />
+        <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-12">
+          <div className="flex flex-col gap-5">
+            <GynaecologyImage
+              imageKey="firstConsultation"
+              corner="tl"
+              aspect="aspect-[16/11]"
+              sizes="(max-width: 1023px) 92vw, 440px"
+            />
 
-          <div className="order-1 max-w-xl lg:order-2">
+            <div className="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+              <h3 className="font-display text-base font-semibold text-ink">
+                {gynaecologyFirstConsultation.importantNoteTitle}
+              </h3>
+              <p className="mt-2 text-sm leading-[1.6] text-ink-soft">
+                {gynaecologyFirstConsultation.importantNoteBody}
+              </p>
+            </div>
+          </div>
+
+          <div className="max-w-2xl">
             <p className="eyebrow">{gynaecologyFirstConsultation.eyebrow}</p>
-            <h2 id="gynaecology-first-consultation-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
+            <h2
+              id="gynaecology-first-consultation-heading"
+              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.55rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
               {gynaecologyFirstConsultation.heading}
             </h2>
 
-            <div className="mt-10 grid gap-8 sm:grid-cols-3">
-              {gynaecologyFirstConsultation.steps.map((step) => (
-                <div key={step.number} className="border-t border-[var(--color-border)] pt-5">
-                  <span className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
-                    {step.number} — {step.title}
-                  </span>
-                  <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-                </div>
+            <div className="mt-3 space-y-2 text-sm leading-[1.65] text-ink-soft sm:text-[0.9375rem]">
+              {gynaecologyFirstConsultation.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-10">
-              <Button href={gynaecologyFirstConsultation.cta.href} variant="primary">
-                {gynaecologyFirstConsultation.cta.label}
-              </Button>
+            <ConsultationSteps steps={gynaecologyFirstConsultation.steps} stackOnMobile />
+
+            <div className="mt-6">
+              <Link href={gynaecologyFirstConsultation.cta.href} className={styles.primaryBtn}>
+                <span>{gynaecologyFirstConsultation.cta.label}</span>
+                <ArrowRight aria-hidden="true" className="size-3.5" />
+              </Link>
             </div>
           </div>
         </div>

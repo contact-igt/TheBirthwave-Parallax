@@ -1,14 +1,19 @@
-/** Page-local AI illustrations. Replace sources here when approved photographs are available. */
+/** Photographs and illustrations for the Normal Birth & Delivery page. */
 export const normalBirthImagery = {
+  faq: {
+    src: "/images/clinic/consultation2.webp",
+    alt: "A BirthWave clinician speaking with two visitors across her desk.",
+    objectPosition: "50% 42%",
+  },
   hero: {
-    src: "/images/services/normal-birth-delivery-hero-ai-preview-v1.webp",
-    alt: "An expectant mother in a sage dress sits beside her partner near a sunlit window.",
-    objectPosition: "85% 45%",
+    src: "/images/clinic/consultation.webp",
+    alt: "A BirthWave clinician speaking with visitors across her desk.",
+    objectPosition: "50% 48%",
   },
   consultation: {
-    src: "/images/services/normal-birth-delivery-consultation-ai-preview-v1.webp",
-    alt: "A pregnant woman and a female care professional talk across a wooden desk.",
-    objectPosition: "50% 45%",
+    src: "/images/clinic/observation.webp",
+    alt: "A BirthWave clinician listens to a visitor across her desk.",
+    objectPosition: "50% 50%",
   },
   "labour-support": {
     src: "/images/services/normal-birth-delivery-labour-support-ai-preview-v1.webp",

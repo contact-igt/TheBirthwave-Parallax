@@ -1,41 +1,105 @@
-﻿import { postpartumCovers } from "@/content/pages/postpartum-care";
-import { PostpartumImage } from "./postpartum-care-image";
+import {
+  Activity,
+  Baby,
+  CloudSun,
+  HeartPulse,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  Utensils,
+} from "lucide-react";
+import { postpartumCovers } from "@/content/pages/postpartum-care";
 import { PostpartumReveal } from "./postpartum-care-reveal";
+import styles from "./postpartum-page.module.css";
+
+const CARE_ICONS = {
+  stethoscope: Stethoscope,
+  heartPulse: HeartPulse,
+  shield: ShieldCheck,
+  activity: Activity,
+  baby: Baby,
+  cloudSun: CloudSun,
+  utensils: Utensils,
+  sparkles: Sparkles,
+} as const;
 
 /**
- * Section 3 — What Postpartum Care May Include. Carries the `what-we-cover`
- * id the hero's own secondary link targets. Image beside a stacked
- * four-step numbered list, matching `lactation-covers.tsx`'s own
- * numbered-steps composition. Step 04 explicitly leaves the next step to
- * the care team's own explanation — never an automatic assessment.
+ * Section 03 — What Postpartum Care May Include ("Care For The Weeks And Months After Birth").
  */
 export function PostpartumCovers() {
   return (
-    <section id="what-we-cover" aria-labelledby="postpartum-covers-heading" className="relative isolate scroll-mt-[var(--header-height)] bg-paper section-pad">
+    <section
+      id="postpartum-covers"
+      aria-labelledby="postpartum-covers-heading"
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.careAreasBackdrop}`}
+    >
       <PostpartumReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <PostpartumImage imageKey="closing" corner="bl" aspect="aspect-[4/3]" />
-
-          <div className="max-w-xl">
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
+          <div>
             <p className="eyebrow">{postpartumCovers.eyebrow}</p>
-            <h2 id="postpartum-covers-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
+            <h2
+              id="postpartum-covers-heading"
+              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.6rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
               {postpartumCovers.heading}
             </h2>
+          </div>
 
-            <div className="mt-8 flex flex-col">
-              {postpartumCovers.steps.map((step) => (
-                <div key={step.number} className="flex gap-4 border-t border-[var(--color-border)] py-6 first:border-t-0 first:pt-2">
-                  <span className="mt-0.5 font-body text-sm text-terracotta-deep">{step.number}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
+          <div className="max-w-xl space-y-1.5 text-sm leading-[1.65] text-ink-soft sm:text-[0.9375rem] lg:justify-self-end">
+            {postpartumCovers.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {postpartumCovers.items.map((item) => {
+            const Icon = CARE_ICONS[item.icon];
+            return (
+              <article key={item.number} className={styles.careCard}>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-9 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+                    >
+                      <Icon className="size-[1.125rem]" strokeWidth={1.75} />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-7 min-w-10 shrink-0 items-center justify-center rounded-full border border-terracotta-deep/20 bg-paper-dim px-2.5 font-body text-xs leading-none font-bold tabular-nums text-terracotta-deep"
+                    >
+                      {item.number}
+                    </span>
+                  </div>
+
+                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
+                    {item.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
+              </article>
+            );
+          })}
+        </div>
 
-            <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm text-ink-soft">{postpartumCovers.note}</p>
+        <div className="mt-6 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep">
+              <ShieldCheck className="size-[1.125rem]" strokeWidth={1.75} />
+            </span>
+            <p className="font-display text-base leading-snug font-semibold text-ink">
+              {postpartumCovers.closingTitle}
+            </p>
           </div>
+          <p className="mt-1 text-sm leading-[1.6] text-ink-soft sm:mt-0">
+            {postpartumCovers.closingBody}
+          </p>
         </div>
       </PostpartumReveal>
     </section>

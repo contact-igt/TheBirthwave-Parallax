@@ -135,3 +135,27 @@ export function itemListStructuredData(
     })),
   };
 }
+
+export function faqStructuredData(
+  name: string,
+  path: string,
+  items: ReadonlyArray<{ question: string; answer: string }>,
+) {
+  return {
+    "@context": schemaContext,
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#faq`,
+    url: absoluteUrl(path),
+    name,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": websiteId },
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}

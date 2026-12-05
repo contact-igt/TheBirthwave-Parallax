@@ -15,14 +15,16 @@ interface HeroImage {
   alt: string;
   objectPosition?: string;
   focalPoint?: HeroFocalPoint;
+  frameSizeClassName?: string;
 }
 
 export interface CareServiceHeroProps {
   id?: string;
   eyebrow: string;
-  heading: string;
+  heading: string | readonly [lead: string, emphasis: string, tail?: string];
   supporting: string;
   body?: string | readonly string[];
+  closingStatement?: string;
   primaryCta?: HeroLink;
   secondaryCta?: HeroLink;
   image?: HeroImage;
@@ -36,8 +38,8 @@ const stripArrow = (label: string) => label.replace(/\s*[↗→↓]\s*$/, "");
 
 /**
  * Shared hero for every care service route, built on the Fertility &
- * Preconception hero: copy and the primary action first, then one clean
- * photograph in a single frame. Stacked on mobile (text before image), two
+ * Preconception hero: copy and the primary action alongside one clean
+ * photograph in a single frame. Photo first on mobile, with two
  * balanced columns from `lg`. The frame height is clamped to the viewport so
  * the headline and primary button stay above the fold on short desktop screens.
  */
@@ -47,6 +49,7 @@ export function CareServiceHero({
   heading,
   supporting,
   body,
+  closingStatement,
   primaryCta,
   secondaryCta,
   image,
@@ -65,7 +68,13 @@ export function CareServiceHero({
           <div className="max-w-xl">
             <p className="eyebrow">{eyebrow}</p>
             <h1 id={headingId} className={`${styles.display} ${styles.h1} mt-5`}>
-              {heading}
+              {typeof heading === "string" ? heading : (
+                <>
+                  {heading[0]}{" "}
+                  <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
+                  {heading[2] ? ` ${heading[2]}` : null}
+                </>
+              )}
             </h1>
             <p className="mt-6 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink">{supporting}</p>
 
@@ -75,6 +84,12 @@ export function CareServiceHero({
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
+            ) : null}
+
+            {closingStatement ? (
+              <p className="mt-4 max-w-[48ch] text-base leading-[var(--leading-relaxed)] text-ink">
+                <strong>{closingStatement}</strong>
+              </p>
             ) : null}
 
             {primaryCta || secondaryCta ? (
@@ -96,8 +111,8 @@ export function CareServiceHero({
             ) : null}
           </div>
 
-          <figure className="w-full">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]">
+          <figure className={image ? "order-first w-full lg:order-none" : "w-full"}>
+            <div className={`relative overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim ${image?.frameSizeClassName ?? "aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]"}`}>
               {image ? (
                 <Image
                   src={image.src}

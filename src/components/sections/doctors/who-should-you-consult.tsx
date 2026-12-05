@@ -3,9 +3,23 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { whoShouldYouConsult } from "@/content/doctors-content";
+import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";
 import { useScrollReveal } from "@/motion/scroll-scenes";
 import { cx } from "@/lib/cx";
 import styles from "./doctors-refinements.module.css";
+
+const HIDDEN_SLUG_FALLBACK_HREF: Record<string, string> = {
+  "postpartum-care": "/services#postpartum-care",
+  lactation: "/services#postpartum-care",
+  "newborn-pediatric-care": "/services#newborn-care",
+};
+
+function resolveConsultHref(slug: string): string {
+  if (HIDDEN_SERVICE_SLUGS.has(slug)) {
+    return HIDDEN_SLUG_FALLBACK_HREF[slug] ?? "/services";
+  }
+  return `/services/${slug}`;
+}
 
 /**
  * Section 02 (lower-page refinement) — Not Sure Who To See First? A SHORT
@@ -79,7 +93,7 @@ function ConcernRow({
         {answers.map((answer) => (
           <Link
             key={answer.slug}
-            href={`/services/${answer.slug}`}
+            href={resolveConsultHref(answer.slug)}
             className="group inline-flex min-h-11 items-center gap-1.5 text-lg font-medium text-terracotta-deep transition-colors duration-[var(--duration-fast)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus-ring)]"
           >
             {answer.label}

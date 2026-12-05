@@ -9,11 +9,19 @@ import { CareServiceHero } from "@/components/sections/services/care-service-her
  * card grid or icon-box list.
  */
 export function ServicePageTemplate({ service }: { service: ServiceContent }) {
+  const words = service.name.split(" ");
+  const leadLength = words[1] === "&" ? 2 : 1;
+  const lead = words.slice(0, leadLength).join(" ");
+  const remainingWords = words.slice(leadLength);
+  const tail = remainingWords.length > 1 ? remainingWords.pop() : undefined;
+
   return (
     <>
       <CareServiceHero
         eyebrow={service.eyebrow}
-        heading={service.name}
+        heading={
+          remainingWords.length ? [lead, remainingWords.join(" "), tail] : ["", lead]
+        }
         supporting={service.heroStatement}
         fallbackLabel={service.media.alt}
       />

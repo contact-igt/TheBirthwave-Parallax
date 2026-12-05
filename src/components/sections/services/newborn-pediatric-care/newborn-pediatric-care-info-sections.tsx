@@ -50,11 +50,6 @@ export function NewbornPractical() {
   );
 }
 
-/** Section 8 — FAQ. Native `<details>/<summary>` — the same accessible
- * accordion every other landing page on this site uses. Answers stay
- * cautious throughout: no diagnosis, no guaranteed reassurance, no
- * vaccination/teleconsultation claim — every unconfirmed operational
- * question is left as an explicit placeholder. */
 export function NewbornFaq() {
-  return <ServiceFaqSection id="newborn-faq" eyebrow={newbornFaq.eyebrow} heading={newbornFaq.heading} items={newbornFaq.items} />;
+  return <ServiceFaqSection id="newborn-faq" {...newbornFaq} />;
 }

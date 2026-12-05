@@ -1,315 +1,550 @@
 /**
- * Gynaecology & Women's Wellness — landing page content & imagery.
+ * Gynaecology & Women's Wellness — landing page content & placeholder imagery.
  *
- * All content (text) and imagery (image paths/positions) for the Gynaecology
- * service page live here.
+ * Single source of truth for all 12 sections on `/services/gynaecology`.
+ * All visual slots intentionally use built gradient placeholders (`src: null`)
+ * until approved clinic photography is added later.
  */
 
-// ─── IMAGERY ──────────────────────────────────────────────────────────────────
+import { portraitGradient } from "@/components/ui/portrait-gradient";
 
-import type { HeroFocalPoint } from "@/lib/hero-focal-point";
+export interface GynaecologyPlaceholderMedia {
+  src: string | null;
+  alt: string;
+  placeholderLabel: string;
+  gradient: string;
+  objectPosition?: string;
+}
 
-export const gynaecologyImagery = {
+export const gynaecologyImagery: Record<
+  "hero" | "understanding" | "conditions" | "firstConsultation" | "visit" | "closing",
+  GynaecologyPlaceholderMedia
+> = {
   hero: {
-    src: "/images/web-ready/service1.jpg",
-    alt: "Woman speaking with a gynaecologist during a consultation",
-    focalPoint: {
-      mobile: "70% 35%",
-      desktop: "75% 35%",
-    } satisfies HeroFocalPoint,
+    src: "/images/clinic/consultation.webp",
+    alt: "A clinician speaking with a visitor across a desk at The Birthwave",
+    placeholderLabel: "Hero visual placeholder — photography pending",
+    gradient:
+      "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 78%, var(--color-terracotta) 22%), color-mix(in srgb, var(--color-terracotta) 55%, var(--color-paper) 45%))",
   },
-  "who-this-is-for": {
-    src: "/images/generated/g-consultation.jpeg",
-    alt: "Woman discussing a women's health concern with a clinician",
-    objectPosition: "50% 40%",
+  understanding: {
+    src: "/images/clinic/writing.webp",
+    alt: "A clinician taking notes during a consultation at The Birthwave",
+    placeholderLabel: "Editorial detail — photography pending",
+    gradient: portraitGradient(0),
   },
-  consultation: {
-    src: "/images/generated/g-consultation2.jpeg",
-    alt: "Patient and clinician reviewing health questions together",
-    objectPosition: "50% 35%",
+  conditions: {
+    src: "/images/clinic/consultation3.webp",
+    alt: "A clinician meeting with visitors in a Birthwave consultation room",
+    placeholderLabel: "Consultation space — photography pending",
+    gradient: portraitGradient(1),
   },
-  "health-questions": {
-    src: "/images/generated/g-consultation3.jpeg",
-    alt: "Woman attending a routine women's health consultation",
-    objectPosition: "50% 40%",
+  firstConsultation: {
+    src: "/images/clinic/observation.webp",
+    alt: "A Birthwave clinician listening to a visitor during a consultation",
+    placeholderLabel: "First consultation — photography pending",
+    gradient: portraitGradient(2),
   },
-  "first-consultation": {
-    src: "/images/generated/g-preparation.jpeg",
-    alt: "Woman preparing questions for a gynaecology consultation",
-    objectPosition: "50% 40%",
+  visit: {
+    src: "/images/about/section1/frame_0030_2.90s.jpg",
+    alt: "The Birthwave clinic exterior and front entrance",
+    placeholderLabel: "The Birthwave clinic entrance",
+    gradient: portraitGradient(0),
   },
-  practical: {
-    src: "/images/generated/g-preparation2.jpeg",
-    alt: "Woman preparing for an upcoming clinic appointment",
-    objectPosition: "45% 35%",
+  closing: {
+    src: "/images/web-ready/contactus.jpg",
+    alt: "The Birthwave clinic waiting area with curved seating and warm lighting",
+    placeholderLabel: "Closing visual — photography pending",
+    gradient:
+      "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 72%, var(--color-sky) 28%), color-mix(in srgb, var(--color-terracotta) 48%, var(--color-paper-dim) 52%))",
   },
-} as const;
-
-export type GynaecologyImageKey = keyof typeof gynaecologyImagery;
-
-// ─── CONTENT ──────────────────────────────────────────────────────────────────
+};
 
 export const gynaecologyHero = {
-  eyebrow: "WOMEN'S HEALTH & GYNAECOLOGY",
-  heading: "Gynaecology care for every stage of a woman's life.",
-  supportingHeadline: "From periods and reproductive health to contraception, preconception and changing concerns — start with care that listens before deciding what comes next.",
-  body: "Whether something has recently changed or you have been managing a concern for some time, a gynaecology consultation gives you space to discuss your symptoms, understand possible next steps and receive care based on your individual health needs.",
+  eyebrow: "GYNAECOLOGY & WOMEN'S WELLNESS",
+  headingLead: "Your health deserves",
+  headingEmphasis: "answers, care and",
+  headingTail: "attention.",
+  subheadline: "Gynaecology consultations in Nungambakkam, Chennai.",
+  body: [
+    "Your health is about more than your periods or your plans for pregnancy. From menstrual and hormonal concerns to pelvic health, preventive care and menopause, every stage brings different questions.",
+    "At The Birthwave, we provide gynaecological consultations that begin with understanding your symptoms, medical history, concerns and individual health needs.",
+    "Whether you're visiting a gynaecologist for the first time, managing an ongoing condition or simply looking for clarity, we're here to help you understand your health and the care options available.",
+  ],
   primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
-  secondaryCta: { label: "Explore what we can help with ↓", href: "#gynaecology-covers" },
+  secondaryCta: { label: "EXPLORE AREAS OF CARE", href: "#gynaecology-care-areas" },
+  location: "The Birthwave · Nungambakkam, Chennai · By appointment",
 } as const;
 
 export const gynaecologyWho = {
-  eyebrow: "IS THIS THE RIGHT PLACE TO START?",
-  heading: "You don't need to know exactly what's wrong before seeing a gynaecologist.",
-  intro: "Women often come to us because something has changed, something has been bothering them, or they simply want clarity about their reproductive health.",
-  points: [
-    "Periods have become irregular, painful, heavy or different from usual.",
-    "You're experiencing pelvic pain, unusual discharge, discomfort or other intimate-health concerns.",
-    "You have questions about PMOS, contraception or reproductive health.",
-    "You're planning a pregnancy and want to understand your health beforehand.",
-    "You want a routine gynaecology consultation, follow-up or guidance about a previous report or diagnosis.",
+  eyebrow: "A PLACE TO BEGIN",
+  heading: "You don't need to wait until something feels serious.",
+  intro: [
+    "Changes in your periods, pelvic discomfort, hormonal symptoms or questions about your reproductive health can sometimes be difficult to understand.",
+    "You might wonder whether what you're experiencing is normal, whether it needs medical attention or whether you should simply wait and see.",
+    "A gynaecology consultation gives you an opportunity to discuss those questions, understand possible causes and decide what to do next.",
   ],
-  closing: "You do not need to decide which service or test you need before booking. Your consultation can help determine the appropriate next step.",
-  imageKey: "who-this-is-for" as const,
+  listHeading: "A consultation may be helpful if:",
+  points: [
+    { icon: "calendar", text: "Your periods have become irregular, unusually heavy or painful." },
+    { icon: "droplet", text: "You have missed periods and are unsure why." },
+    { icon: "activity", text: "You have been diagnosed with PCOS or have concerns about hormonal or metabolic health." },
+    { icon: "heartPulse", text: "You're experiencing pelvic pain, unusual discharge or recurring vaginal discomfort." },
+    { icon: "shield", text: "You have questions about contraception or reproductive health." },
+    { icon: "sparkles", text: "You're noticing changes associated with perimenopause or menopause." },
+    { icon: "stethoscope", text: "You want to understand which preventive health checks may be appropriate for you." },
+    { icon: "fileText", text: "You have an existing diagnosis, such as fibroids or ovarian cysts, and want to discuss your care options." },
+  ] as const,
+  reassurance: "You don't have to identify the cause of your symptoms before seeking guidance.",
+  cta: { label: "TALK TO A GYNAECOLOGIST", href: "#gynaecology-enquiry" },
 } as const;
 
-export const gynaecologyCovers = {
-  eyebrow: "YOUR GYNAECOLOGY CONSULTATION",
-  heading: "We start with what you're experiencing — and understand the bigger picture.",
-  imageKey: "consultation" as const,
-  steps: [
+export const gynaecologyCareAreas = {
+  eyebrow: "WHAT YOUR CARE MAY INCLUDE",
+  heading: "Different concerns. Individual care.",
+  intro:
+    "Women's health needs change over time. At The Birthwave, gynaecology and women's wellness consultations bring together medical assessment, appropriate treatment guidance and supportive care based on your individual circumstances.",
+  items: [
     {
       number: "01",
-      title: "What brings you in",
-      body: "Tell us about the symptom, change or health concern that brought you to the consultation — including when it started and how it is affecting you.",
+      icon: "droplet",
+      title: "Menstrual Health & Period Concerns",
+      paragraphs: [
+        "Your menstrual cycle can offer useful information about your health.",
+        "If your periods are irregular, unusually heavy, painful, absent or have changed noticeably, a gynaecologist can help assess possible causes.",
+        "Your consultation may include reviewing your menstrual history, symptoms, medications and relevant health conditions, followed by investigations or treatment discussions when needed.",
+      ],
     },
     {
       number: "02",
-      title: "Your health history",
-      body: "Your doctor may discuss your menstrual cycles, reproductive and pregnancy history, medications, previous conditions, treatments or relevant family history.",
+      icon: "sprout",
+      title: "PCOS / PMOS & Hormonal Health",
+      paragraphs: [
+        "Irregular periods, acne, increased facial hair, hair thinning and metabolic concerns can sometimes be associated with hormonal conditions.",
+        "Polyendocrine Metabolic Ovarian Syndrome (PMOS), previously known as Polycystic Ovary Syndrome (PCOS), is one condition that may affect menstrual cycles, ovulation and metabolic health.",
+        "Assessment and care consider your symptoms, health history, metabolic risk factors and individual priorities, including future pregnancy plans where relevant.",
+      ],
     },
     {
       number: "03",
-      title: "Assessment, when appropriate",
-      body: "Depending on your concern, your doctor may discuss whether an examination, investigation, scan or test would be useful. Not everyone needs the same assessment.",
+      icon: "activity",
+      title: "Pelvic Pain, Fibroids & Ovarian Cysts",
+      paragraphs: [
+        "Pelvic discomfort or painful periods may have several possible causes, including fibroids, ovarian cysts, endometriosis or other gynaecological conditions.",
+        "An assessment can help identify what may be contributing to your symptoms and whether monitoring, medication, further investigations or specialist treatment should be considered.",
+        "Not every fibroid or ovarian cyst requires surgery.",
+      ],
     },
     {
       number: "04",
-      title: "Your next step",
-      body: "Once your concerns and history are understood, your doctor can explain the appropriate next steps, which may include treatment, further evaluation, follow-up or another area of care.",
+      icon: "flower",
+      title: "Vaginal & Intimate Health Concerns",
+      paragraphs: [
+        "Vaginal itching, unusual discharge, recurring discomfort or pain during intimacy can affect your physical comfort and emotional well-being.",
+        "A gynaecology consultation can help assess possible medical causes and explain appropriate care options.",
+        "For concerns involving painful penetration, fear or pelvic-floor difficulties, you can also explore our dedicated Vaginismus & Intimate Wellness service.",
+      ],
+      relatedLink: { label: "Explore Vaginismus & Intimate Wellness", href: "/services/vaginismus" },
     },
-  ],
+    {
+      number: "05",
+      icon: "userHeart",
+      title: "Adolescent & Young Women's Health",
+      paragraphs: [
+        "The early years of menstruation can bring questions about cycle changes, period pain, hormonal symptoms and reproductive health.",
+        "Young women can seek age-appropriate medical guidance for menstrual concerns, symptoms affecting everyday activities and questions about their changing bodies.",
+        "Consultations are approached with sensitivity, clear explanations and respect for privacy and consent.",
+      ],
+    },
+    {
+      number: "06",
+      icon: "sun",
+      title: "Perimenopause & Menopause Care",
+      paragraphs: [
+        "Perimenopause and menopause can bring changes in menstrual patterns, sleep, mood, temperature regulation, vaginal comfort and overall well-being.",
+        "Some women experience few difficulties, while others may find that symptoms affect their daily lives.",
+        "A consultation can help distinguish menopause-related changes from other health concerns and discuss suitable symptom-management options, longer-term health considerations and follow-up.",
+      ],
+    },
+    {
+      number: "07",
+      icon: "shield",
+      title: "Preventive Gynaecology & Women's Health",
+      paragraphs: [
+        "You don't have to wait for symptoms to think about preventive healthcare.",
+        "A women's health consultation can include reviewing your medical and family history, discussing reproductive and menstrual health, and understanding recommended preventive assessments.",
+        "Your gynaecologist can advise on cervical cancer screening, breast-health awareness, vaccinations and other preventive measures according to your age, history and individual risk.",
+      ],
+    },
+    {
+      number: "08",
+      icon: "compass",
+      title: "Contraception & Reproductive Health",
+      paragraphs: [
+        "Choosing contraception or discussing your reproductive plans is a personal decision.",
+        "A consultation can help you understand available contraceptive methods, relevant benefits, limitations and medical considerations.",
+        "Whether you're planning for pregnancy, postponing it or simply want information about your options, guidance can be tailored to your health and preferences.",
+      ],
+    },
+  ] as const,
+  supportingNote:
+    "The care you need depends on your symptoms and clinical assessment. Not every consultation requires investigations, procedures or ongoing treatment.",
 } as const;
 
-export const gynaecologyWhenToConsider = {
-  eyebrow: "WOMEN'S HEALTH CONCERNS",
-  heading: "You don't need to wait until a concern feels urgent to ask about it.",
-  intro: "Gynaecological concerns can look different at different stages of life. If something feels different from your usual, persists or is affecting your everyday wellbeing, it is reasonable to discuss it.",
-  imageKey: "health-questions" as const,
-  points: [
-    {
-      title: "MENSTRUAL CONCERNS",
-      body: "Irregular periods, painful periods, heavy bleeding, missed periods or changes in your usual menstrual cycle.",
-    },
-    {
-      title: "PMOS",
-      body: "Discuss irregular cycles and other concerns that may be associated with polycystic ovary syndrome, along with appropriate evaluation and ongoing care.",
-    },
-    {
-      title: "PELVIC & INTIMATE HEALTH",
-      body: "Pelvic pain, unusual vaginal discharge, discomfort, itching or other changes you would like assessed.",
-    },
-    {
-      title: "CONTRACEPTION & REPRODUCTIVE HEALTH",
-      body: "Discuss contraceptive choices, reproductive-health questions and what may be appropriate for your individual needs.",
-    },
-    {
-      title: "PRECONCEPTION & FERTILITY QUESTIONS",
-      body: "If you are thinking about pregnancy, discuss your menstrual and reproductive history and whether further preconception or fertility care may be relevant.",
-    },
-    {
-      title: "PREVENTIVE & FOLLOW-UP CARE",
-      body: "Routine gynaecology consultations, review of previous results, follow-up of an existing concern or discussion about recommended screening.",
-    },
+export const gynaecologyHormonalHealth = {
+  eyebrow: "PCOS / PMOS & METABOLIC WELLNESS",
+  heading: "Hormonal health is about more than your periods.",
+  intro: [
+    "If you've been experiencing irregular cycles, acne, changes in hair growth, difficulty managing weight or concerns about ovulation, you may have questions about PCOS.",
+    "PMOS, previously called PCOS, is a condition involving reproductive, hormonal and metabolic health. Its effects and symptoms can vary from person to person.",
+    "It is also important to remember that irregular periods do not automatically mean you have PMOS. Other causes may need to be considered.",
   ],
-  note: "Symptoms can have many possible causes. Your consultation is used to understand your individual situation rather than diagnose a condition from symptoms alone.",
+  exploreHeading: "What your consultation may explore",
+  exploreItems: [
+    {
+      number: "01",
+      title: "Menstrual & Ovulation Patterns",
+      body: "Understand changes in your cycle and whether further evaluation of ovulation may be relevant.",
+    },
+    {
+      number: "02",
+      title: "Hormonal & Metabolic Health",
+      body: "Discuss symptoms, family history and any clinically appropriate tests or assessments related to metabolic health.",
+    },
+    {
+      number: "03",
+      title: "Nutrition, Movement & Lifestyle",
+      body: "Explore practical, sustainable approaches to nutrition, physical activity, sleep and well-being as part of your overall care.",
+    },
+    {
+      number: "04",
+      title: "Future Fertility Plans",
+      body: "If pregnancy is something you're considering, discuss how PMOS may affect ovulation and what reproductive health guidance may be helpful.",
+    },
+    {
+      number: "05",
+      title: "Individual Treatment Options",
+      body: "Depending on your symptoms and needs, care may involve follow-up, medication, lifestyle support or referral for additional evaluation.",
+    },
+  ] as const,
+  closingTitle: "There isn't one care plan for everyone.",
+  closingBody:
+    "Your treatment should reflect your symptoms, health goals, medical history and preferences rather than relying on a single approach for every woman.",
+  cta: { label: "DISCUSS YOUR HORMONAL HEALTH", href: "#gynaecology-enquiry" },
+} as const;
+
+export const gynaecologyConditions = {
+  eyebrow: "UNDERSTANDING YOUR OPTIONS",
+  heading: "The right next step begins with understanding the problem.",
+  intro: [
+    "Conditions such as fibroids, endometriosis, ovarian cysts and abnormal uterine bleeding can affect women differently.",
+    "Some concerns may be managed with monitoring or medication. Others may require additional investigations or discussion of a procedure.",
+  ],
+  explainHeading: "If surgery or laparoscopy is being considered, your gynaecologist can explain:",
+  explainPoints: [
+    "What the findings may mean for your health.",
+    "Whether treatment is necessary at this stage.",
+    "Which non-surgical or surgical options may be appropriate.",
+    "The possible benefits, limitations and risks of each option.",
+    "How your preferences and future reproductive plans may influence decisions.",
+    "What follow-up or specialist arrangements may be needed.",
+  ],
+  laparoscopyTitle: "What is gynaecological laparoscopy?",
+  laparoscopyParagraphs: [
+    "Laparoscopy is a minimally invasive surgical technique in which a camera and specialised instruments are introduced through small incisions to examine or treat certain conditions.",
+    "It may be considered for selected gynaecological problems, depending on the diagnosis and individual clinical circumstances.",
+    "Laparoscopy is not required for every gynaecological condition, and suitability must be assessed by a qualified specialist.",
+  ],
+  closingNote:
+    "At The Birthwave, the focus begins with explaining the available options so you can participate in decisions about your care.",
+} as const;
+
+export const gynaecologyApproach = {
+  eyebrow: "THE BIRTHWAVE APPROACH · HOW WE CARE",
+  heading: "We look beyond the symptom to understand you.",
+  intro: [
+    "Gynaecological health is influenced by several factors, including medical history, reproductive health, metabolism, lifestyle and emotional well-being.",
+    "At The Birthwave, the aim is to understand these aspects together while keeping clinical assessment at the centre of care.",
+  ],
+  steps: [
+    {
+      number: "01",
+      icon: "ear",
+      title: "Listen",
+      summary: "Your concerns deserve to be heard.",
+      body: "Explain what has changed, how your symptoms affect you and what you would like help understanding.",
+    },
+    {
+      number: "02",
+      icon: "clipboard",
+      title: "Assess",
+      summary: "Understand what may be contributing.",
+      body: "Your gynaecologist can review your symptoms, history and available records, then discuss whether further examination or investigations may be useful.",
+    },
+    {
+      number: "03",
+      icon: "message",
+      title: "Explain",
+      summary: "Know your options before making decisions.",
+      body: "Understand the possible causes, findings and treatment choices, including the benefits and limitations relevant to your situation.",
+    },
+    {
+      number: "04",
+      icon: "sprout",
+      title: "Personalise",
+      summary: "Care that considers your individual needs.",
+      body: "Your care plan may involve medical treatment, monitoring, lifestyle guidance or support from other qualified professionals when appropriate.",
+    },
+    {
+      number: "05",
+      icon: "refresh",
+      title: "Review",
+      summary: "Your care can change as your needs change.",
+      body: "Follow-up helps you discuss progress, changing symptoms, investigation results and whether any adjustments are needed.",
+    },
+  ] as const,
+  closingNote:
+    "Your questions, preferences and informed consent remain important throughout your care.",
+} as const;
+
+export const gynaecologyFirstConsultation = {
+  eyebrow: "START WITH A CONVERSATION",
+  heading: "You can bring your questions. You don't need all the answers.",
+  intro: [
+    "Visiting a gynaecologist for the first time, or discussing a personal health concern, may feel unfamiliar.",
+    "Your initial consultation is an opportunity to talk about what you've been experiencing and understand what care may be appropriate.",
+  ],
+  steps: [
+    {
+      number: "01",
+      title: "Tell us what's concerning you",
+      body: "Discuss your symptoms, menstrual history, relevant medical conditions, medications, previous treatments and anything you would like your doctor to understand.",
+    },
+    {
+      number: "02",
+      title: "Review your health history",
+      body: "Your gynaecologist may review previous prescriptions, blood tests, ultrasound results or other medical records when relevant.",
+    },
+    {
+      number: "03",
+      title: "Discuss assessment options",
+      body: "Depending on your symptoms, your doctor may recommend an examination, investigation or further consultation. Any intimate examination should be explained beforehand and performed only with your informed consent.",
+    },
+    {
+      number: "04",
+      title: "Understand the next steps",
+      body: "Your doctor can explain the findings, answer questions and discuss whether treatment, monitoring, further tests or follow-up may be appropriate.",
+    },
+  ] as const,
+  importantNoteTitle: "An important thing to know",
+  importantNoteBody:
+    "Not every gynaecology appointment requires an internal examination. You can ask why an examination is recommended, discuss your concerns and make decisions about your care with appropriate information and consent.",
+  cta: { label: "BOOK YOUR FIRST CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
 } as const;
 
 export const gynaecologyClinicians = {
   eyebrow: "THE PEOPLE BEHIND YOUR CARE",
-  heading: "Women's healthcare that begins with understanding you.",
+  heading: "Doctor-led women's healthcare. Know who you can speak with.",
   clinicians: [
     {
-      doctorSlug: "dr-santoshi-nandigam",
-      philosophy:
-        "Every woman's health journey is unique. Your consultation is an unhurried, listening-first space to understand your symptoms, cycle health, and personal concerns before deciding any next steps together.",
-      highlight:
-        "Compassionate, evidence-based care tailored to your individual health and stage of life.",
-      profileHref: "/doctors/dr-santoshi-nandigam",
-      viewProfileLabel: "View Full Profile",
-      bookLabel: "BOOK CONSULTATION",
-      bookHref: "/contact?service=gynaecology#contact-form",
+      id: "dr-santoshi-nandigam",
+      name: "Dr. Santoshi Nandigam",
+      role: "Founder · Obstetrician & Gynaecologist",
+      credentials: "MBBS, DNB — Obstetrics & Gynaecology",
+      bio: [
+        "Dr. Santoshi Nandigam's approach to women's healthcare considers medical needs alongside individual concerns, reproductive choices and long-term well-being.",
+        "As Founder of The Birthwave, she supports a model of care built around clear communication, informed decisions and continuity across women's health, fertility, pregnancy and recovery.",
+      ],
+      photo: {
+        src: "/images/web-ready/founder.jpg",
+        alt: "Portrait of Dr. Santoshi Nandigam",
+        placeholderLabel: "Dr. Santoshi Nandigam — portrait placeholder",
+      },
+      cta: { label: "EXPLORE OUR CARE TEAM", href: "/doctors" },
     },
+  ] as const,
+  note: "Appointments with individual clinicians depend on their consultation schedules and the service required.",
+} as const;
+
+export const gynaecologyConnectedWellness = {
+  eyebrow: "BEYOND THE CONSULTATION",
+  heading: "Your health doesn't exist in separate compartments.",
+  intro: [
+    "Sometimes, managing a gynaecological concern involves more than a single treatment or appointment.",
+    "Depending on your needs, your gynaecologist may discuss support relating to nutrition, physical activity, pelvic health or emotional well-being, alongside appropriate medical care.",
+    "At The Birthwave, relevant care professionals may contribute to different parts of your health journey.",
   ],
+  items: [
+    {
+      title: "Nutrition & Metabolic Well-being",
+      icon: "nutrition",
+      body: "Guidance on nutrition and lifestyle factors that may be relevant to menstrual, hormonal or metabolic health.",
+      href: "/services/weight-metabolic-wellness",
+      linkLabel: "Explore metabolic wellness",
+    },
+    {
+      title: "Pelvic Health & Physiotherapy",
+      icon: "physiotherapy",
+      body: "Assessment and physiotherapy support for selected pelvic-floor concerns, where clinically appropriate.",
+      href: "/services/vaginismus",
+      linkLabel: "Explore pelvic health & intimate wellness",
+    },
+    {
+      title: "Emotional Well-being",
+      icon: "emotional",
+      body: "Support for emotional concerns that may accompany reproductive health conditions, persistent symptoms or life-stage changes.",
+      href: "/services/mental-emotional-wellbeing",
+      linkLabel: "Explore emotional well-being",
+    },
+    {
+      title: "Fertility & Preconception",
+      icon: "fertility",
+      body: "If you're planning a pregnancy or have reproductive concerns, you can explore a dedicated fertility consultation and preconception care pathway.",
+      href: "/services/fertility-preconception",
+      linkLabel: "Explore fertility & preconception",
+    },
+  ] as const,
+  disclaimer:
+    "Supportive wellness services complement medical assessment and treatment. They are recommended according to individual needs, not as a substitute for necessary healthcare.",
 } as const;
 
-export const gynaecologyClinician = {
-  ...gynaecologyClinicians.clinicians[0],
-  eyebrow: gynaecologyClinicians.eyebrow,
-  heading: gynaecologyClinicians.heading,
-} as const;
-
-export const gynaecologyFirstConsultation = {
-  eyebrow: "YOUR FIRST CONSULTATION",
-  heading: "Come with your questions. We'll work through what matters.",
-  imageKey: "first-consultation" as const,
-  steps: [
-    {
-      number: "01",
-      title: "TELL US WHAT YOU'VE NOTICED",
-      body: "Describe your symptoms, menstrual changes, discomfort or reproductive-health concerns, including when they began.",
-    },
-    {
-      number: "02",
-      title: "REVIEW YOUR HEALTH HISTORY",
-      body: "Your doctor may ask about menstrual cycles, pregnancies, medications, previous treatments, medical conditions or reports relevant to your concern.",
-    },
-    {
-      number: "03",
-      title: "UNDERSTAND YOUR OPTIONS",
-      body: "Your doctor will explain whether treatment, further assessment, investigations, follow-up or another type of care may be appropriate.",
-    },
+export const gynaecologyVisit = {
+  eyebrow: "A LITTLE PREPARATION CAN HELP",
+  heading: "Come as you are. Bring what you have.",
+  intro: [
+    "You do not need to prepare a complete medical history before booking your appointment.",
+    "However, some information may help your doctor understand your concerns.",
   ],
-  cta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
-} as const;
-
-export const gynaecologyPractical = {
-  eyebrow: "BEFORE YOUR VISIT",
-  heading: "A little preparation can make your consultation more useful.",
-  facilityPhotoPendingLabel: "Actual consultation-space photograph — approved photography pending",
-  info: [
+  checklistHeading: "Helpful information to bring",
+  items: [
     {
-      label: "Previous medical records",
-      lines: ["Bring relevant prescriptions, scan reports, blood-test results or previous treatment records if you have them."],
+      label: "Menstrual details",
+      body: "Recent period dates, cycle changes, bleeding patterns or symptoms you've noticed.",
     },
     {
-      label: "Menstrual information",
-      lines: ["If relevant, note the first day of your last period and any recent changes in your cycle."],
+      label: "Previous medical reports",
+      body: "Available blood-test results, ultrasound reports, prescriptions or records from earlier consultations.",
     },
     {
       label: "Current medications",
-      lines: ["Keep a list or photo of medicines and supplements you currently take."],
+      body: "Details of medicines, supplements or hormonal treatments you're currently using.",
     },
     {
-      label: "Your symptoms",
-      lines: ["It can help to note when your symptoms began, how often they occur and anything you have noticed that makes them better or worse."],
+      label: "Relevant health history",
+      body: "Existing diagnoses, surgeries, pregnancy history or previous treatments, if applicable.",
     },
     {
       label: "Your questions",
-      lines: ["Write down anything you want to ask so you do not have to remember everything during the consultation."],
+      body: "Any concerns about symptoms, examinations, treatment options, fertility, preventive health or menopause.",
     },
-    {
-      label: "Booking & contact",
-      lines: ["For appointments or questions before your visit, contact The Birthwave team."],
-    },
+  ] as const,
+  closing: "If you don't have these details, you can still begin with a consultation.",
+  locationHeading: "Consultation location",
+  clinicName: "The Birthwave",
+  addressLines: [
+    "No. 8/15, Mahalingapuram Main Road,",
+    "Nungambakkam, Chennai – 600034.",
   ],
-  phone: "+91 79042 51378",
+  note: "Consultations are available by appointment.",
+  cta: { label: "REQUEST AN APPOINTMENT", href: "/contact?service=gynaecology#contact-form" },
 } as const;
 
 export const gynaecologyFaq = {
   eyebrow: "GOOD TO KNOW",
-  heading: "Questions about gynaecology care",
+  heading: "Questions you may already have.",
+  media: {
+    src: "/images/clinic/observation2.webp",
+    alt: "A Birthwave clinician taking notes during a consultation.",
+    objectPosition: "50% 42%",
+  },
   items: [
     {
-      question: "When should I see a gynaecologist?",
-      answer: "You can consult a gynaecologist if you notice changes in your periods, pelvic discomfort, unusual discharge, reproductive-health concerns or symptoms that are persistent or affecting your daily life. You can also book for routine care, contraception, preconception discussions or follow-up.",
+      question: "1. When should I consult a gynaecologist?",
+      answer:
+        "You can consult a gynaecologist for menstrual changes, pelvic pain, abnormal bleeding, vaginal discomfort, hormonal concerns, contraception, menopause-related symptoms or preventive health guidance. You don't need to be pregnant or planning a pregnancy to seek gynaecological care.",
     },
     {
-      question: "Do I need to know what condition I have before booking?",
-      answer: "No. You do not need a diagnosis before your consultation. Your doctor can begin with your symptoms and medical history and advise whether further assessment is appropriate.",
+      question: "2. Are irregular periods always a sign of PCOS?",
+      answer:
+        "No. Irregular periods can have several causes, including hormonal changes, thyroid disorders, certain medications, significant lifestyle changes and other medical conditions. A consultation can help determine whether further assessment is needed.",
     },
     {
-      question: "Will I need a physical examination?",
-      answer: "Not every consultation requires the same examination. Whether an examination is recommended depends on your symptoms, history and reason for visiting. Your doctor can explain what is being recommended and why.",
+      question: "3. What is the difference between PCOS and PMOS?",
+      answer:
+        "Polyendocrine Metabolic Ovarian Syndrome (PMOS) is the updated name for the condition previously called Polycystic Ovary Syndrome (PCOS). The terminology emphasises that the condition can affect hormonal and metabolic health as well as reproductive function. The familiar term PCOS remains widely used during this transition.",
     },
     {
-      question: "Will I need scans or blood tests?",
-      answer: "Not necessarily. Tests or imaging are recommended based on your individual symptoms and clinical assessment rather than being automatically required for every patient.",
+      question: "4. Can PCOS/PMOS affect fertility?",
+      answer:
+        "PMOS can affect ovulation and may make conception more difficult for some women. However, not everyone with the condition experiences infertility. A gynaecologist can discuss your individual circumstances and whether fertility assessment or treatment may be helpful.",
     },
     {
-      question: "Can I consult for irregular, painful or heavy periods?",
-      answer: "Yes. Changes in the timing, duration, flow or pain associated with your periods can be discussed during a gynaecology consultation.",
+      question: "5. Should I be concerned about painful or heavy periods?",
+      answer:
+        "Period discomfort and changes in menstrual flow can have different causes. If pain affects your daily activities, bleeding is unusually heavy or symptoms have changed significantly, it is advisable to seek medical assessment. Conditions such as fibroids, adenomyosis or endometriosis may need to be considered.",
     },
     {
-      question: "Can I discuss PCOS or PCOD?",
-      answer: "Yes. If you have previously been diagnosed with PCOS/PCOD or have concerns such as irregular cycles, you can discuss your symptoms, previous reports and appropriate next steps with your doctor.",
+      question: "6. Will I need an internal examination during my first visit?",
+      answer:
+        "Not necessarily. The need for an examination depends on your symptoms and the purpose of your consultation. Your doctor should explain any recommended examination, discuss alternatives where appropriate and obtain your informed consent before proceeding.",
     },
     {
-      question: "Can I discuss fertility during a gynaecology appointment?",
-      answer: "Yes. Initial reproductive and fertility questions can be discussed. If more focused fertility assessment or preconception care is appropriate, your doctor can guide you towards the relevant The Birthwave service.",
+      question: "7. Do all fibroids or ovarian cysts require surgery?",
+      answer:
+        "No. Many fibroids and ovarian cysts can be monitored or managed without surgery. Treatment depends on factors such as symptoms, size, imaging findings, age, medical history and reproductive plans. Your gynaecologist can explain the options relevant to your situation.",
     },
     {
-      question: "Can I discuss contraception?",
-      answer: "Yes. A gynaecology consultation can include a discussion about contraceptive options and which may be appropriate based on your preferences and medical history.",
+      question: "8. What can I do about menopause symptoms?",
+      answer:
+        "If hot flushes, sleep difficulties, mood changes, vaginal dryness or other symptoms are affecting your well-being, a gynaecologist can assess your symptoms and discuss appropriate management options. Treatment depends on your medical history, preferences and individual risk factors.",
     },
     {
-      question: "Can I bring my previous reports or prescriptions?",
-      answer: "Yes. Previous scan reports, blood-test results, prescriptions and relevant medical records can help your doctor understand your history.",
+      question: "9. Do I need a Pap smear or HPV test at every gynaecology visit?",
+      answer:
+        "No. Cervical cancer screening is recommended according to age, medical history, previous results and applicable screening guidance. Your doctor can explain whether HPV testing, a Pap smear or another assessment is appropriate and when it should be performed.",
     },
     {
-      question: "What if my symptoms suddenly become severe?",
-      answer: "Severe pain, very heavy bleeding, fainting, breathing difficulty or other symptoms that feel like an emergency should not wait for a routine website appointment. Seek urgent medical care.",
-    },
-  ],
-} as const;
-
-export const gynaecologyRelatedCare = {
-  eyebrow: "RELATED CARE",
-  heading: "Your next step may connect to another area of care.",
-  note: "Depending on what you would like support with, you may also want to explore:",
-  items: [
-    {
-      slug: "fertility-preconception",
-      label: "Fertility & Preconception",
-      description: "Planning pregnancy, fertility questions and preconception guidance.",
+      question: "10. Can I consult a gynaecologist for pain during intercourse?",
+      answer:
+        "Yes. Pain during intercourse can have several possible causes, including gynaecological and pelvic-floor conditions. A consultation can help identify what may need assessment. The Birthwave also has a dedicated Vaginismus & Intimate Wellness care pathway for relevant concerns.",
     },
     {
-      slug: "vaginismus",
-      label: "Vaginismus & Intimate Wellness",
-      description: "Support for painful penetration, pelvic-floor concerns and intimate wellbeing.",
+      question: "11. When should unusual vaginal bleeding be checked?",
+      answer:
+        "Bleeding between periods, after intercourse or after menopause should be medically assessed. Even a small amount of bleeding after menopause deserves evaluation. Sudden severe pelvic pain, particularly with possible pregnancy, or very heavy bleeding accompanied by faintness requires urgent medical attention.",
     },
     {
-      slug: "pregnancy-antenatal-care",
-      label: "Pregnancy & Antenatal Care",
-      description: "Ongoing medical care and support throughout pregnancy.",
-    },
-    {
-      slug: "nutrition-emotional-wellbeing",
-      label: "Nutrition & Emotional Wellbeing",
-      description: "Additional support for nutrition, emotional health and overall wellbeing.",
+      question: "12. Can I visit for a general women's health check-up even if I have no symptoms?",
+      answer:
+        "Yes. A consultation can provide an opportunity to review your health history, discuss reproductive or hormonal concerns, understand appropriate screening recommendations and ask questions about your long-term well-being. The tests you need depend on your age and individual health risks.",
     },
   ],
 } as const;
 
 export const gynaecologyEnquiry = {
-  eyebrow: "PLAN YOUR NEXT STEP",
-  heading: "Have a women's health concern you'd like to discuss?",
-  body: "You don't need to have the answers before you book. Start with a gynaecology consultation and talk through your symptoms, questions or reproductive-health concerns with your doctor.",
-  primaryCta: "BOOK A GYNAECOLOGY CONSULTATION",
-  whatsapp: "CHAT ON WHATSAPP",
+  eyebrow: "YOUR HEALTH, YOUR NEXT STEP",
+  heading: "Whatever your concern, we can begin with a conversation.",
+  body: [
+    "Whether you're looking for answers about your periods, managing a hormonal condition, navigating menopause or seeking preventive gynaecological guidance, The Birthwave offers a place to discuss your health and understand your options.",
+    "You don't need to know exactly which treatment or investigation you may need before reaching out.",
+  ],
+  primaryCta: { label: "BOOK A GYNAECOLOGY CONSULTATION", href: "/contact?service=gynaecology#contact-form" },
+  secondaryCta: { label: "CHAT WITH OUR TEAM", href: "https://wa.me/917904251378" },
+  clinicName: "The Birthwave",
+  address: "No. 8/15, Mahalingapuram Main Road, Nungambakkam, Chennai – 600034",
   phone: "+91 79042 51378",
+  tagline: "Care that meets you where you are.",
   fields: {
     name: "Full name",
     contact: "Phone number or email",
     message: "What would you like to discuss at your consultation? (optional)",
   },
-  submitLabel: "Send Enquiry",
-  urgentNote: "This form is for appointment information and non-urgent enquiries. For urgent medical concerns, contact your healthcare provider or local emergency service.",
-  previewNotice: "Preview — this form is not yet connected to a live enquiry inbox.",
-  previewResult: "This is a design preview. No enquiry has been sent — connect this form to a real enquiry endpoint before publishing.",
+  submitLabel: "BOOK A GYNAECOLOGY CONSULTATION",
+  urgentNote:
+    "This form is for appointment information and non-urgent enquiries. For urgent medical concerns, contact your healthcare provider or local emergency service.",
 } as const;
 
 export const gynaecologyMobileCta = {
-  label: "Book a Consultation",
+  label: "Book a Gynaecology Consultation",
   href: "/contact?service=gynaecology#contact-form",
 } as const;

@@ -9,13 +9,13 @@ export function PregnancyAntenatalHero() {
     <CareServiceHero
       id="pregnancy-hero"
       eyebrow={pregnancyLandingHero.eyebrow}
-      heading={pregnancyLandingHero.headingLines.join(" ")}
+      heading={pregnancyLandingHero.headingLines}
       supporting={pregnancyLandingHero.supportingLine}
       body={pregnancyLandingHero.body}
       primaryCta={pregnancyLandingHero.primaryCta}
       secondaryCta={pregnancyLandingHero.secondaryCta}
       image={{ src: image.src, alt: image.alt, objectPosition: "74% 14%" }}
-      disclosure="AI-generated illustration"
+      disclosure=""
       location={pregnancyLandingHero.location}
     />
   );

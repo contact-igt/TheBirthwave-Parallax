@@ -1,41 +1,80 @@
-﻿import { lactationCovers } from "@/content/pages/lactation";
-import { LactationImage } from "./lactation-image";
+import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
+import { lactationCovers } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
+import styles from "./lactation-page.module.css";
 
 /**
- * Section 3 — What We Can Talk Through. Carries the `what-we-cover` id the
- * hero's own secondary link targets. Image beside a stacked four-step
- * numbered list, matching `vaginismus-covers.tsx`'s own numbered-steps
- * composition. Step 04 explicitly leaves the next step to the care team's
- * own explanation — never an automatic assessment.
+ * Section 03 — Areas of Lactation & Breastfeeding Support ("How We Can Help").
  */
 export function LactationCovers() {
   return (
-    <section id="what-we-cover" aria-labelledby="lactation-covers-heading" className="relative isolate scroll-mt-[var(--header-height)] bg-paper section-pad">
+    <section
+      id="lactation-covers"
+      aria-labelledby="lactation-covers-heading"
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.careAreasBackdrop}`}
+    >
       <LactationReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <LactationImage imageKey="feeding-support" corner="bl" aspect="aspect-[4/3]" />
-
-          <div className="max-w-xl">
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
+          <div>
             <p className="eyebrow">{lactationCovers.eyebrow}</p>
-            <h2 id="lactation-covers-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
+            <h2
+              id="lactation-covers-heading"
+              className="mt-3 font-display leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
               {lactationCovers.heading}
             </h2>
-
-            <div className="mt-8 flex flex-col">
-              {lactationCovers.steps.map((step) => (
-                <div key={step.number} className="flex gap-4 border-t border-[var(--color-border)] py-6 first:border-t-0 first:pt-2">
-                  <span className="mt-0.5 font-body text-sm text-terracotta-deep">{step.number}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm text-ink-soft">{lactationCovers.note}</p>
           </div>
+
+          <div className="max-w-xl space-y-1.5 text-sm leading-[1.65] text-ink-soft sm:text-[0.9375rem] lg:justify-self-end">
+            {lactationCovers.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {lactationCovers.items.map((item) => (
+            <article key={item.number} className={styles.careCard}>
+              <div className="relative grid place-items-center">
+                <span
+                  aria-hidden="true"
+                  className="absolute start-0 top-0 inline-grid size-9 place-items-center rounded-full bg-terracotta-deep font-body text-xs font-bold tabular-nums text-white"
+                >
+                  {item.number}
+                </span>
+                <Image
+                  src={`/images/services/lactation-care-${item.number}.webp`}
+                  alt=""
+                  width={144}
+                  height={144}
+                  className="aspect-square w-32 object-contain sm:w-36"
+                />
+              </div>
+
+              <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.coverCardTitle}`}>
+                {item.title}
+              </h3>
+
+              <div className="mt-2 space-y-2 text-sm leading-[1.58] text-ink-soft">
+                {item.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[var(--color-border)] border-l-4 border-l-terracotta bg-white p-4 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:items-center sm:px-5 sm:py-4">
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
+          >
+            <ShieldCheck className="size-[1.125rem]" strokeWidth={1.75} />
+          </span>
+          <p className="max-w-none font-body text-sm leading-[1.6] font-medium text-ink sm:text-[0.9375rem]">
+            {lactationCovers.closingNote}
+          </p>
         </div>
       </LactationReveal>
     </section>

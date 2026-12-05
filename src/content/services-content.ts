@@ -229,14 +229,14 @@ export const services: ServiceContent[] = [
   {
     slug: "nutrition-emotional-wellbeing",
     eyebrow: "Pregnancy Care",
-    name: "Mental & Emotional Well-being During Pregnancy",
+    name: "Nutrition & Emotional Well-being",
     shortDescription:
-      "Support for emotional changes, concerns and mental well-being throughout pregnancy.",
-    heroStatement: "Emotional wellbeing through pregnancy.",
+      "Pregnancy nutrition guidance and emotional well-being support in Nungambakkam, Chennai.",
+    heroStatement: "Your well-being matters through it all.",
     overview:
-      "Gentle, compassionate space to address prenatal anxiety, emotional shifts, and mental health as you journey toward birth.",
-    highlights: ["Prenatal anxiety support", "Emotional coping strategies", "Safe, non-judgmental space"],
-    media: { alt: "Mental and emotional well-being during pregnancy — approved photography pending" },
+      "Individual pregnancy nutrition guidance, emotional well-being support and medical care brought together around your needs.",
+    highlights: ["Pregnancy nutrition guidance", "Emotional well-being support", "Connected pregnancy care"],
+    media: { alt: "Nutrition and emotional well-being during pregnancy — approved photography pending" },
     group: "pregnancy-care",
   },
 
@@ -437,7 +437,7 @@ export const services: ServiceContent[] = [
   {
     slug: "newborn-pediatric-care",
     eyebrow: "Baby Care",
-    name: "Paediatric Care",
+    name: "Newborn & Paediatric Care",
     shortDescription:
       "Medical support and guidance for common concerns during infancy and early childhood.",
     heroStatement: "Care for your newborn, from the very start.",

@@ -1,0 +1,343 @@
+.page {
+  /* Derived strictly from The Birthwave Brand Guideline primary ramps:
+     #CA9585 (terracotta), #5DAEDB (sky), #F88379 (coral) + tokens.css neutrals */
+  --nutr-surface: #ffffff;
+  --nutr-band-alt: color-mix(in srgb, var(--color-paper-dim) 46%, var(--color-paper));
+  --nutr-band-sky: color-mix(in srgb, var(--color-sky) 9%, var(--color-paper));
+  --nutr-band-coral: color-mix(in srgb, var(--color-coral) 8%, var(--color-paper));
+  --nutr-border: color-mix(in srgb, var(--color-ink) 11%, transparent);
+  --nutr-border-strong: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --nutr-shadow: 0 14px 32px -24px rgba(36, 26, 23, 0.2);
+}
+
+.sectionCompact {
+  padding-block: clamp(2.75rem, 2.2rem + 2.6vw, 4.5rem);
+}
+
+.introBackground {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-paper) 76%, transparent),
+      color-mix(in srgb, var(--color-paper) 24%, transparent)
+    ),
+    url('/images/services/nutrition-wellbeing-intro-background.webp');
+  background-position: right center;
+  background-size: cover;
+}
+
+@media (width < 1024px) {
+  .introBackground {
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-paper) 76%, transparent),
+        color-mix(in srgb, var(--color-paper) 48%, transparent)
+      ),
+      url('/images/services/nutrition-wellbeing-intro-background.webp');
+  }
+}
+
+.emotionalBackground::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(100%, clamp(34rem, 55vw, 52rem));
+  background-image:
+    linear-gradient(to bottom, transparent 45%, var(--nutr-band-alt)),
+    linear-gradient(to right, color-mix(in srgb, var(--nutr-band-alt) 78%, transparent), transparent),
+    url('/images/services/nutrition-emotional-support-background.webp');
+  background-position: right top;
+  background-size: cover;
+}
+
+@media (width < 1024px) {
+  .emotionalBackground::before {
+    background-position: 60% top;
+  }
+}
+
+.consultationBackground {
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-paper) 44%, transparent),
+      var(--color-paper)
+    ),
+    url('/images/services/nutrition-consultation-background.webp');
+  background-position: right top;
+  background-repeat: no-repeat;
+  background-size: auto min(100%, clamp(42rem, 60vw, 74rem));
+}
+
+.connectedCareBackground {
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--nutr-band-sky) 58%, transparent),
+      color-mix(in srgb, var(--nutr-band-sky) 24%, transparent)
+    ),
+    url('/images/services/nutrition-connected-care-background.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.whenToSeekBackground {
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--nutr-band-coral) 36%, transparent),
+      color-mix(in srgb, var(--nutr-band-coral) 60%, transparent)
+    ),
+    url('/images/services/nutrition-when-to-seek-background.webp');
+  background-position: right top;
+  background-size: cover;
+}
+
+.firstConsultationBackground {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--nutr-band-alt) 40%, transparent),
+      color-mix(in srgb, var(--nutr-band-alt) 76%, transparent)
+    ),
+    url('/images/services/nutrition-first-consultation-background.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.firstConsultationPhoto img {
+  filter: brightness(1.25) contrast(0.97);
+}
+
+.firstConsultationHeading {
+  font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.55rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@media (width < 640px) {
+  .firstConsultationHeading {
+    font-size: clamp(1.375rem, 6.4vw, 1.75rem);
+    line-height: 1.16;
+  }
+}
+
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    var(--color-paper) 0%,
+    color-mix(in srgb, var(--color-paper-dim) 50%, var(--color-paper)) 100%
+  );
+  padding-top: calc(var(--header-height) + clamp(1.5rem, 2.5vw, 2.5rem));
+  padding-bottom: clamp(2.75rem, 4vw, 4.25rem);
+}
+
+.heroVisual {
+  border-top-left-radius: clamp(4rem, 7vw, 7rem);
+  border-top-right-radius: var(--radius-md);
+  border-bottom-left-radius: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom-right-radius: var(--radius-md);
+  border: 1px solid var(--nutr-border);
+  box-shadow: var(--nutr-shadow);
+}
+
+.archVertical {
+  border-top-left-radius: clamp(3rem, 5vw, 4.75rem);
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-right-radius: clamp(2rem, 3.5vw, 3.5rem);
+  border-bottom-left-radius: var(--radius-sm);
+  border: 1px solid var(--nutr-border);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-terracotta-deep);
+  color: var(--color-paper);
+  padding: 0.625rem 1.375rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.responsiveCta > svg {
+  flex-shrink: 0;
+}
+
+@media (width < 640px) {
+  .responsiveCta {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: 0.875rem;
+    text-align: center;
+  }
+
+  .responsiveCta > span {
+    text-wrap: balance;
+  }
+}
+
+.primaryBtn:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.primaryBtn:active {
+  transform: translateY(1px);
+}
+
+.primaryBtn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--nutr-border-strong);
+  background-color: rgba(255, 255, 255, 0.78);
+  color: var(--color-ink);
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--color-terracotta-deep);
+  background-color: var(--nutr-surface);
+}
+
+.secondaryBtn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.careCard {
+  border-radius: 1rem;
+  border: 1px solid var(--nutr-border);
+  background-color: var(--nutr-surface);
+  padding: 1.25rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.careCardTitle {
+  font-size: var(--text-card-title);
+  line-height: var(--leading-snug);
+}
+
+.stagesSection {
+  background-color: var(--nutr-band-alt);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--nutr-band-alt) 76%, transparent),
+      color-mix(in srgb, var(--nutr-band-alt) 40%, transparent)
+    ),
+    url('/images/services/nutrition-pregnancy-stages-background.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.stagesHeading {
+  max-inline-size: 29ch;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.stageCard {
+  border: 1px solid var(--nutr-border);
+  border-radius: 1rem;
+  background: var(--nutr-surface);
+  padding: clamp(1rem, 0.7rem + 0.8vw, 1.5rem);
+}
+
+.stageLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-bottom: 1px solid var(--nutr-border);
+  padding-bottom: 0.75rem;
+}
+
+.stageLabel::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-terracotta-deep);
+}
+
+.stageTitle {
+  font-size: clamp(1.125rem, 1.025rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.stagesNote {
+  border-inline-start: 2px solid var(--color-terracotta);
+  padding-inline-start: 1rem;
+}
+
+.supportHeading {
+  font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.55rem);
+  line-height: 1.1;
+}
+
+.supportChecklistTitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.careCard:hover {
+  border-color: color-mix(in srgb, var(--color-terracotta) 65%, transparent);
+  box-shadow: 0 12px 26px -20px rgba(36, 26, 23, 0.22);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careCard,
+  .primaryBtn,
+  .secondaryBtn {
+    transition: none;
+  }
+  .careCard:hover {
+    transform: none;
+  }
+}
+
+.emotionalCard {
+  background-color: color-mix(in srgb, var(--color-terracotta) 26%, var(--color-paper));
+}

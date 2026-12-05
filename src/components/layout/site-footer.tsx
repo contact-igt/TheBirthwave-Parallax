@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/icons/whatsapp-icon";
 import { brand, footer } from "@/content/site-content";
 import { navCareGroups } from "@/content/nav-care-content";
 import { contactDirectDetails, contactEnquiryForm } from "@/content/contact-content";
@@ -62,9 +63,13 @@ export function YouTubeIcon({ className }: { className?: string }) {
   );
 }
 
-const careServices = navCareGroups.flatMap((group) => group.services);
+const careColumns = [
+  navCareGroups.filter(({ id }) => id === "womens-health" || id === "pregnancy"),
+  navCareGroups.filter(({ id }) => id === "birth-preparation" || id === "birth"),
+  navCareGroups.filter(({ id }) => id === "after-birth"),
+];
 
-const HEADING_CLASS = "font-display text-[0.9375rem] font-semibold tracking-[0.01em] text-paper";
+const HEADING_CLASS = "font-display text-base font-semibold capitalize text-paper sm:text-lg";
 
 /**
  * Calm hover: 0.72 → 1 opacity with a 3px nudge. Opacity rather than a
@@ -79,7 +84,7 @@ function FooterColumn({ title, children, className }: { title: string; children:
   return (
     <div data-footer-reveal="rise" className={className}>
       <p className={HEADING_CLASS}>{title}</p>
-      <div className="mt-5">{children}</div>
+      <div className="mt-3">{children}</div>
     </div>
   );
 }
@@ -96,111 +101,137 @@ export function SiteFooter() {
     // an unlayered `var(--color-text)` that utilities can't override.
     <footer className="relative bg-ink text-paper [--color-focus-ring:var(--color-paper)] [--color-text:var(--color-paper)]">
       <SiteFooterReveal>
-        <div className="mx-auto w-full max-w-[1240px] px-6 pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-10 sm:pt-20 md:pb-8 lg:px-14 lg:pt-24 lg:pb-9">
-          <div className="grid gap-y-10 md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-x-14 md:gap-y-12 lg:grid-rows-none lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.35fr)_minmax(0,0.85fr)_minmax(0,1.1fr)] lg:gap-x-12 xl:gap-x-16">
-            {/* Brand */}
-            <div className="md:col-span-2 lg:col-span-1">
-              <div data-footer-reveal="logo">
-                <Link href="/" aria-label={`${brand.name} — home`} className="inline-block">
-                  <Image
-                    src={brand.logo.wordmarkCream}
-                    alt={brand.logo.alt}
-                    width={320}
-                    height={157}
-                    sizes="152px"
-                    className="h-auto w-[136px] lg:w-[152px]"
-                  />
-                </Link>
-              </div>
-              <p
-                data-footer-reveal="rise"
-                className="mt-6 max-w-[18rem] text-balance text-[0.9375rem] leading-[var(--leading-relaxed)] text-paper/65"
-              >
-                {footer.tagline}
-              </p>
-
+        <div className="container-birthwave pt-12 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8 lg:pt-16 lg:pb-9">
+          <div className="flex flex-col gap-4 border-b border-terracotta/35 pb-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+            <div data-footer-reveal="logo">
+              <Link href="/" aria-label={`${brand.name} — home`} className="inline-block">
+                <Image
+                  src={brand.logo.wordmarkCream}
+                  alt={brand.logo.alt}
+                  width={320}
+                  height={157}
+                  sizes="152px"
+                  className="h-auto w-[136px] lg:w-[152px]"
+                />
+              </Link>
             </div>
+            <p
+              data-footer-reveal="rise"
+              className="text-[0.9375rem] leading-relaxed text-paper/75"
+            >
+              {footer.tagline}
+            </p>
+          </div>
 
-            {/* Care & Services — the header's Our Care list, same order. */}
-            <FooterColumn title="Care & Services" className="md:row-span-2 lg:row-span-1">
-              <ul className="flex flex-col gap-2.5">
-                {careServices.map((service) => (
-                  <li key={service.slug}>
-                    <Link href={`/services/${service.slug}`} className={LINK_CLASS}>
-                      {service.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </FooterColumn>
-
-            <FooterColumn title="Explore">
-              <nav aria-label="Footer">
-                <ul className="flex flex-col gap-2.5">
-                  {footer.exploreLinks.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} className={LINK_CLASS}>
-                        {link.label}
-                      </Link>
-                    </li>
+          <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+            <nav aria-label="Care services" className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">
+              {careColumns.map((groups) => (
+                <div key={groups[0].id} className="min-w-0 space-y-6">
+                  {groups.map((group) => (
+                    <FooterColumn key={group.id} title={group.title.toLowerCase()}>
+                      <ul className="space-y-2">
+                        {group.services.map((service) => (
+                          <li key={service.slug}>
+                            <Link href={`/services/${service.slug}`} className={LINK_CLASS}>
+                              {service.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </FooterColumn>
                   ))}
-                </ul>
-              </nav>
-            </FooterColumn>
+                </div>
+              ))}
+            </nav>
 
-            <FooterColumn title="Contact Info">
-              {confirmedContacts.length > 0 ? (
-                <ul className="flex flex-col gap-4">
-                  {confirmedContacts.map((item) => {
-                    const Icon = CONTACT_ICONS[item.id];
-                    const isMap = item.id === "visit";
+            <div className="grid gap-8 border-t border-paper/15 pt-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
+              <FooterColumn title="Explore">
+                <nav aria-label="Footer">
+                  <ul className="flex flex-col gap-2.5">
+                    {footer.exploreLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className={LINK_CLASS}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </FooterColumn>
+
+              <FooterColumn title="Contact & Social">
+                {confirmedContacts.length > 0 ? (
+                  <ul className="flex flex-col gap-4">
+                    {confirmedContacts.map((item) => {
+                      const Icon = CONTACT_ICONS[item.id];
+                      const isMap = item.id === "visit";
+                      return (
+                        <li key={item.id} className="flex items-start gap-3">
+                          <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-terracotta" />
+                          <span className="sr-only">{item.label}: </span>
+                          {item.actionHref ? (
+                            <a
+                              href={item.actionHref}
+                              className={LINK_CLASS}
+                              {...(isMap
+                                ? {
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    "aria-label": `View clinic location on Google Maps: ${item.value}`,
+                                  }
+                                : {})}
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            <span className="text-[0.875rem] leading-6 opacity-[0.72]">{item.value}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  // Phone, email and address are still pending confirmation
+                  // (contact-content.ts) — route to the real enquiry form.
+                  <Link href="/contact#contact-form" className={LINK_CLASS}>
+                    <span className="flex items-center gap-3">
+                      <Mail aria-hidden="true" className="size-4 shrink-0 text-terracotta" />
+                      <span>{contactEnquiryForm.heading}</span>
+                      <ArrowUpRight aria-hidden="true" className="-ml-1.5 size-3.5 shrink-0 opacity-70" />
+                    </span>
+                  </Link>
+                )}
+                <ul aria-label="Social channels" className="mt-5 flex flex-wrap gap-2">
+                  {footer.socialLinks.map((link) => {
+                    const Icon = link.id === "instagram" ? InstagramIcon : WhatsAppIcon;
                     return (
-                      <li key={item.id} className="flex items-start gap-3">
-                        <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-terracotta" />
-                        <span className="sr-only">{item.label}: </span>
-                        {item.actionHref ? (
-                          <a
-                            href={item.actionHref}
-                            className={LINK_CLASS}
-                            {...(isMap
-                              ? {
-                                  target: "_blank",
-                                  rel: "noopener noreferrer",
-                                  "aria-label": `View clinic location on Google Maps: ${item.value}`,
-                                }
-                              : {})}
-                          >
-                            {item.value}
-                          </a>
-                        ) : (
-                          <span className="text-[0.875rem] leading-6 opacity-[0.72]">{item.value}</span>
-                        )}
+                      <li key={link.id}>
+                        <a
+                          href={link.href}
+                          aria-label={link.label}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="grid size-11 place-items-center rounded-full border border-paper/25 transition-colors hover:bg-paper/15"
+                        >
+                          <Icon aria-hidden="true" className="size-5" />
+                        </a>
                       </li>
                     );
                   })}
                 </ul>
-              ) : (
-                // Phone, email and address are still pending confirmation
-                // (contact-content.ts) — route to the real enquiry form.
-                <Link href="/contact#contact-form" className={LINK_CLASS}>
-                  <span className="flex items-center gap-3">
-                    <Mail aria-hidden="true" className="size-4 shrink-0 text-terracotta" />
-                    <span>{contactEnquiryForm.heading}</span>
-                    <ArrowUpRight aria-hidden="true" className="-ml-1.5 size-3.5 shrink-0 opacity-70" />
-                  </span>
-                </Link>
-              )}
-            </FooterColumn>
+              </FooterColumn>
+            </div>
           </div>
 
           <div
             data-footer-reveal="fade"
-            className="mt-14 flex flex-col gap-3 border-t border-paper/[0.12] pt-7 text-[0.8125rem] leading-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-8 lg:mt-20"
+            className="mt-10 grid items-center gap-3 border-t border-paper/15 pt-6 text-center text-[0.8125rem] leading-6 lg:mt-12 lg:grid-cols-3 lg:gap-x-6"
           >
-            <p className="opacity-60">
-              © {year} {brand.name}. All rights reserved.
+            <p className="opacity-60 lg:text-start">© {year} {brand.name}. All rights reserved.</p>
+            <p className="text-balance text-paper/70">
+              Powered by <span className="font-medium text-paper/90">Invictus Global Tech Pvt Ltd</span>
             </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-end">
               {footer.legalLinks.map((link) => (
                 <li key={link.href}>
                   <Link

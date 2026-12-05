@@ -1,0 +1,20 @@
+.careCardTitle {
+  font-size: var(--text-card-title);
+  line-height: 1.3;
+}
+
+.firstConsultationStep::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto -0.75rem 1rem;
+  width: 1px;
+  background: var(--color-terracotta);
+}
+
+.firstConsultationStep:first-child::before {
+  top: 50%;
+}
+
+.firstConsultationStep:last-child::before {
+  bottom: 50%;
+}

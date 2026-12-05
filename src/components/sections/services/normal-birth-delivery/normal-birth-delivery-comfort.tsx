@@ -1,32 +1,58 @@
+﻿import Image from "next/image";
+import { Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { normalBirthComfort } from "@/content/normal-birth-delivery-landing-content";
-import { NormalBirthReveal } from "./normal-birth-delivery-reveal";
 
-/**
- * Section 5 — Comfort and Support. Deliberately concise and text-led per
- * the brief: no image, no invented technique/medicine/facility name — a
- * plain list of questions to bring to the maternity team, plus the
- * confirmed dependency-on-facility note.
- */
+const comfortArtwork = ["breathing", "movement", "massage", "pain-relief", "partner", "choices"] as const;
+
 export function NormalBirthComfort() {
+  const { eyebrow, heading, paragraphs, items, closingStatement, cta } = normalBirthComfort;
+
   return (
-    <section id="nbd-comfort" aria-labelledby="nbd-comfort-heading" className="relative isolate bg-[var(--nbd-sky-wash)] section-pad">
-      <NormalBirthReveal className="container-birthwave max-w-2xl">
-        <p className="eyebrow">{normalBirthComfort.eyebrow}</p>
-        <h2 id="nbd-comfort-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
-          {normalBirthComfort.heading}
-        </h2>
-        <p className="mt-5 text-lg leading-[var(--leading-relaxed)] text-ink-soft">{normalBirthComfort.intro}</p>
+    <section id="nbd-comfort" aria-labelledby="nbd-comfort-heading" className="relative isolate overflow-hidden scroll-mt-[var(--header-height)] bg-paper section-pad">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full max-h-[38rem] bg-[url('/images/services/normal-birth-comfort-background-v1.webp')] bg-top-left bg-no-repeat bg-size-[auto_38rem] opacity-30 mask-[linear-gradient(to_bottom,black_45%,transparent)] lg:max-h-[64rem] lg:bg-size-[100%_auto] lg:opacity-60"
+      />
+      <div className="container-birthwave">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.8fr_1fr] lg:gap-12">
+          <div className="relative z-10 mx-auto min-w-0 max-w-3xl text-center">
+            <p className="eyebrow mx-auto w-fit text-center">{eyebrow}</p>
+            <h2 id="nbd-comfort-heading" className="mt-4 text-balance text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">{heading}</h2>
+            <div className="mx-auto mt-5 max-w-[65ch] space-y-2 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+          <figure className="relative mx-auto w-full max-w-lg isolate p-2 before:absolute before:inset-0 before:-z-10 before:-rotate-6 before:rounded-[46%_25%_38%_30%] before:bg-terracotta/20">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[44%_14%_35%_28%/45%_18%_35%_28%]">
+              <Image src="/images/clinic/birthwave-antenatal-movement-coaching.png" alt="Participants practise supported movement at a BirthWave antenatal workshop." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover object-center" />
+            </div>
+            <Heart aria-hidden="true" className="pointer-events-none absolute start-[12%] top-[25%] size-8 -rotate-12 text-terracotta-deep/70 sm:size-10" />
+          </figure>
+        </div>
 
-        <ul className="mt-8 flex flex-col">
-          {normalBirthComfort.items.map((item) => (
-            <li key={item} className="border-t border-[var(--color-border)] py-4 text-base leading-[var(--leading-relaxed)] text-ink">
-              {item}
-            </li>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+          {items.map(({ title, paragraphs: body }, index) => (
+            <article key={title} className="flex min-w-0 flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-paper p-4 shadow-sm md:grid md:grid-cols-[minmax(0,5rem)_minmax(0,1fr)] md:items-center lg:p-5 2xl:grid-cols-[minmax(0,7rem)_minmax(0,1fr)]">
+              <Image src={`/images/services/normal-birth-comfort-${comfortArtwork[index]}.webp`} alt="" width={320} height={320} sizes="(min-width: 1536px) 112px, (min-width: 768px) 80px, 112px" className="aspect-[4/5] w-28 self-center rounded-[45%_45%_37%_37%] object-contain mix-blend-multiply md:w-full" />
+              <div className="min-w-0">
+                <h3 className="text-[clamp(1.25rem,1.1rem+0.45vw,1.625rem)]! font-semibold leading-tight text-ink">{title}</h3>
+                <div className="mt-2 space-y-2 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+                  {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
 
-        <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm text-ink-soft">{normalBirthComfort.note}</p>
-      </NormalBirthReveal>
+        <div className="mt-8 grid items-center gap-4 rounded-3xl bg-linear-to-r from-[#fae6df] to-[#f7ddd3] p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6 xl:rounded-full">
+          <Heart aria-hidden="true" className="size-12 rounded-full bg-paper/65 p-2.5 text-terracotta-deep" />
+          <p className="text-base font-semibold leading-[var(--leading-relaxed)] text-ink sm:border-s sm:border-terracotta/60 sm:ps-5">{closingStatement}</p>
+          <div className="sm:col-start-2 xl:col-start-3">
+            <Button href={cta.href} variant="primary" className="max-w-full rounded-full whitespace-normal">{cta.label}</Button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

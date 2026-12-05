@@ -45,7 +45,7 @@ export const naturalBirthImagery = {
   },
   practical: {
     src: "/images/web-ready/space.jpg",
-    alt: "The BirthWave consultation space",
+    alt: "The Birthwave consultation space",
     objectPosition: "50% 50%",
   },
   faq: {
@@ -61,7 +61,7 @@ export type NaturalBirthImageKey = keyof typeof naturalBirthImagery;
 
 export const naturalBirthHero = {
   eyebrow: "YOUR BIRTH, YOUR PREFERENCES",
-  heading: "Natural Birth",
+  heading: ["Natural", "Birth"] as const,
   supportingHeadline:
     "Prepare for the birth you hope for, with informed choices and individualised care.",
   body: [

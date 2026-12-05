@@ -1,50 +1,57 @@
-﻿import { newbornClinician } from "@/content/pages/newborn-pediatric-care";
-import { getDoctorBySlug, doctors } from "@/content/doctors-content";
-import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
-import { Button } from "@/components/ui/button";
+﻿import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
-import { NewbornReveal } from "./newborn-pediatric-care-reveal";
+import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
+import { doctors, getDoctorBySlug } from "@/content/doctors-content";
+import { newbornClinician } from "@/content/pages/newborn-pediatric-care";
 
-/**
- * Section 6 — The People Behind Your Child's Care. `doctors-content.ts`
- * maps exactly one confirmed clinician to this slug: Dr. Deepika Sivathanu,
- * via her own `relatedCareSlugs: ["newborn-pediatric-care"]` — the same
- * confirmed-mapping pattern `gynaecology-clinician.tsx`/
- * `lactation-clinician.tsx` already use for their own single profile. Her
- * name, credentials, role and portrait status are read directly from that
- * single source of truth rather than re-typed, so this section can never
- * drift from the confirmed roster. No years of experience, neonatal
- * specialist title, NICU experience, vaccination expertise, hospital
- * affiliation, award or treatment outcome is invented for her.
- */
 export function NewbornClinician() {
   const doctor = getDoctorBySlug(newbornClinician.doctorSlug);
   if (!doctor) return null;
-  const doctorIndex = doctors.findIndex((d) => d.slug === doctor.slug);
+  const doctorIndex = doctors.findIndex((entry) => entry.slug === doctor.slug);
 
   return (
-    <section id="newborn-clinician" aria-labelledby="newborn-clinician-heading" className="relative isolate border-t border-[var(--color-border)] bg-paper section-pad">
-      <NewbornReveal className="container-birthwave grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-        <PortraitPlaceholder photo={doctor.photo} index={doctorIndex} className="max-w-sm" />
+    <section
+      id="newborn-clinician"
+      aria-labelledby="newborn-clinician-heading"
+      className="relative isolate scroll-mt-[var(--header-height)] border-t border-[var(--color-border)] bg-paper section-pad"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-[url('/images/services/newborn-clinician-decor-v1.webp')] bg-cover bg-top-right opacity-50 [mask-image:linear-gradient(black_25%,transparent)] lg:h-[42rem] lg:opacity-70"
+      />
+      <div className="container-birthwave">
+        <p className="eyebrow">{newbornClinician.eyebrow}</p>
+        <h2 id="newborn-clinician-heading" className="mt-4 max-w-3xl text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
+          {newbornClinician.heading}
+        </h2>
 
-        <div className="max-w-xl">
-          <p className="eyebrow">{newbornClinician.eyebrow}</p>
-          <h2 id="newborn-clinician-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
-            {newbornClinician.heading}
-          </h2>
+        <div className="mt-8 grid items-start gap-8 lg:mt-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-12">
+          <PortraitPlaceholder photo={doctor.photo} index={doctorIndex} className="w-full max-w-sm" sizes="(max-width: 420px) 92vw, 384px" />
 
-          <h3 className="mt-6 text-xl font-semibold text-ink">{doctor.name}</h3>
-          {doctor.credentials ? <p className="mt-2 text-sm text-ink-soft">{doctor.credentials}</p> : null}
-          <p className="mt-1 text-sm text-ink-soft">{doctor.role}</p>
+          <div className="min-w-0">
+            <h3 className="text-2xl! leading-tight! text-ink sm:text-3xl!">{doctor.name}</h3>
+            <p className="mt-2 text-base font-semibold text-ink">{doctor.role}</p>
+            {doctor.credentials && <p className="mt-1 text-base font-semibold text-ink-soft">{doctor.credentials}</p>}
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Button href={newbornClinician.bookHref} variant="primary">
-              {newbornClinician.bookLabel}
-            </Button>
-            <CtaLink href={`/doctors/${doctor.slug}`}>{newbornClinician.profileLabel}</CtaLink>
+            <div className="mt-5 max-w-[62ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+              {newbornClinician.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+
+            <div className="mt-6 border-t border-[var(--color-border)] pt-6">
+              <h3 className="text-xl! leading-tight! text-ink sm:text-2xl!">{newbornClinician.careHeading}</h3>
+              <div className="mt-3 max-w-[62ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+                {newbornClinician.careParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Button href={newbornClinician.bookHref}>{newbornClinician.bookLabel}</Button>
+              <CtaLink href={`/doctors/${doctor.slug}`}>{newbornClinician.profileLabel}</CtaLink>
+            </div>
+            <p className="mt-4 text-sm text-ink-soft italic">{newbornClinician.availabilityNote}</p>
           </div>
         </div>
-      </NewbornReveal>
+      </div>
     </section>
   );
 }

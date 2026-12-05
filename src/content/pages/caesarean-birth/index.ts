@@ -37,7 +37,7 @@ export const caesareanBirthImagery = {
 
 export const caesareanBirthHero = {
   eyebrow: "CAESAREAN BIRTH & DELIVERY CARE",
-  heading: "Caesarean Birth",
+  heading: ["Caesarean", "Birth"] as const,
   supportingHeadline:
     "A different way to give birth. The same need for care, understanding and support.",
   body: [
@@ -137,7 +137,7 @@ export const caesareanBirthRecovery = {
     { title: "Follow-Up Care", body: "Postnatal reviews help assess healing, discuss symptoms and guide your return to everyday activities." },
   ],
   riskNote: "Caesarean Birth carries risks, including infection, bleeding, blood clots and possible implications for future pregnancies. These should be discussed during informed consent. Seek urgent medical assessment for heavy bleeding, breathing difficulty, significant leg swelling or signs of serious infection.",
-  cta: { label: "EXPLORE POSTPARTUM RECOVERY & CARE ↗", href: "/services/postpartum-care" },
+  cta: { label: "EXPLORE POSTPARTUM RECOVERY & CARE ↗", href: "/services#postpartum-care" },
 } as const;
 
 export const caesareanBirthConsultation = {
@@ -220,9 +220,9 @@ export const caesareanBirthRelatedCare = {
     { title: "Pregnancy & Antenatal Care ↗", description: "Pregnancy monitoring, consultations and preparation.", href: "/services/pregnancy-antenatal-care" },
     { title: "Birth Preparation & Childbirth Education ↗", description: "Understand labour, birth options, birth preferences and newborn care.", href: "/services/birth-preparation" },
     { title: "Natural Birth ↗", description: "Learn about supporting physiological labour when clinically appropriate.", href: "/services/natural-birth" },
-    { title: "Vaginal Delivery ↗", description: "Explore vaginal birth and individual birth planning.", href: "/services/normal-birth-delivery" },
+    { title: "Vaginal Delivery ↗", description: "Explore vaginal birth and individual birth planning.", href: "/contact?service=vaginal-birth#contact-form" },
     { title: "VBAC (Vaginal Birth After Caesarean) ↗", description: "Understand birth options following a previous Caesarean.", href: "/services/vbac" },
-    { title: "Postpartum Recovery & Care ↗", description: "Support for physical recovery, lactation and emotional wellbeing after childbirth.", href: "/services/postpartum-care" },
-    { title: "Newborn & Paediatric Care ↗", description: "Medical care and guidance for your newborn's health and development.", href: "/services/newborn-pediatric-care" },
+    { title: "Postpartum Recovery & Care ↗", description: "Support for physical recovery, lactation and emotional wellbeing after childbirth.", href: "/services#postpartum-care" },
+    { title: "Newborn & Paediatric Care ↗", description: "Medical care and guidance for your newborn's health and development.", href: "/services#newborn-care" },
   ],
 } as const;

@@ -16,7 +16,7 @@
 
 export const pregnancyLandingHero = {
   eyebrow: "PREGNANCY & ANTENATAL CARE",
-  headingLines: ["Care for your pregnancy.", "Clarity for what comes next."],
+  headingLines: ["Care for your pregnancy.", "Clarity", "for what comes next."],
   supportingLine: "Medical care, guidance and support throughout your pregnancy.",
   body: [
     "From your first positive pregnancy test to the weeks leading up to birth, antenatal care helps you understand how your pregnancy is progressing, monitor your health and prepare for the journey ahead.",
@@ -273,7 +273,7 @@ export const pregnancyLandingVisit = {
   },
   cta: {
     label: "GET DIRECTIONS ↗",
-    href: "https://maps.google.com/?q=The+BirthWave+Mahalingapuram+Main+Road+Nungambakkam+Chennai",
+    href: "https://maps.google.com/?q=The+Birthwave+Mahalingapuram+Main+Road+Nungambakkam+Chennai",
   },
 } as const;
 
