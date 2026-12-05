@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import { MapPin } from "lucide-react";
+import { MapPin } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
 import { heroFocalPointClassName, heroFocalPointStyle, type HeroFocalPoint } from "@/lib/hero-focal-point";

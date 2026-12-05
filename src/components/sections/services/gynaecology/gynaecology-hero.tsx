@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "@/components/ui/lucide";
 import { gynaecologyHero } from "@/content/pages/gynaecology";
 import { GynaecologyImage } from "./gynaecology-image";
 import styles from "./gynaecology-page.module.css";

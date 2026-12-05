@@ -1,4 +1,4 @@
-import { AlertCircle, AlertTriangle, PhoneCall } from "lucide-react";
+import { AlertCircle, AlertTriangle, PhoneCall } from "@/components/ui/lucide";
 import { lactationSafety } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";

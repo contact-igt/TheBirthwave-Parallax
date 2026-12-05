@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { nutritionFirstConsultation } from "@/content/pages/nutrition-emotional-wellbeing";
 import { ConsultationSteps } from "../shared/consultation-steps";
 import { NutritionImage } from "./nutrition-emotional-wellbeing-image";

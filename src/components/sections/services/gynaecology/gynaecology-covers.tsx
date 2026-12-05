@@ -1,7 +1,5 @@
-import Link from "next/link";
 import {
   Activity,
-  ArrowRight,
   Compass,
   Droplet,
   Flower2,
@@ -10,10 +8,11 @@ import {
   Sprout,
   Sun,
   UserCheck,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { gynaecologyCareAreas } from "@/content/pages/gynaecology";
 import { GynaecologyReveal } from "./gynaecology-reveal";
 import styles from "./gynaecology-page.module.css";
+import { GynaecologyCareCard } from "./gynaecology-care-card";
 
 const CARE_ICONS = {
   droplet: Droplet,
@@ -55,51 +54,7 @@ export function GynaecologyCovers() {
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {gynaecologyCareAreas.items.map((item) => {
             const Icon = CARE_ICONS[item.icon];
-            return (
-              <article key={item.number} className={styles.careCard}>
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
-                    >
-                      <Icon className="size-4" strokeWidth={1.75} />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-grid h-7 min-w-10 shrink-0 place-items-center rounded-full border border-terracotta/30 bg-paper-dim px-2 font-body text-xs leading-none font-semibold tracking-wide text-terracotta-deep tabular-nums"
-                    >
-                      {item.number}
-                    </span>
-                  </div>
-
-                  <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.careCardTitle}`}>
-                    {item.title}
-                  </h3>
-
-                  <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-ink-soft">
-                    {item.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                </div>
-
-                {"relatedLink" in item && item.relatedLink ? (
-                  <div className="mt-3.5 border-t border-[var(--color-border)] pt-2.5">
-                    <Link
-                      href={item.relatedLink.href}
-                      className="group inline-flex min-h-10 items-center gap-1.5 font-body text-[0.6875rem] font-semibold tracking-wide text-terracotta-deep uppercase transition-colors hover:text-ink"
-                    >
-                      <span>{item.relatedLink.label}</span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="size-3.5 transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </div>
-                ) : null}
-              </article>
-            );
+            return <GynaecologyCareCard key={item.number} item={item} number={item.number} icon={<Icon className="size-4" strokeWidth={1.75} />} />;
           })}
         </div>
 

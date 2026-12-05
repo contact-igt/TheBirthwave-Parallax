@@ -1,4 +1,4 @@
-﻿import { ClipboardList, Compass, Ear, RefreshCw, Sprout, StickyNote } from "lucide-react";
+import { ClipboardList, Compass, Ear, RefreshCw, Sprout, StickyNote } from "@/components/ui/lucide";
 import { nutritionApproach } from "@/content/pages/nutrition-emotional-wellbeing";
 import { CareStepsSection } from "../shared/care-steps-section";
 

@@ -1,8 +1,9 @@
-import { Info } from "lucide-react";
+import { Info } from "@/components/ui/lucide";
 import Image from "next/image";
 import { pregnancyLandingCareIncludes, pregnancyLandingFirstConsultation } from "@/content/pregnancy-antenatal-landing-content";
 import { servicesImagery } from "@/content/services-imagery";
 import { PregnancyReveal } from "./pregnancy-antenatal-reveal";
+import styles from "./pregnancy-care-includes.module.css";
 
 /**
  * Section 3 — What Antenatal Care May Include.
@@ -22,7 +23,7 @@ export function PregnancyAntenatalCareIncludes() {
     <section
       id="pregnancy-included"
       aria-labelledby="pregnancy-included-heading"
-      className="relative isolate bg-[#FAF6F2] section-pad"
+      className={`relative isolate bg-[#FAF6F2] section-pad ${styles.section}`}
     >
       <PregnancyReveal className="container-birthwave">
         {/* Header Block */}
@@ -61,7 +62,7 @@ export function PregnancyAntenatalCareIncludes() {
               <div className="space-y-6 sm:space-y-8">
                 {keepingTrack.items.map((item, idx) => (
                   <div key={item.number} className={idx > 0 ? "border-t border-[color-mix(in_srgb,var(--color-ink)_10%,transparent)] pt-6" : ""}>
-                    <div className="font-body text-xs font-semibold text-terracotta-deep uppercase tracking-wider mb-1.5">
+                    <div className={styles.number}>
                       {item.number}
                     </div>
                     <h4 className="text-xl font-semibold text-ink mb-2">{item.title}</h4>
@@ -84,7 +85,7 @@ export function PregnancyAntenatalCareIncludes() {
               <div className="space-y-6 sm:space-y-8">
                 {childbirth.items.map((item, idx) => (
                   <div key={item.number} className={idx > 0 ? "border-t border-[color-mix(in_srgb,var(--color-ink)_10%,transparent)] pt-6" : ""}>
-                    <div className="font-body text-xs font-semibold text-terracotta-deep uppercase tracking-wider mb-1.5">
+                    <div className={styles.number}>
                       {item.number}
                     </div>
                     <h4 className="text-xl font-semibold text-ink mb-2">{item.title}</h4>
@@ -109,7 +110,7 @@ export function PregnancyAntenatalCareIncludes() {
               <div className="space-y-6 sm:space-y-7">
                 {wellbeing.items.map((item, idx) => (
                   <div key={item.number} className={idx > 0 ? "border-t border-[color-mix(in_srgb,var(--color-ink)_10%,transparent)] pt-5 sm:pt-6" : ""}>
-                    <div className="font-body text-xs font-semibold text-terracotta-deep uppercase tracking-wider mb-1.5">
+                    <div className={styles.number}>
                       {item.number}
                     </div>
                     <h4 className="text-xl font-semibold text-ink mb-2">{item.title}</h4>
@@ -217,9 +218,9 @@ export function PregnancyAntenatalFirstConsultation() {
                   <span
                     className={`font-body text-xs font-bold uppercase tracking-widest block mb-1.5 ${stepMeta[idx]?.tagColor ?? "text-terracotta-deep"}`}
                   >
-                    {step.tag}
+                    {step.tag.replace(/^\d+\s*[—–-]\s*/, "")}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-ink mb-2">{step.title}</h3>
+                  <h3 className={`mb-2 ${styles.consultationTitle}`}>{step.title}</h3>
                   <p className="text-sm sm:text-base leading-[var(--leading-relaxed)] text-ink-soft font-normal">
                     {step.body}
                   </p>

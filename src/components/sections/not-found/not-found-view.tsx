@@ -17,7 +17,7 @@ import {
   X,
   Wind,
   Flower2,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 
 interface SearchResultItem {
   title: string;

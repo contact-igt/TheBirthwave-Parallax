@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, CalendarDays, FileText, Pill, HeartPulse, CircleHelp } from "@/components/ui/lucide";
 import { gynaecologyFaq, gynaecologyVisit } from "@/content/pages/gynaecology";
 import { ServiceFaqSection } from "../shared/service-faq-section";
 import { GynaecologyImage } from "./gynaecology-image";
@@ -33,14 +33,19 @@ export function GynaecologyPractical() {
               ))}
             </div>
 
-            <h3 className="mt-6 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 className={`mt-6 ${styles.visitChecklistHeading}`}>
               {gynaecologyVisit.checklistHeading}
             </h3>
 
             <dl className="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {gynaecologyVisit.items.map((item) => (
+              {gynaecologyVisit.items.map((item, index) => (
                 <div key={item.label} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-5">
-                  <dt className="font-body text-sm font-semibold text-ink">{item.label}</dt>
+                  <dt className="flex items-start gap-2 font-body text-sm font-semibold text-ink">
+                    <span aria-hidden="true" className="mt-0.5 shrink-0 text-terracotta-deep">
+                      {index === 0 ? <CalendarDays className="size-4" /> : index === 1 ? <FileText className="size-4" /> : index === 2 ? <Pill className="size-4" /> : index === 3 ? <HeartPulse className="size-4" /> : <CircleHelp className="size-4" />}
+                    </span>
+                    <span>{item.label}</span>
+                  </dt>
                   <dd className="text-sm leading-[1.58] text-ink-soft">{item.body}</dd>
                 </div>
               ))}

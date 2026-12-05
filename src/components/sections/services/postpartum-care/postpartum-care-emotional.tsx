@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowRight, TriangleAlert } from "lucide-react";
+import { ArrowRight, TriangleAlert } from "@/components/ui/lucide";
 import type { ReactNode } from "react";
 import { postpartumEmotional } from "@/content/pages/postpartum-care";
 import anxiety from "../../../../../public/images/services/postpartum-emotional-anxiety.webp";

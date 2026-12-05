@@ -1,4 +1,4 @@
-import { Brain, MessageCircle, Utensils, Waves } from "lucide-react";
+import { Brain, MessageCircle, Utensils, Waves } from "@/components/ui/lucide";
 import { nutritionUnderstanding } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionImage } from "./nutrition-emotional-wellbeing-image";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";

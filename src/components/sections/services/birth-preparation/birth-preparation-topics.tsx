@@ -12,7 +12,7 @@ import {
   Syringe,
   Timer,
   Wind,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { BirthPrepImage } from "./birth-preparation-image";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
 import { cx } from "@/lib/cx";

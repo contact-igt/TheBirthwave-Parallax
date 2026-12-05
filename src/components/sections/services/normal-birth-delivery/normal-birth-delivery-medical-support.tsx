@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Heart } from "lucide-react";
+import { Heart } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { normalBirthDeliveryPlan, normalBirthMedicalSupport } from "@/content/normal-birth-delivery-landing-content";
 

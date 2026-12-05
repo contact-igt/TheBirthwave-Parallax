@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { contactEnquiryForm, contactPlaceholders } from "@/content/contact-content";
 import { cx } from "@/lib/cx";
 import {

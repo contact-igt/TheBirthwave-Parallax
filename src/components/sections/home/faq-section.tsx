@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/ui/lucide";
 import { faq } from "@/content/faq-content";
 import { useParallax } from "@/motion/image-motion";
 import { cx } from "@/lib/cx";

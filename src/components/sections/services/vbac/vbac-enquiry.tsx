@@ -10,7 +10,7 @@ import conversion from "../shared/service-conversion.module.css";
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "@/components/ui/lucide";
 import { vbacEnquiry, vbacMobileCta } from "@/content/pages/vbac";
 import { VbacReveal } from "./vbac-reveal";
 import { cx } from "@/lib/cx";

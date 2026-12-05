@@ -10,7 +10,7 @@ import conversion from "../shared/service-conversion.module.css";
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "@/components/ui/lucide";
 import { birthPrepEnquiry, birthPrepMobileCta } from "@/content/birth-preparation-landing-content";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
 import { cx } from "@/lib/cx";

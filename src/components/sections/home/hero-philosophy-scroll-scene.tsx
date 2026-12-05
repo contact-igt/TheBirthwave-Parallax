@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { preload } from "react-dom";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown } from "@/components/ui/lucide";
 import { brand, hero, philosophy } from "@/content/site-content";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ArrowRight, Baby, HeartPulse, Milk, Move } from "lucide-react";
+import { Activity, ArrowRight, Baby, HeartPulse, Milk, Move } from "@/components/ui/lucide";
 import { postpartumBreastfeeding } from "@/content/pages/postpartum-care";
 import { PostpartumImage } from "./postpartum-care-image";
 import { PostpartumReveal } from "./postpartum-care-reveal";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import type { ComponentProps } from "react";
 import styles from "./clinician-spotlight.module.css";

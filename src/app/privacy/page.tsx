@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   UserRound,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { PageShell } from "@/components/layout/page-shell";
 import { contactPlaceholders } from "@/content/contact-content";
 import styles from "../terms/terms-page.module.css";

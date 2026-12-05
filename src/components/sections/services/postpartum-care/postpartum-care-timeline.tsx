@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { postpartumTimeline } from "@/content/pages/postpartum-care";
 import firstDays from "../../../../../public/images/services/postpartum-timeline-first-days-illustration.webp";
 import firstWeeks from "../../../../../public/images/services/postpartum-timeline-first-weeks-illustration.webp";

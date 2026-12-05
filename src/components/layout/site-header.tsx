@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowUpRight } from "@/components/ui/lucide";
 import { useEffect, useId, useRef, useState } from "react";
 import { navigation } from "@/content/navigation-content";
 import { navCareGroups } from "@/content/nav-care-content";

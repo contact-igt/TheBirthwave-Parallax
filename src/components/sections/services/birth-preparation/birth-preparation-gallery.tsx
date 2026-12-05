@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { birthPrepGallery } from "@/content/birth-preparation-landing-content";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "@/components/ui/lucide";
 
 const workshopPhotos = [
   { src: "/images/web-ready/exp04524.jpg", alt: "Childbirth educator presenting to expectant parents", position: "50% 50%" },

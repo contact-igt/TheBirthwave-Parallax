@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { CircleAlert, Mail, MapPin, Phone } from "lucide-react";
+import { CircleAlert, Mail, MapPin, Phone } from "@/components/ui/lucide";
 import { PageShell } from "@/components/layout/page-shell";
 import { contactPlaceholders } from "@/content/contact-content";
 import styles from "@/app/terms/terms-page.module.css";

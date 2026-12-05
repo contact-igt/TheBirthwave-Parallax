@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, MessageCircle, Sprout, Star, UsersRound } from "lucide-react";
+import { ArrowRight, Heart, MessageCircle, Sprout, Star, UsersRound } from "@/components/ui/lucide";
 import { birthPrepPreferences } from "@/content/birth-preparation-landing-content";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
 import { Button } from "@/components/ui/button";

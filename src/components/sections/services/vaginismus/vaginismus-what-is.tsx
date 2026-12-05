@@ -1,5 +1,7 @@
 ﻿import { vaginismusWhatIs } from "@/content/pages/vaginismus";
 import { VaginismusReveal } from "./vaginismus-reveal";
+import styles from "./vaginismus-page.module.css";
+import { Activity, HeartHandshake, BookOpen, FileText } from "@/components/ui/lucide";
 
 /**
  * Section 2 — Understanding Vaginismus.
@@ -30,7 +32,7 @@ export function VaginismusWhatIs() {
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {/* International sources */}
           <div className="rounded-xs border border-[var(--color-border)] bg-[var(--vaginismus-rose-wash)] p-7">
-            <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 className={styles.evidenceCardHeading}>
               {vaginismusWhatIs.internationalSources.heading}
             </h3>
             <div className="mt-5 space-y-4">
@@ -49,13 +51,13 @@ export function VaginismusWhatIs() {
 
           {/* Treatment evidence */}
           <div className="rounded-xs border border-[var(--color-border)] bg-[var(--vaginismus-sky-wash)] p-7">
-            <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 className={styles.evidenceCardHeading}>
               {vaginismusWhatIs.evidence.heading}
             </h3>
             <ul className="mt-5 space-y-3.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
               {vaginismusWhatIs.evidence.points.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-terracotta-deep" aria-hidden="true" />
+                <li key={point} className={styles.evidencePoint}>
+                  <span className={styles.evidenceDot} aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -64,7 +66,8 @@ export function VaginismusWhatIs() {
         </div>
 
         {/* You may experience symptoms list */}
-        <div className="mt-12">
+        <div className={styles.symptomLayout}>
+        <div className={styles.symptomPanel}>
           <p className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink uppercase">
             {vaginismusWhatIs.subhead}
           </p>
@@ -74,7 +77,7 @@ export function VaginismusWhatIs() {
                 key={point}
                 className="flex items-start gap-3 border-b border-[var(--color-border)] py-4 font-body text-sm font-medium text-ink"
               >
-                <span className="mt-1 size-1.5 shrink-0 rounded-full bg-terracotta-deep" aria-hidden="true" />
+                <span className={styles.symptomMarker} aria-hidden="true"><Activity className="size-4" /></span>
                 <span>{point}</span>
               </div>
             ))}
@@ -82,23 +85,31 @@ export function VaginismusWhatIs() {
         </div>
 
         {/* Reassurance note */}
-        <p className="mt-8 border-l-2 border-terracotta pl-4 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+        <div className={styles.symptomSidebar}>
+        <p className={styles.symptomReassurance}>
+          <HeartHandshake aria-hidden="true" className="mb-3 size-6 text-terracotta-deep" />
           {vaginismusWhatIs.closing}
         </p>
 
         {/* Medical references */}
-        <div className="mt-12 rounded-xs border-t border-[var(--color-border)] pt-6">
-          <p className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink-soft uppercase">
+        <div className={styles.symptomReferences}>
+          <p className={styles.referenceHeading}>
+            <BookOpen aria-hidden="true" className="size-5" />
             {vaginismusWhatIs.references.heading}
           </p>
-          <ul className="mt-3 space-y-1.5 text-xs text-ink-soft/80">
+          <ul>
             {vaginismusWhatIs.references.items.map((refItem) => (
-              <li key={refItem} className="flex items-center gap-2">
-                <span className="size-1 rounded-full bg-ink-soft/40" aria-hidden="true" />
-                <span>{refItem}</span>
+              <li key={refItem}>
+                <FileText aria-hidden="true" className={styles.referenceIcon} />
+                <div>
+                  <span className={styles.referenceSource}>{refItem.split(" — ")[0]}</span>
+                  <span className={styles.referenceTitle}>{refItem.split(" — ").slice(1).join(" — ")}</span>
+                </div>
               </li>
             ))}
           </ul>
+        </div>
+        </div>
         </div>
       </VaginismusReveal>
     </section>

@@ -1,7 +1,7 @@
 import { ServiceFaqSection } from "../shared/service-faq-section";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Compass, MapPin, MessageSquare, Phone } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Compass, MapPin, MessageSquare, Phone } from "@/components/ui/lucide";
 import {
   pregnancyLandingClinician,
   pregnancyLandingApproach,
@@ -156,7 +156,7 @@ export function PregnancyAntenatalApproach() {
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-ink mb-3">{value.title}</h3>
+                  <h3 className="text-lg sm:text-xl font-semibold text-ink mb-3">{value.title}</h3>
                   <p className="text-sm sm:text-base leading-[var(--leading-relaxed)] text-ink-soft font-normal">
                     {value.body}
                   </p>
@@ -175,7 +175,7 @@ export function PregnancyAntenatalApproach() {
  * Clean accordion direction with native details/summary accessibility.
  */
 export function PregnancyAntenatalFaq() {
-  return <ServiceFaqSection id="pregnancy-faq" eyebrow={pregnancyLandingFaq.eyebrow} heading={pregnancyLandingFaq.heading} items={pregnancyLandingFaq.items} media={servicesImagery["pregnancy-antenatal-faq-visual"]} mediaCaption="Continuous reassurance throughout your pregnancy journey" />;
+  return <ServiceFaqSection id="pregnancy-faq" eyebrow={pregnancyLandingFaq.eyebrow} heading={pregnancyLandingFaq.heading} items={pregnancyLandingFaq.items} media={servicesImagery["pregnancy-antenatal-faq-visual"]} />;
 }
 
 /**
@@ -215,10 +215,10 @@ export function PregnancyAntenatalVisit() {
               <div className="size-10 rounded-full bg-[#FAF6F2] border border-terracotta/30 flex items-center justify-center text-terracotta-deep mb-5 shadow-2xs">
                 <MapPin className="size-5" />
               </div>
-              <h3 className="font-body text-xs font-bold uppercase tracking-wider text-terracotta-deep mb-2">
+              <h3 className="font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-terracotta-deep mb-2">
                 Find us
               </h3>
-              <p className="text-xl font-semibold text-ink leading-snug mb-3">
+              <p className="font-body text-sm font-semibold text-ink leading-snug mb-3">
                 {pregnancyLandingVisit.clinic.name}
               </p>
               <div className="text-sm leading-relaxed text-ink-soft font-normal">
@@ -238,10 +238,10 @@ export function PregnancyAntenatalVisit() {
               <div className="size-10 rounded-full bg-[#E5F3FA] border border-[#5DAEDB]/30 flex items-center justify-center text-[#4A8EB5] mb-5 shadow-2xs">
                 <Phone className="size-5" />
               </div>
-              <h3 className="font-body text-xs font-bold uppercase tracking-wider text-sky-deep mb-2">
+              <h3 className="font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-deep mb-2">
                 Contact the clinic
               </h3>
-              <p className="text-xl font-semibold text-ink leading-snug mb-3">
+              <p className="font-body text-sm font-semibold text-ink leading-snug mb-3">
                 <a
                   href={`tel:${pregnancyLandingVisit.contact.phone.replace(/[^0-9+]/g, "")}`}
                   className="hover:text-sky-deep transition-colors underline decoration-terracotta/30 underline-offset-4"
@@ -264,10 +264,10 @@ export function PregnancyAntenatalVisit() {
               <div className="size-10 rounded-full bg-[#FEEDEA] border border-coral/30 flex items-center justify-center text-coral mb-5 shadow-2xs">
                 <Compass className="size-5" />
               </div>
-              <h3 className="font-body text-xs font-bold uppercase tracking-wider text-coral mb-2">
+              <h3 className="font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-coral mb-2">
                 Getting here
               </h3>
-              <p className="text-xl font-semibold text-ink leading-snug mb-3">
+              <p className="font-body text-sm font-semibold text-ink leading-snug mb-3">
                 Directions &amp; Navigation
               </p>
               <p className="text-sm leading-relaxed text-ink-soft font-normal">

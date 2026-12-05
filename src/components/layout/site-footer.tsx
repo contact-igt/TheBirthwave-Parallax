@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from "@/components/ui/lucide";
 import { WhatsAppIcon } from "@/components/ui/icons/whatsapp-icon";
 import { brand, footer } from "@/content/site-content";
 import { navCareGroups } from "@/content/nav-care-content";
@@ -144,7 +144,7 @@ export function SiteFooter() {
               ))}
             </nav>
 
-            <div className="grid gap-8 border-t border-paper/15 pt-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
+            <div className="grid gap-8 border-t border-paper/15 pt-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:border-t-0 lg:pt-0">
               <FooterColumn title="Explore">
                 <nav aria-label="Footer">
                   <ul className="flex flex-col gap-2.5">

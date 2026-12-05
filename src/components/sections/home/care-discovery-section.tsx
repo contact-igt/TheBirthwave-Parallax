@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 import { careDiscovery } from "@/content/site-content";
 

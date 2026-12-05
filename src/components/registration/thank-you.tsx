@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { CheckCircle2, RefreshCw } from "lucide-react";
+import { CheckCircle2, RefreshCw } from "@/components/ui/lucide";
 import { contactPlaceholders } from "@/content/contact-content";
 import { startHref, tokenFromHash } from "@/lib/registration/device-mode";
 import { forgetReceipt, recallReceipt } from "@/lib/registration/receipt-memory";

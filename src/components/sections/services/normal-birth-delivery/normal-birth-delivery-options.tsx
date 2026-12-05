@@ -1,4 +1,4 @@
-import { HeartHandshake } from "lucide-react";
+import { HeartHandshake } from "@/components/ui/lucide";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { normalBirthOptions } from "@/content/normal-birth-delivery-landing-content";

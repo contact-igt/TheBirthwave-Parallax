@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CalendarDays, Phone } from "lucide-react";
+import { CalendarDays, Phone } from "@/components/ui/lucide";
 import { InstagramIcon, YouTubeIcon } from "@/components/layout/site-footer";
 import { contactDirectDetails } from "@/content/contact-content";
 import { footer } from "@/content/site-content";

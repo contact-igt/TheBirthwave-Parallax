@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/lucide";
 import type { ReactNode } from "react";
 import styles from "./service-conversion.module.css";
 
@@ -12,10 +15,13 @@ interface ServiceFaqProps {
   media?: { src: string; alt: string; objectPosition?: string; unoptimized?: boolean };
   mediaCaption?: string;
   children?: ReactNode;
+  initialVisibleCount?: number;
 }
 
 /** Pregnancy's editorial split and card accordion, shared by service pages. */
-export function ServiceFaqSection({ id, eyebrow, heading, description, items, media, mediaCaption, children }: ServiceFaqProps) {
+export function ServiceFaqSection({ id, eyebrow, heading, description, items, media, mediaCaption, children, initialVisibleCount }: ServiceFaqProps) {
+  const [expanded, setExpanded] = useState(false);
+  const limit = initialVisibleCount ?? 5;
   return (
     <section id={id} aria-labelledby={`${id}-heading`} data-service-faq className={styles.faq}>
       <div className={`container-birthwave ${styles.faqGrid}`}>
@@ -33,9 +39,9 @@ export function ServiceFaqSection({ id, eyebrow, heading, description, items, me
           ) : null}
           {children}
         </div>
-        <div className={styles.accordion}>
+        <div id={`${id}-list`} className={styles.accordion}>
           {items.map((item, index) => (
-            <details key={item.question} open={index === 0} className={styles.faqItem}>
+            <details key={item.question} hidden={!expanded && index >= limit} className={styles.faqItem}>
               <summary id={`${id}-q-${index}`}><span>{item.question}</span><span className={styles.chevron} aria-hidden="true"><ChevronDown size={16} /></span></summary>
               <div id={`${id}-a-${index}`} className={styles.answer}>
                 {item.answer}
@@ -43,6 +49,13 @@ export function ServiceFaqSection({ id, eyebrow, heading, description, items, me
               </div>
             </details>
           ))}
+          {items.length > limit ? (
+            <button type="button" aria-expanded={expanded} aria-controls={`${id}-list`} onClick={() => setExpanded((value) => !value)} className={styles.faqMoreButton}>
+              <span>{expanded ? "Show fewer FAQs" : "Read more FAQs"}</span>
+              {!expanded ? <span className={styles.faqMoreCount}>{items.length - limit}</span> : null}
+              <ChevronDown aria-hidden="true" size={16} className={expanded ? "rotate-180" : ""} />
+            </button>
+          ) : null}
         </div>
       </div>
     </section>

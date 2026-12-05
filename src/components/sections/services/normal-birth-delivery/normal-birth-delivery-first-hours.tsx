@@ -1,4 +1,4 @@
-import { Baby, Cross, Heart, HeartPulse, Milk, ShieldPlus } from "lucide-react";
+import { Baby, Cross, Heart, HeartPulse, Milk, ShieldPlus } from "@/components/ui/lucide";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { normalBirthFirstHours } from "@/content/normal-birth-delivery-landing-content";

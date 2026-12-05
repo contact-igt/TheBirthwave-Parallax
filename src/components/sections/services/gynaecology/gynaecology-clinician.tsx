@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { gynaecologyClinicians } from "@/content/pages/gynaecology";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { GynaecologyReveal } from "./gynaecology-reveal";

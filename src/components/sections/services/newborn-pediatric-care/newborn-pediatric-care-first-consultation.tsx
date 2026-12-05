@@ -1,5 +1,5 @@
-﻿import Image from "next/image";
-import { CalendarCheck, Check, FileText, Heart, Stethoscope, TrendingUp } from "lucide-react";
+import Image from "next/image";
+import { CalendarCheck, Check, FileText, Heart, Stethoscope, TrendingUp } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { newbornFirstConsultation as visit } from "@/content/pages/newborn-pediatric-care";
 

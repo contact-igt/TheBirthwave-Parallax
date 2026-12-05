@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 import { doctors, type DoctorContent } from "@/content/doctors-content";
 
 import { DoctorProfileContent } from "@/components/sections/doctors/doctor-profile-content";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ArrowUpRight, HeartHandshake, Leaf, Sprout } from "lucide-react";
+import { Activity, ArrowUpRight, HeartHandshake, Leaf, Sprout } from "@/components/ui/lucide";
 import { gynaecologyConnectedWellness } from "@/content/pages/gynaecology";
 import { GynaecologyReveal } from "./gynaecology-reveal";
 import styles from "./gynaecology-page.module.css";

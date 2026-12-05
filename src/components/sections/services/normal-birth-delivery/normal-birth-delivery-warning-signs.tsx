@@ -1,4 +1,4 @@
-import { Check, Phone, Timer, TriangleAlert } from "lucide-react";
+import { Check, Phone, Timer, TriangleAlert } from "@/components/ui/lucide";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { normalBirthWarningSigns } from "@/content/normal-birth-delivery-landing-content";

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, Search } from '@/components/ui/lucide';
 import { PageShell } from '@/components/layout/page-shell';
 import { BlogImage } from '@/components/blog/blog-image';
 import { BlogGrid } from '@/components/blog/blog-grid';

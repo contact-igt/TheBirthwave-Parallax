@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
-import { isCheckinApp } from "./src/lib/app-mode";
+
+// Keep this check local to the config: Next compiles the config separately and
+// its ESM loader does not resolve the extensionless TypeScript import here.
+const isCheckinApp = () => process.env.CLINIC_APP?.trim().toLowerCase() === "checkin";
 
 // Confidential routes: never cached, indexed, framed or leaked via Referer.
 const privateHeaders = [

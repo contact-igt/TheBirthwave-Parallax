@@ -1,4 +1,4 @@
-import { MoreHorizontal, Stethoscope, Users } from "lucide-react";
+import { MoreHorizontal, Stethoscope, Users } from "@/components/ui/lucide";
 import type { SourceId } from "@/lib/registration/rules";
 import { BRAND_GLYPHS } from "./brand-glyphs";
 

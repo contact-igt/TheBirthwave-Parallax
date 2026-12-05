@@ -1,4 +1,4 @@
-import { CircleAlert, Clock, TriangleAlert } from "lucide-react";
+import { CircleAlert, Clock, TriangleAlert } from "@/components/ui/lucide";
 import { newbornUrgentCare } from "@/content/pages/newborn-pediatric-care";
 
 export function NewbornUrgentCare() {

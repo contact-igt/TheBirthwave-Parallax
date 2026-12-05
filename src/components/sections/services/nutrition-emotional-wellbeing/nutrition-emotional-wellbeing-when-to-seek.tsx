@@ -1,4 +1,4 @@
-import { AlertCircle, Check, HeartHandshake } from "lucide-react";
+import { AlertCircle, Check, HeartHandshake } from "@/components/ui/lucide";
 import { nutritionWhenToSeek } from "@/content/pages/nutrition-emotional-wellbeing";
 import { NutritionReveal } from "./nutrition-emotional-wellbeing-reveal";
 import styles from "./nutrition-page.module.css";

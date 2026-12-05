@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import { ImageIcon } from 'lucide-react';
+import { ImageIcon } from '@/components/ui/lucide';
 import { mediaUrl, type BlogMedia } from '@/lib/blog/contract';
 import styles from './blog.module.css';
 

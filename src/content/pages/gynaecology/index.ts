@@ -144,7 +144,7 @@ export const gynaecologyCareAreas = {
         "A gynaecology consultation can help assess possible medical causes and explain appropriate care options.",
         "For concerns involving painful penetration, fear or pelvic-floor difficulties, you can also explore our dedicated Vaginismus & Intimate Wellness service.",
       ],
-      relatedLink: { label: "Explore Vaginismus & Intimate Wellness", href: "/services/vaginismus" },
+      relatedLink: { label: "Explore", href: "/services/vaginismus" },
     },
     {
       number: "05",

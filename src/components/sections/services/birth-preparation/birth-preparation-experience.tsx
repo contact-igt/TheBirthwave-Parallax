@@ -27,7 +27,7 @@ export function BirthPrepExperience() {
               key={step.number}
               className="rounded-xs border border-[var(--color-border)] bg-[var(--birth-prep-rose-wash)]/40 p-6"
             >
-              <span className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+              <span className="inline-flex min-h-8 min-w-10 items-center justify-center rounded-full border border-terracotta/25 bg-white/75 px-2.5 font-body text-xs font-bold tracking-[0.12em] text-terracotta-deep shadow-xs">
                 {step.number}
               </span>
               <h3 className="mt-2 text-lg font-semibold text-ink">{step.title}</h3>

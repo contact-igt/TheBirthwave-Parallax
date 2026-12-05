@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { whoShouldYouConsult } from "@/content/doctors-content";
 import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";
 import { useScrollReveal } from "@/motion/scroll-scenes";

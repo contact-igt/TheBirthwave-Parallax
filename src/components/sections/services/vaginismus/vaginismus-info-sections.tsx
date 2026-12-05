@@ -1,9 +1,11 @@
 import { ServiceFaqSection } from "../shared/service-faq-section";
-import { Phone } from "lucide-react";
+import { Phone, MapPin, Users, CalendarCheck, CreditCard, FileText } from "@/components/ui/lucide";
 import { vaginismusPractical, vaginismusFaq } from "@/content/pages/vaginismus";
 import { VaginismusImage } from "./vaginismus-image";
 import { VaginismusReveal } from "./vaginismus-reveal";
 import { Button } from "@/components/ui/button";
+
+const PRACTICAL_ICONS = [MapPin, Users, CalendarCheck, CreditCard, FileText, Phone];
 
 /**
  * Section 9 — Practical Information.
@@ -26,8 +28,12 @@ export function VaginismusPractical() {
           </h2>
 
           <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-            {vaginismusPractical.info.map((item) => (
-              <div key={item.label}>
+            {vaginismusPractical.info.map((item, index) => {
+              const Icon = PRACTICAL_ICONS[index] ?? FileText;
+              return (
+              <div key={item.label} className="flex items-start gap-3">
+                <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-paper-dim text-terracotta-deep"><Icon className="size-4.5" /></span>
+                <div className="min-w-0">
                 <strong className="block font-body text-sm font-semibold text-ink">{item.label}</strong>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   {item.lines.map((line) => (
@@ -36,8 +42,9 @@ export function VaginismusPractical() {
                     </span>
                   ))}
                 </p>
+                </div>
               </div>
-            ))}
+            ); })}
           </div>
 
           {vaginismusPractical.phone ? (
@@ -63,5 +70,5 @@ export function VaginismusPractical() {
 /** Section 10 — FAQ. Native `<details>/<summary>` — the same
  * accessible accordion every other landing page on this site uses. */
 export function VaginismusFaq() {
-  return <ServiceFaqSection id="vaginismus-faq" eyebrow={vaginismusFaq.eyebrow} heading={vaginismusFaq.heading} items={vaginismusFaq.items} />;
+  return <ServiceFaqSection initialVisibleCount={5} id="vaginismus-faq" eyebrow={vaginismusFaq.eyebrow} heading={vaginismusFaq.heading} items={vaginismusFaq.items} />;
 }

@@ -1,4 +1,4 @@
-import { Baby, HeartHandshake, RotateCcw, Signpost, Sparkles, UsersRound } from "lucide-react";
+import { Baby, HeartHandshake, RotateCcw, Signpost, Sparkles, UsersRound } from "@/components/ui/lucide";
 import { birthPrepWhoFor } from "@/content/birth-preparation-landing-content";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
 import { Button } from "@/components/ui/button";

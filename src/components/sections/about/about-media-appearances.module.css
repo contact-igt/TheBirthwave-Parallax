@@ -1,0 +1,12 @@
+.section {
+  background-color: var(--color-paper-dim);
+  background-image:
+    linear-gradient(rgba(250, 242, 236, 0.2), rgba(250, 242, 236, 0.2)),
+    url("/images/about/media-section-background.png");
+  background-position: center;
+  background-size: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section { background-attachment: scroll; }
+}

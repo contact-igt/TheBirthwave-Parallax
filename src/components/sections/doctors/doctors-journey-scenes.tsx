@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import type { DoctorContent } from "@/content/doctors-content";
 import {
   doctorsHero,

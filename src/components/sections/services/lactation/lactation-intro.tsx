@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Baby, Droplet, HeartHandshake, HeartPulse, Milk } from "lucide-react";
+import { ArrowRight, Baby, Droplet, HeartHandshake, HeartPulse, Milk } from "@/components/ui/lucide";
 import { lactationUnderstanding } from "@/content/pages/lactation";
 import { LactationImage } from "./lactation-image";
 import { LactationReveal } from "./lactation-reveal";

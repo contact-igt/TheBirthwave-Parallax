@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "@/components/ui/lucide";
 import { postpartumFirstConsultation } from "@/content/pages/postpartum-care";
 import { ConsultationSteps } from "../shared/consultation-steps";
 import { PostpartumImage } from "./postpartum-care-image";

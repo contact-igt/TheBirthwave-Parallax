@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
   Stethoscope,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { gynaecologyWho } from "@/content/pages/gynaecology";
 import { GynaecologyImage } from "./gynaecology-image";
 import { GynaecologyReveal } from "./gynaecology-reveal";
@@ -70,14 +70,14 @@ export function GynaecologyWho() {
               {gynaecologyWho.points.map((point) => {
                 const Icon = POINT_ICONS[point.icon];
                 return (
-                  <li key={point.text} className="flex items-start gap-3 py-2.5">
+                  <li key={point.text} className="flex items-center gap-3.5 py-3">
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-paper-dim/75 text-terracotta-deep"
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full border border-terracotta/25 bg-[linear-gradient(145deg,#fffaf6,#f4e5dc)] text-terracotta-deep shadow-[0_2px_7px_rgba(83,48,36,0.08)]"
                     >
-                      <Icon className="size-3.5" strokeWidth={1.75} />
+                      <Icon className="size-4" strokeWidth={1.8} />
                     </span>
-                    <span className="font-body text-sm leading-[1.5] font-medium text-ink">
+                    <span className="font-body text-sm leading-[1.5] font-medium text-ink sm:text-[0.9375rem]">
                       {point.text}
                     </span>
                   </li>

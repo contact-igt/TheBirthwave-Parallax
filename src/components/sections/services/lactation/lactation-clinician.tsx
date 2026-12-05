@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "@/components/ui/lucide";
 import { lactationClinicians } from "@/content/pages/lactation";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { CareTeamCard } from "../care-team-card";

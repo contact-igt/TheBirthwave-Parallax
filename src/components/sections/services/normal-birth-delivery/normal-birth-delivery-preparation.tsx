@@ -1,4 +1,4 @@
-import { Activity, Baby, ClipboardCheck, ClipboardList, Footprints, HeartHandshake, Hospital, MessagesSquare, Shuffle, Stethoscope, Users, Wind } from "lucide-react";
+import { Activity, Baby, ClipboardCheck, ClipboardList, Footprints, HeartHandshake, Hospital, MessagesSquare, Shuffle, Stethoscope, Users, Wind } from "@/components/ui/lucide";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { normalBirthPreparation } from "@/content/normal-birth-delivery-landing-content";

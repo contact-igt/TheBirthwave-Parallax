@@ -1,6 +1,9 @@
 import { vaginismusWholePerson } from "@/content/pages/vaginismus";
 import styles from "./vaginismus-page.module.css";
 import { VaginismusReveal } from "./vaginismus-reveal";
+import { Stethoscope, Activity, Brain, HeartHandshake, Sprout } from "@/components/ui/lucide";
+
+const DOMAIN_ICONS = [Stethoscope, Activity, Brain, HeartHandshake, Sprout];
 
 /**
  * Section 5A — Why Different Types of Support Matter / Understanding Whole-Person Care.
@@ -39,25 +42,24 @@ export function VaginismusWholePerson() {
         </div>
 
         {/* Domains grid — 5 cards, 3-col on lg, 2-col on sm */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {vaginismusWholePerson.domains.map((domain) => (
+        <div className={`mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 ${styles.domainGrid}`}>
+          {vaginismusWholePerson.domains.map((domain, index) => {
+            const Icon = DOMAIN_ICONS[index] ?? HeartHandshake;
+            return (
             <div
               key={domain.title}
               className={styles.domain}
             >
               {/* Coloured accent bar */}
-              <div
-                aria-hidden="true"
-                className="mb-4 h-0.5 w-8 rounded-full bg-terracotta-deep transition-all duration-[var(--duration-fast)] group-hover:w-14"
-              />
-              <h3 className="font-body text-base font-semibold text-ink">
+              <span aria-hidden="true" className={styles.domainIcon}><Icon className="size-5" /></span>
+              <h3 className={styles.domainTitle}>
                 {domain.title}
               </h3>
               <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
                 {domain.description}
               </p>
             </div>
-          ))}
+          ); })}
         </div>
 
         {/* Closing Note — editorial pull-quote style */}

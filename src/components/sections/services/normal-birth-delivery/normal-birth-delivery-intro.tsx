@@ -1,4 +1,4 @@
-import { Baby, HeartHandshake, Leaf, MessageCircle } from "lucide-react";
+import { Baby, HeartHandshake, Leaf, MessageCircle } from "@/components/ui/lucide";
 import { normalBirthIntro } from "@/content/normal-birth-delivery-landing-content";
 import { NormalBirthImage } from "./normal-birth-delivery-image";
 import { NormalBirthReveal } from "./normal-birth-delivery-reveal";

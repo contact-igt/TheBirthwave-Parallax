@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { lactationSupply } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";

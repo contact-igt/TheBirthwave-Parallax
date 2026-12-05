@@ -1,4 +1,4 @@
-import { HeartHandshake } from "lucide-react";
+import { HeartHandshake } from "@/components/ui/lucide";
 import { lactationBirthExperiences } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";

@@ -5,7 +5,7 @@ import {
   HeartPulse,
   MapPin,
   UsersRound,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { birthPrepFaq, birthPrepProgramme } from "@/content/birth-preparation-landing-content";
 import { Button } from "@/components/ui/button";
 import { BirthPrepReveal } from "./birth-preparation-reveal";

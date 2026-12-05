@@ -1,4 +1,4 @@
-﻿import { ClipboardCheck, ClipboardList, Droplets, HeartHandshake, Scale, Stethoscope, Sun } from "lucide-react";
+import { ClipboardCheck, ClipboardList, Droplets, HeartHandshake, Scale, Stethoscope, Sun } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { newbornHealthChecks as checks } from "@/content/pages/newborn-pediatric-care";
 

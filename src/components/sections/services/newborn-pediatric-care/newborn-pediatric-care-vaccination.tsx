@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Baby, CalendarCheck, CalendarClock, CalendarDays, ClipboardList, FileText, HeartPulse, Info, ShieldCheck, Stethoscope } from "lucide-react";
+import { Baby, CalendarCheck, CalendarClock, CalendarDays, ClipboardList, FileText, HeartPulse, Info, ShieldCheck, Stethoscope } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { newbornVaccination } from "@/content/pages/newborn-pediatric-care";
 

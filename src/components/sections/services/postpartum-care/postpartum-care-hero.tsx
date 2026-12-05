@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "@/components/ui/lucide";
 import { postpartumHero } from "@/content/pages/postpartum-care";
 import { PostpartumImage } from "./postpartum-care-image";
 import styles from "./postpartum-page.module.css";

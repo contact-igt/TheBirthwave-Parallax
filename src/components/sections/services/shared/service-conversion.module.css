@@ -1,3 +1,28 @@
+.faqMoreButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: fit-content;
+  min-height: 3rem;
+  margin: 0.75rem auto 0;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-terracotta) 55%, white);
+  border-radius: 9999px;
+  background: var(--color-paper-dim);
+  color: var(--color-terracotta-deep);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.faqMoreButton:hover { background: color-mix(in srgb, var(--color-terracotta) 22%, white); border-color: var(--color-terracotta-deep); }
+.faqMoreButton:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+.faqMoreButton svg { flex: none; transition: transform 180ms ease; }
+.faqMoreCount { display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding-inline: 0.3rem; border-radius: 50%; background: white; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .faqMoreButton, .faqMoreButton svg { transition: none; } }
+
 .faq, .enquiry {
   position: relative;
   isolation: isolate;
@@ -85,7 +110,14 @@ section.enquiry[data-service-enquiry] { background: var(--color-paper-dim) !impo
   .faqGrid { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(3rem, 4vw, 4rem); }
   .enquiry:not(.pregnancy) > div, .pregnancy .enquiryGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 5rem); }
 }
-@media (min-width: 1024px) and (min-height: 800px) { .faqIntro { position: sticky; top: calc(var(--header-height) + 2rem); } }
+@media (min-width: 1024px) and (min-height: 620px) {
+  :global(#fertility-faq) .faqIntro { position: sticky; top: calc(var(--header-height) + 2rem); }
+  :global(#fertility-faq) .faqPhoto { width: 100%; max-height: 38dvh; }
+  :global(#pregnancy-faq) .faqIntro { position: sticky; top: calc(var(--header-height) + 2rem); }
+}
+@media (min-width: 1024px) and (min-height: 800px) {
+  :global(:is(#nbd-faq, #gynaecology-faq, #postpartum-faq, #lactation-faq, #nutrition-faq)) .faqIntro { position: sticky; top: calc(var(--header-height) + 2rem); }
+}
 @media (min-width: 1024px) and (min-height: 620px) {
   :global(:is(#nbd-faq, #gynaecology-faq, #postpartum-faq, #lactation-faq, #nutrition-faq)) .faqIntro { position: sticky; top: calc(var(--header-height) + 2rem); }
   :global(:is(#nbd-faq, #gynaecology-faq, #postpartum-faq, #lactation-faq, #nutrition-faq)) .faqPhoto { width: 100%; max-height: 38dvh; }

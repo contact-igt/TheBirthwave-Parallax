@@ -1,4 +1,4 @@
-import { CalendarClock, Check, CircleAlert, ClipboardCheck, ClipboardPlus, Heart, MessagesSquare } from "lucide-react";
+import { CalendarClock, Check, CircleAlert, ClipboardCheck, ClipboardPlus, Heart, MessagesSquare } from "@/components/ui/lucide";
 import { normalBirthConsultation } from "@/content/normal-birth-delivery-landing-content";
 import { Button } from "@/components/ui/button";
 import { CareStepsSection } from "../shared/care-steps-section";

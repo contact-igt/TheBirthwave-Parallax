@@ -1,6 +1,6 @@
 import { naturalBirthWhenLabourBegins } from "@/content/pages/natural-birth";
 import { NaturalBirthReveal } from "./natural-birth-reveal";
-import { HeartPulse, PersonStanding, UsersRound, Wind } from "lucide-react";
+import { HeartPulse, PersonStanding, UsersRound, Wind } from "@/components/ui/lucide";
 
 const pointIcons = [PersonStanding, Wind, UsersRound, HeartPulse];
 

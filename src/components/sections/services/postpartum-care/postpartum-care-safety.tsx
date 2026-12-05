@@ -1,4 +1,4 @@
-import { AlertTriangle, CircleAlert, PhoneCall } from "lucide-react";
+import { AlertTriangle, CircleAlert, PhoneCall } from "@/components/ui/lucide";
 import { postpartumSafety } from "@/content/pages/postpartum-care";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";

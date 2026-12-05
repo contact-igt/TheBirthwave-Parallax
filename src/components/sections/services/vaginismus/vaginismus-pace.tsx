@@ -1,4 +1,5 @@
 import { vaginismusPace } from "@/content/pages/vaginismus";
+import styles from "./vaginismus-page.module.css";
 import { VaginismusImage } from "./vaginismus-image";
 import { VaginismusReveal } from "./vaginismus-reveal";
 
@@ -46,8 +47,8 @@ export function VaginismusPace() {
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="font-body text-sm font-semibold tracking-[var(--tracking-wider)] text-ink uppercase">
-                    {point.title}
+                  <h3 className={styles.paceStepTitle}>
+                    {point.title.charAt(0) + point.title.slice(1).toLowerCase()}
                   </h3>
                   <p className="mt-1.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
                     {point.body}

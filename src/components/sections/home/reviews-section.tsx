@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star } from "@/components/ui/lucide";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 
 /**

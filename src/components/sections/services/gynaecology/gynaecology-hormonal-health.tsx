@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/lucide";
 import { gynaecologyHormonalHealth } from "@/content/pages/gynaecology";
 import { GynaecologyReveal } from "./gynaecology-reveal";
 import styles from "./gynaecology-page.module.css";

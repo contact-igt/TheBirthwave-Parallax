@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle } from "@/components/ui/lucide";
 import { useEffect, useState } from "react";
 import { nutritionEnquiry, nutritionMobileCta } from "@/content/pages/nutrition-emotional-wellbeing";
 import { cx } from "@/lib/cx";

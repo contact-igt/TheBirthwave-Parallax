@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { whoCanSupportYourCare, whoCanSupportGroups, type DoctorContent } from "@/content/doctors-content";
 import { getServiceBySlug } from "@/content/services-content";
 import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";

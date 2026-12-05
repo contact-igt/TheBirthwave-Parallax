@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "@/components/ui/lucide";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 
 type CareTeamMember = {
@@ -21,6 +21,7 @@ export function CareTeamCard({
   portraitClassName,
   largePortrait = false,
   nameHeading: NameHeading = "h4",
+  roleClassName = "",
 }: {
   doctor: CareTeamMember;
   index: number;
@@ -28,6 +29,7 @@ export function CareTeamCard({
   portraitClassName?: string;
   largePortrait?: boolean;
   nameHeading?: "h3" | "h4";
+  roleClassName?: string;
 }) {
   const pathwayWords = (doctor.pathwayLabel ?? "").split(" ");
   const pathwayLastWord = pathwayWords.pop();
@@ -56,7 +58,7 @@ export function CareTeamCard({
         )}
 
         <div className="min-w-0">
-          <span className="flex w-full items-center justify-center rounded-3xl bg-paper-dim px-5 py-2.5 text-center font-body text-[0.6875rem] leading-relaxed font-semibold tracking-[0.05em] text-balance text-terracotta-deep uppercase sm:inline-flex sm:w-auto sm:rounded-full sm:px-4 sm:py-1.5 sm:leading-snug">
+          <span className={`flex w-full items-center justify-center rounded-3xl bg-paper-dim px-5 py-2.5 text-center font-body text-[0.6875rem] leading-relaxed font-semibold tracking-[0.05em] text-balance text-terracotta-deep uppercase sm:inline-flex sm:w-auto sm:rounded-full sm:px-4 sm:py-1.5 sm:leading-snug ${roleClassName}`}>
             {doctor.role}
           </span>
           <NameHeading className="mt-3.5 font-display text-xl leading-snug font-semibold text-ink sm:mt-2.5">

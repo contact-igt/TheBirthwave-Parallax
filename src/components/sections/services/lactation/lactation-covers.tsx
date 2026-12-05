@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "@/components/ui/lucide";
 import { lactationCovers } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";

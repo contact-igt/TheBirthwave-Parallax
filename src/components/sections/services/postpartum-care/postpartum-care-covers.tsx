@@ -7,7 +7,7 @@ import {
   Sparkles,
   Stethoscope,
   Utensils,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { postpartumCovers } from "@/content/pages/postpartum-care";
 import { PostpartumReveal } from "./postpartum-care-reveal";
 import styles from "./postpartum-page.module.css";

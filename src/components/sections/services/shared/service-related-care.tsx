@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import type { ComponentType, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { ServiceRelatedCareCarousel } from "./service-related-care-carousel";

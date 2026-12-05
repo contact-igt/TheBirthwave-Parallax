@@ -2,6 +2,7 @@ import { vaginismusFirstConsultation } from "@/content/pages/vaginismus";
 import { VaginismusImage } from "./vaginismus-image";
 import { VaginismusReveal } from "./vaginismus-reveal";
 import { Button } from "@/components/ui/button";
+import styles from "./vaginismus-page.module.css";
 
 /**
  * Section 8 — Your First Conversation.
@@ -47,9 +48,9 @@ export function VaginismusFirstConsultation() {
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div className="pt-1">
-                    <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
-                      {step.title}
-                    </span>
+                    <h3 className={styles.paceStepTitle}>
+                      {step.title.charAt(0) + step.title.slice(1).toLowerCase()}
+                    </h3>
                     <p className="mt-2 text-base leading-[var(--leading-relaxed)] text-ink-soft">
                       {step.body}
                     </p>

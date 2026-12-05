@@ -24,6 +24,16 @@
   line-height: 1.6;
 }
 
+.page h3.visitChecklistHeading {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
 .guidanceNote > svg {
   flex: none;
   width: 1rem;
@@ -318,7 +328,7 @@
 .careCard {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-radius: 1rem;
   border: 1px solid var(--gyn-border);
   background-color: var(--gyn-surface);
@@ -328,6 +338,98 @@
     box-shadow var(--duration-fast) var(--ease-signature),
     transform var(--duration-fast) var(--ease-signature);
 }
+
+.careCardPreview {
+  position: relative;
+  max-height: 5.4em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+}
+
+.careCardFooter {
+  margin-top: 0.5rem;
+}
+
+.careCardFooterWithLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0;
+}
+
+.careCardRelatedLink {
+  flex: none;
+}
+
+.careCardExploreButton {
+  display: inline-flex;
+  min-height: 2.375rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-terracotta) 34%, transparent);
+  border-radius: 9999px;
+  padding-inline: 0.8rem;
+  color: var(--color-terracotta-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.careCardExploreButton {
+  background: var(--color-paper-dim);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.careCardExploreButton:hover {
+  border-color: var(--color-terracotta-deep);
+  background: color-mix(in srgb, var(--color-terracotta) 12%, white);
+  color: var(--color-ink);
+}
+
+.careCardExploreButton:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (width < 640px) {
+  .careCardFooterWithLink {
+    justify-content: space-between;
+    gap: 0.375rem;
+  }
+
+  .careCardExploreButton {
+    padding-inline: 0.75rem;
+    font-size: 0.6875rem;
+  }
+}
+
+.careCardToggle {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-terracotta-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-signature);
+}
+
+.careCardToggle:hover { color: var(--color-ink); }
+.careCardToggle:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 0.25rem; }
+.careCardToggleIcon { width: 0.875rem; height: 0.875rem; transition: transform var(--duration-fast) var(--ease-signature); }
+.careCardToggleIconExpanded { transform: rotate(90deg); }
 
 .careCardTitle {
   font-size: var(--text-card-title);
@@ -360,21 +462,37 @@
   position: relative;
 }
 
+.approachTimeline > li > div:last-child {
+  padding-inline: 1rem;
+  padding-bottom: 1.5rem;
+  border-color: color-mix(in srgb, var(--color-terracotta) 22%, white);
+  box-shadow: 0 10px 28px -23px rgba(65, 40, 30, 0.35);
+}
+
+.approachTimeline > li > div:last-child > p:last-child {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+}
+
 .approachCardTitle {
-  font-size: var(--text-card-title);
-  line-height: 1.2;
+  font-size: clamp(1.05rem, 1rem + 0.22vw, 1.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 @media (min-width: 1024px) {
-  .approachTimeline::before {
-    content: "";
-    position: absolute;
-    top: 2.5rem;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: var(--gyn-border-strong);
-    z-index: 0;
+  .approachTimeline > li > div:last-child {
+    min-height: 17rem;
+  }
+
+  .approachCardTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.54em;
   }
 }
 

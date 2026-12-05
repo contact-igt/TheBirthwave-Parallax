@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { pregnancyLandingRelatedCare } from "@/content/pregnancy-antenatal-landing-content";
 import { PregnancyReveal } from "./pregnancy-antenatal-reveal";
 import { Button } from "@/components/ui/button";

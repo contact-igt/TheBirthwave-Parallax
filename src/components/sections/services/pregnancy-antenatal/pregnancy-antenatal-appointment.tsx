@@ -18,7 +18,7 @@ import {
   Heart,
   ShieldCheck,
   Users,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import {
   pregnancyLandingAppointment,
   pregnancyLandingMobileCta,

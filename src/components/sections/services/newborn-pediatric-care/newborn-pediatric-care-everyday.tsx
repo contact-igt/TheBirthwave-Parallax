@@ -1,5 +1,5 @@
-﻿import Image from "next/image";
-import { Baby, Bath, Bed, Clock, Heart, HeartHandshake, HeartPulse, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { Baby, Bath, Bed, Clock, Heart, HeartHandshake, HeartPulse, MessageCircle } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { newbornEverydayCare as care } from "@/content/pages/newborn-pediatric-care";
 

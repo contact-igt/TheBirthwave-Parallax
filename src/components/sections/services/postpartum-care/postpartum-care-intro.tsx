@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ArrowRight, Droplet, Footprints, HeartHandshake } from "lucide-react";
+import { Activity, ArrowRight, Droplet, Footprints, HeartHandshake } from "@/components/ui/lucide";
 import { postpartumUnderstanding } from "@/content/pages/postpartum-care";
 import { PostpartumImage } from "./postpartum-care-image";
 import { PostpartumReveal } from "./postpartum-care-reveal";

@@ -1,5 +1,5 @@
-﻿import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "@/components/ui/lucide";
 import { getDoctorBySlug } from "@/content/doctors-content";
 import { nutritionClinicians, nutritionHero } from "@/content/pages/nutrition-emotional-wellbeing";
 import { CareTeamCard } from "../care-team-card";

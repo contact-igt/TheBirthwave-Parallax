@@ -1,4 +1,4 @@
-import { ClipboardList, HeartPulse, MessageCircle, Stethoscope } from "lucide-react";
+import { ClipboardList, HeartPulse, MessageCircle, Stethoscope } from "@/components/ui/lucide";
 import styles from "./consultation-steps.module.css";
 
 const STEP_ICONS = {

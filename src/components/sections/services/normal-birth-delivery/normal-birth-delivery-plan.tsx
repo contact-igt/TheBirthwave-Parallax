@@ -1,4 +1,4 @@
-import { CalendarDays, Cross, FileText, Footprints, HeartPulse, Hospital, Stethoscope, Users } from "lucide-react";
+import { CalendarDays, Cross, FileText, Footprints, HeartPulse, Hospital, Stethoscope, Users } from "@/components/ui/lucide";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { normalBirthDeliveryPlan } from "@/content/normal-birth-delivery-landing-content";

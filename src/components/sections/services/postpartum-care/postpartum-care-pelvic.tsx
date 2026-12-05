@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, HeartPulse } from "lucide-react";
+import { ArrowRight, HeartPulse } from "@/components/ui/lucide";
 import { postpartumPelvicRehab } from "@/content/pages/postpartum-care";
 import { PostpartumImage } from "./postpartum-care-image";
 import { PostpartumReveal } from "./postpartum-care-reveal";

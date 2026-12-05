@@ -1,7 +1,7 @@
 import {
   CircleDashed, Footprints, HeartHandshake, MessageCircle, PersonStanding,
   Puzzle, Ruler, Scale, TrendingUp, type LucideIcon,
-} from "lucide-react";
+} from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { newbornGrowth } from "@/content/pages/newborn-pediatric-care";
 

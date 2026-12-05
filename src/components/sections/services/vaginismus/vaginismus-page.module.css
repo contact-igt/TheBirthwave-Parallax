@@ -1,3 +1,173 @@
+.evidencePoint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+.evidenceDot {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: calc(0.5lh - 0.1875rem);
+  border-radius: 50%;
+  background: var(--color-terracotta-deep);
+}
+h3.evidenceCardHeading {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+.symptomLayout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+.symptomPanel {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px -28px rgba(65, 40, 30, 0.3);
+}
+
+.symptomPanel > div > div {
+  align-items: center;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.symptomMarker {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-paper-dim);
+  color: var(--color-terracotta-deep);
+}
+
+.symptomSidebar { display: grid; gap: 1.5rem; }
+.symptomReassurance {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--vaginismus-rose-wash);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.symptomReferences {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+.referenceHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--color-terracotta-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.symptomReferences ul { margin-top: 1rem; }
+.symptomReferences li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--color-border);
+}
+.symptomReferences li:last-child { padding-bottom: 0; }
+.referenceIcon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  color: var(--color-terracotta-deep);
+}
+.referenceSource { display: block; color: var(--color-ink); font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
+.referenceTitle { display: block; margin-top: 0.25rem; color: var(--color-ink-soft); font-size: 0.8125rem; line-height: 1.65; }
+@media (min-width: 1024px) {
+  .symptomLayout { grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+}
+
+.appointmentSteps { display: grid; gap: 0.875rem; margin-top: 2rem; }
+.appointmentStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+.appointmentStep > div { min-width: 0; }
+.appointmentNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--vaginismus-rose-wash);
+  color: var(--color-terracotta-deep);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+h3.appointmentStepTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+h3.paceStepTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  text-transform: none;
+}
+
+.clinicianPrimaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--color-terracotta-deep);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.clinicianPrimaryButton:hover { background: var(--color-ink); }
+h3.clinicianTeamHeading { font-family: var(--font-body); font-size: 0.875rem; line-height: 1.4; font-weight: 600; color: var(--color-terracotta-deep); }
+
+span.clinicianRoleLabel {
+  line-height: 1.65;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  letter-spacing: 0.04em;
+  border-radius: 1rem;
+}
+
 .root {
   --space-section: clamp(3rem, 5vw, 5rem);
   --vaginismus-botanical: url('/images/about/backgrounds/birth-prep-starting-point-background-v1.png');
@@ -15,17 +185,105 @@
 }
 .root > section:nth-of-type(3n) { --vaginismus-section-background: var(--vaginismus-watercolor); }
 .root > section:nth-of-type(3n + 1) { --vaginismus-section-background: var(--vaginismus-learning); }
-.relevanceList { margin-top: 1.5rem; background: var(--color-paper); padding: 0 1.5rem; border-radius: var(--radius-md); }
-.relevanceItem { padding-block: 1.25rem; }
+.relevanceList { margin-top: 1.5rem; background: rgba(255, 255, 255, 0.85); padding: 0 1.5rem; border: 1px solid var(--color-border); border-radius: 1.25rem; box-shadow: 0 14px 30px -28px rgba(65, 40, 30, 0.3); }
+.relevanceItem { display: flex; align-items: flex-start; gap: 1rem; padding-block: 1.25rem; }
+.relevanceItem > div { min-width: 0; }
+.relevanceIcon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; background: var(--vaginismus-rose-wash); color: var(--color-terracotta-deep); }
 .relevanceItem + .relevanceItem { border-top: 1px solid var(--color-border); }
-.relevanceTitle { font-family: var(--font-display); font-size: var(--text-card-title); line-height: var(--leading-snug); }
-.comparisonPanel { margin-top: 3rem; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: var(--radius-md); background: var(--color-paper); }
-.mobileComparisonRow { padding-block: 1.5rem; border-top: 1px solid var(--color-border-strong); }
+h3.relevanceTitle { font-family: var(--font-display); font-size: clamp(1rem, 0.95rem + 0.18vw, 1.125rem); line-height: 1.4; letter-spacing: -0.02em; }
+.comparisonPanel { margin-top: clamp(3rem, 5vw, 5rem); padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-paper); }
+h2.comparisonHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+h3.comparisonTableHeading {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-terracotta-deep);
+}
+.careComparisonTable {
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: white;
+}
+.careComparisonTable th,
+.careComparisonTable td { padding: 1.25rem; vertical-align: top; line-height: 1.65; overflow-wrap: anywhere; }
+.careComparisonTable thead th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+  background: var(--color-paper-dim);
+}
+.careComparisonTable thead th:first-child { width: 20%; }
+.careComparisonTable thead th:nth-child(2) { width: 40%; }
+.careComparisonTable thead th:last-child { width: 40%; background: var(--vaginismus-sky-wash); }
+.careComparisonTable tbody th { font-size: 0.875rem; text-align: left; background: color-mix(in srgb, var(--color-paper) 65%, white); }
+.careComparisonTable tbody td { font-size: 0.9375rem; font-weight: 400; }
+.careComparisonTable tbody td:last-child { background: color-mix(in srgb, var(--vaginismus-sky-wash) 45%, white); }
+.careComparisonTable th + th,
+.careComparisonTable td + td { border-left: 1px solid var(--color-border); }
+.mobileComparisonRow { padding: 1.25rem; border: 1px solid var(--color-border); border-radius: 1rem; background: white; }
 .comparisonOnline { padding-left: 1rem; border-left: 2px solid var(--color-border-strong); }
 .comparisonCoordinated { padding: 1rem; border-radius: var(--radius-sm); background: var(--vaginismus-sky-wash); }
-.pillarGrid { display: grid; gap: 1.5rem 2.5rem; margin-top: 2.5rem; }
-.pillar { min-width: 0; border-top: 2px solid var(--color-terracotta); padding-block: 1.5rem; }
-.domain { min-width: 0; padding: 1.5rem; border-radius: var(--radius-md); background: var(--color-paper); }
+.pillarGrid { display: grid; gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
+@media (min-width: 640px) {
+  .pillarGrid {
+    align-items: stretch;
+    grid-template-rows: repeat(3, 1fr) auto;
+    grid-auto-rows: auto;
+  }
+}
+.pillar {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px -28px rgba(65, 40, 30, 0.3);
+}
+.pillarNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--vaginismus-rose-wash);
+  color: var(--color-terracotta-deep);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+h3.pillarTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.pillar > div > div { border-top: 1px solid var(--color-border); padding-top: 1rem; }
+.domain { min-width: 0; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1.25rem; background: rgba(255, 255, 255, 0.9); box-shadow: 0 12px 30px -28px rgba(65, 40, 30, 0.3); }
+.domainIcon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: 50%; background: var(--vaginismus-rose-wash); color: var(--color-terracotta-deep); }
+h3.domainTitle { font-family: var(--font-display); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.25rem); line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); }
+@media (min-width: 1024px) {
+  .domainGrid > .domain { grid-column: span 2; }
+  .domainGrid > .domain:nth-child(4) { grid-column: 2 / span 2; }
+  .domainGrid > .domain:nth-child(5) { grid-column: 4 / span 2; }
+}
 .root a:focus-visible, .root summary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
 @media (min-width: 640px) { .pillarGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 639px) {

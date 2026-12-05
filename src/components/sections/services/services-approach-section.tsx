@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { ourApproachSection } from "@/content/our-services-content";
 import styles from "./services-overview.module.css";
 

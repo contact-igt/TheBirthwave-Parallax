@@ -1,4 +1,4 @@
-import { ClipboardList, Ear, MessageCircle, RefreshCw, Sprout } from "lucide-react";
+import { ClipboardList, Ear, MessageCircle, RefreshCw, Sprout } from "@/components/ui/lucide";
 import { gynaecologyApproach } from "@/content/pages/gynaecology";
 import { GynaecologyReveal } from "./gynaecology-reveal";
 import styles from "./gynaecology-page.module.css";

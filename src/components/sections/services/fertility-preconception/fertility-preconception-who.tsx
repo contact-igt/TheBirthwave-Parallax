@@ -1,8 +1,8 @@
-﻿import { fertilityWho } from "@/content/pages/fertility-preconception";
+import { fertilityWho } from "@/content/pages/fertility-preconception";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 import { cx } from "@/lib/cx";
 import styles from "./fertility-preconception.module.css";
-import { Activity, CalendarDays, CircleHelp, FileText, Flower2, Heart, Snowflake, Syringe, Users } from "lucide-react";
+import { Activity, CalendarDays, CircleHelp, FileText, Flower2, Heart, Snowflake, Syringe, Users } from "@/components/ui/lucide";
 import layout from "./fertility-who.module.css";
 
 const pointIcons = [CalendarDays, CircleHelp, Heart, Activity, FileText, Syringe, Snowflake, Flower2];

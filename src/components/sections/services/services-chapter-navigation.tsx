@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/lucide";
 import { serviceNavigation } from "@/content/our-services-content";
 import styles from "./services-overview.module.css";
 

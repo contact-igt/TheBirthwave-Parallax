@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock } from "lucide-react";
+import { Clock } from "@/components/ui/lucide";
 import { lactationTimeline } from "@/content/pages/lactation";
 import { LactationReveal } from "./lactation-reveal";
 import styles from "./lactation-page.module.css";

@@ -2,7 +2,7 @@ import { naturalBirthSupport } from "@/content/pages/natural-birth";
 import { NaturalBirthImage } from "./natural-birth-image";
 import { NaturalBirthReveal } from "./natural-birth-reveal";
 import { Button } from "@/components/ui/button";
-import { HeartHandshake, PersonStanding, Route, Timer } from "lucide-react";
+import { HeartHandshake, PersonStanding, Route, Timer } from "@/components/ui/lucide";
 
 const stepIcons = [Timer, PersonStanding, HeartHandshake, Route];
 

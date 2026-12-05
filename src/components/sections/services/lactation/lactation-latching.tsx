@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Baby, Droplet, HeartPulse, Move, ShieldCheck } from "lucide-react";
+import { ArrowRight, Baby, Droplet, HeartPulse, Move, ShieldCheck } from "@/components/ui/lucide";
 import { lactationLatching } from "@/content/pages/lactation";
 import { LactationImage } from "./lactation-image";
 import { LactationReveal } from "./lactation-reveal";

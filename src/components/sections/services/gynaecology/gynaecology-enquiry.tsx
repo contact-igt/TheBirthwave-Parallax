@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Phone } from "@/components/ui/lucide";
 import { useEffect, useState } from "react";
 import { gynaecologyEnquiry, gynaecologyMobileCta } from "@/content/pages/gynaecology";
 import { cx } from "@/lib/cx";
