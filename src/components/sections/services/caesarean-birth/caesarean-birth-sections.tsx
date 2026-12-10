@@ -4,6 +4,7 @@ import { CtaLink } from "@/components/ui/cta-link";
 import { DotFieldRegion } from "@/components/layout/dot-field-region";
 import { ServiceFaqSection } from "../shared/service-faq-section";
 import { ServiceRelatedCare } from "../shared/service-related-care";
+import { Activity, Baby, ClipboardCheck, HeartHandshake, ShieldCheck } from "@/components/ui/lucide";
 import {
   caesareanBirthClinician,
   caesareanBirthConsiderations,
@@ -25,13 +26,13 @@ type Item = { title: string; body: string };
 const sectionBase = "relative isolate overflow-hidden section-pad border-t border-[var(--color-border)]";
 const headingClass = "mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink";
 
-function BackgroundArtwork({ src, position = "center" }: { src: string; position?: string }) {
+function BackgroundArtwork({ src, position = "center", wash = 0.72 }: { src: string; position?: string; wash?: number }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-no-repeat"
+      className="pointer-events-none absolute inset-0 z-0 bg-cover bg-no-repeat"
       style={{
-        backgroundImage: `linear-gradient(180deg, color-mix(in srgb, var(--color-paper) 84%, transparent), color-mix(in srgb, var(--color-paper) 72%, transparent)), url("${src}")`,
+        backgroundImage: `linear-gradient(180deg, color-mix(in srgb, var(--color-paper) ${Math.round(wash * 100)}%, transparent), color-mix(in srgb, var(--color-paper) ${Math.round((wash + 0.08) * 100)}%, transparent)), url("${src}")`,
         backgroundPosition: position,
       }}
     />
@@ -50,13 +51,18 @@ function SectionHeader({ id, eyebrow, heading, intro }: { id: string; eyebrow: s
 
 function NumberedRows({ items }: { items: readonly Item[] }) {
   return (
-    <div className="mt-10 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+    <div className="mt-10 grid gap-3">
       {items.map((item, index) => (
-        <article key={item.title} className="grid gap-3 py-6 sm:grid-cols-[4rem_1fr] sm:gap-6">
-          <span className="font-body text-sm font-semibold tracking-wider text-terracotta-deep">{String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <h3 className="text-xl font-semibold text-ink">{item.title}</h3>
-            <p className="mt-2 max-w-2xl text-base leading-[var(--leading-relaxed)] text-ink-soft">{item.body}</p>
+        <article
+          key={item.title}
+          className="group relative grid gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white/75 p-5 shadow-[0_8px_24px_-22px_rgba(65,40,30,0.35)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-ink hover:bg-ink hover:shadow-[0_18px_34px_-20px_rgba(36,26,23,0.55)] focus-within:border-ink focus-within:bg-ink motion-reduce:transform-none motion-reduce:transition-none sm:grid-cols-[3.25rem_1fr] sm:gap-5 sm:p-6"
+        >
+          <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_12%,white)] font-display text-sm font-semibold tabular-nums tracking-[0.12em] text-terracotta-deep transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-paper group-hover:text-terracotta-deep group-focus-within:bg-paper group-focus-within:text-terracotta-deep motion-reduce:transform-none motion-reduce:transition-none">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-xl font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] group-focus-within:!text-[var(--color-paper)] motion-reduce:transition-none">{item.title}</h3>
+            <p className="mt-2 max-w-2xl text-base leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] group-focus-within:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{item.body}</p>
           </div>
         </article>
       ))}
@@ -65,15 +71,28 @@ function NumberedRows({ items }: { items: readonly Item[] }) {
 }
 
 function FactorGrid({ items }: { items: readonly Item[] }) {
+  const icons = [Baby, ShieldCheck, Activity, ClipboardCheck, HeartHandshake];
   return (
-    <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-5">
-      {items.map((item, index) => (
-        <article key={item.title} className="flex flex-col bg-paper p-6 transition-colors hover:bg-paper-dim lg:p-5 xl:p-6">
-          <span className="font-body text-xs font-semibold tracking-wider text-terracotta-deep">{String(index + 1).padStart(2, "0")}</span>
-          <h3 className="mt-3 text-base font-semibold leading-snug text-ink">{item.title}</h3>
-          <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{item.body}</p>
+    <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-6 lg:gap-x-5">
+      {items.map((item, index) => {
+        const Icon = icons[index % icons.length];
+        const placement = items.length === 5 && index === 3
+          ? "lg:col-span-2 lg:col-start-2"
+          : items.length === 5 && index === 4
+            ? "lg:col-span-2 lg:col-start-4"
+            : "lg:col-span-2";
+        return (
+        <article key={item.title} className={`caesarean-factor-card group relative flex min-h-72 flex-col items-center rounded-[1.75rem] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,var(--color-border))] bg-white/90 px-6 pb-7 pt-16 text-center shadow-[0_18px_44px_-34px_rgba(65,40,30,0.42)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:border-terracotta/55 hover:bg-white hover:shadow-[0_28px_54px_-34px_rgba(65,40,30,0.48)] motion-reduce:transform-none motion-reduce:transition-none ${placement}`}>
+          <div aria-hidden="true" className="caesarean-factor-icon absolute -top-10 left-1/2 grid size-[5.25rem] -translate-x-1/2 place-items-center rounded-full border-[6px] border-white bg-[linear-gradient(145deg,color-mix(in_srgb,var(--color-paper)_82%,white),color-mix(in_srgb,var(--color-terracotta)_16%,white))] text-terracotta-deep shadow-[0_12px_28px_-14px_rgba(65,40,30,0.46)] transition-[background-color,transform,box-shadow] duration-300 group-hover:scale-110 group-hover:shadow-[0_16px_30px_-12px_rgba(65,40,30,0.5)] motion-reduce:transform-none motion-reduce:transition-none">
+            <Icon className="caesarean-factor-icon-svg size-8" size={32} strokeWidth={1.8} aria-hidden="true" />
+          </div>
+          <span aria-hidden="true" className="absolute right-[calc(50%-3.75rem)] top-[-2.5rem] grid size-8 place-items-center rounded-full border-2 border-white bg-terracotta-deep font-body text-xs font-semibold text-paper shadow-[0_4px_12px_-5px_rgba(65,40,30,0.55)]">{String(index + 1).padStart(2, "0")}</span>
+          <h3 className="text-[0.9375rem] font-semibold leading-snug text-ink sm:text-base">{item.title}</h3>
+          <span aria-hidden="true" className="my-4 h-1 w-12 rounded-full bg-terracotta-deep/80 transition-[width] duration-300 group-hover:w-20 motion-reduce:transition-none" />
+          <p className="text-sm leading-[var(--leading-relaxed)] text-ink-soft sm:text-base">{item.body}</p>
         </article>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -83,7 +102,7 @@ export function CaesareanBirthUnderstanding() {
   return (
     <section id="caesarean-understanding" aria-labelledby="caesarean-understanding-heading" className={`${sectionBase} bg-paper`}>
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.understanding} position="center 20%" />
-      <CaesareanBirthReveal className="container-birthwave">
+      <CaesareanBirthReveal className="container-birthwave relative z-10">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <SectionHeader id="caesarean-understanding-heading" eyebrow={data.eyebrow} heading={data.heading} />
           <div>
@@ -102,9 +121,9 @@ export function CaesareanBirthUnderstanding() {
 export function CaesareanBirthConsiderations() {
   const data = caesareanBirthConsiderations;
   return (
-    <section id="caesarean-considerations" aria-labelledby="caesarean-considerations-heading" className={`${sectionBase} bg-paper-dim/60`}>
-      <BackgroundArtwork src={caesareanBirthImagery.backgrounds.considerations} position="center" />
-      <CaesareanBirthReveal className="container-birthwave">
+    <section id="caesarean-considerations" aria-labelledby="caesarean-considerations-heading" className={`${sectionBase} bg-paper-dim/25`}>
+      <BackgroundArtwork src={caesareanBirthImagery.backgrounds.considerations} position="center" wash={0.12} />
+      <CaesareanBirthReveal className="container-birthwave relative z-10">
         <SectionHeader id="caesarean-considerations-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
         <FactorGrid items={data.items} />
         <p className="mt-8 max-w-2xl text-sm leading-[var(--leading-relaxed)] text-ink-soft">{data.note}</p>
@@ -117,7 +136,7 @@ export function CaesareanBirthPreparation() {
   const data = caesareanBirthPreparation;
   return (
     <section id="caesarean-preparation" aria-labelledby="caesarean-preparation-heading" className={`${sectionBase} bg-paper`}>
-      <BackgroundArtwork src={caesareanBirthImagery.backgrounds.preparation} position="center" />
+      <BackgroundArtwork src={caesareanBirthImagery.backgrounds.preparation} position="center" wash={0.3} />
       <CaesareanBirthReveal className="container-birthwave grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <SectionHeader id="caesarean-preparation-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
         <div>
@@ -147,8 +166,8 @@ export function CaesareanBirthPreferences() {
   const data = caesareanBirthPreferences;
   return (
     <section id="caesarean-preferences" aria-labelledby="caesarean-preferences-heading" className={`${sectionBase} bg-paper`}>
-      <BackgroundArtwork src={caesareanBirthImagery.backgrounds.preferences} position="center" />
-      <CaesareanBirthReveal className="container-birthwave">
+      <BackgroundArtwork src={caesareanBirthImagery.backgrounds.preferences} position="center" wash={0.3} />
+      <CaesareanBirthReveal className="container-birthwave relative z-10">
         <SectionHeader id="caesarean-preferences-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
         <FactorGrid items={data.items} />
         <p className="mt-8 max-w-2xl text-sm leading-[var(--leading-relaxed)] text-ink-soft">{data.note}</p>
@@ -259,6 +278,7 @@ export function CaesareanBirthRelatedCare() {
       heading={caesareanBirthRelatedCare.heading}
       services={caesareanBirthRelatedCare.services.map((service) => ({ ...service, title: service.title.replace(/\s*↗$/, "") }))}
       Reveal={CaesareanBirthReveal}
+      carousel
     />
   );
 }

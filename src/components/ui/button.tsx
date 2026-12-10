@@ -21,7 +21,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-terracotta text-[var(--color-on-brand)] hover:bg-coral focus-ring-on-brand",
+    "bg-terracotta text-[var(--color-on-brand)] hover:!bg-[var(--color-coral)] hover:!text-ink focus-ring-on-brand",
   ghost:
     "border border-[var(--color-border-strong)] text-ink hover:border-ink hover:bg-paper-dim",
 };

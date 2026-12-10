@@ -52,13 +52,13 @@ export function NutritionIntro() {
               {nutritionUnderstanding.questions.map((item) => {
                 const Icon = questionIcons[item.icon];
                 return (
-                  <div key={item.question} className="py-3.5">
+                  <div key={item.question} className={`${styles.questionRow} py-3.5`}>
                     <dt className="flex items-start gap-2.5 font-display text-base leading-snug font-semibold text-ink">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-paper-dim/75 text-terracotta-deep"
+                        className={styles.questionIcon}
                       >
-                        <Icon className="size-3.5" strokeWidth={1.75} />
+                        <Icon className="size-[1.05rem]" strokeWidth={1.8} />
                       </span>
                       <span>{item.question}</span>
                     </dt>

@@ -1,4 +1,5 @@
 import styles from "./postpartum-page.module.css";
+import { ServicePageMotion } from "../service-page-motion";
 import { PostpartumHero } from "./postpartum-care-hero";
 import { PostpartumIntro } from "./postpartum-care-intro";
 import { PostpartumCovers } from "./postpartum-care-covers";
@@ -18,7 +19,8 @@ import { PostpartumEnquiry, PostpartumMobileEnquiryBar } from "./postpartum-care
  */
 export function PostpartumLandingPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-service-motion="postpartum-care">
+      <ServicePageMotion page="postpartum-care" hero="postpartum-hero" />
       <noscript>
         <style>{`.postpartum-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

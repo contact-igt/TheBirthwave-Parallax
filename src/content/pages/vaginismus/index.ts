@@ -11,11 +11,11 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const vaginismusImagery = {
   hero: {
-    src: "/images/services/v-hero.JPG",
-    alt: "Woman speaking privately with a clinician",
+    src: "/images/services/v3.jpg",
+    alt: "A gynaecologist in scrubs leading a clinical session in a hospital.",
     focalPoint: {
-      mobile: "68% 42%",
-      desktop: "72% 42%",
+      mobile: "38% 44%",
+      desktop: "38% 44%",
     } satisfies HeroFocalPoint,
   },
   "who-this-is-for": {

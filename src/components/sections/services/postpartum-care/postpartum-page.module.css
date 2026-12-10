@@ -86,6 +86,51 @@
   background-size: 100% 100%, max(100%, 44rem) auto;
 }
 
+.emotionalCard {
+  transition:
+    transform var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature);
+}
+
+.emotionalCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-terracotta);
+  background-color: var(--color-paper-dim);
+  box-shadow: var(--pp-shadow);
+}
+
+.emotionalCard img {
+  transition: transform var(--duration-base) var(--ease-signature);
+}
+
+.emotionalCard:hover img {
+  transform: scale(1.04);
+}
+
+.emotionalCard:hover h4,
+.emotionalCard:hover p {
+  color: var(--color-ink);
+}
+
+.emotionalCard:hover > div:first-child > span {
+  background-color: var(--color-terracotta-deep);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emotionalCard,
+  .emotionalCard img {
+    transition: none;
+  }
+
+  .emotionalCard:hover,
+  .emotionalCard:hover img {
+    transform: none;
+  }
+}
+
 .safetyBackdrop {
   background-color: var(--pp-band-coral);
 }
@@ -152,6 +197,36 @@
   border: 1px solid var(--pp-border);
 }
 
+.safetyCard {
+  transition:
+    transform var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature);
+}
+
+.safetyCard:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-paper-dim);
+  border-color: var(--color-terracotta);
+  box-shadow: var(--pp-shadow);
+}
+
+.safetyCardTitle {
+  font-size: clamp(1.2rem, 1rem + 0.65vw, 1.65rem);
+  line-height: 1.18;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safetyCard {
+    transition: none;
+  }
+
+  .safetyCard:hover {
+    transform: none;
+  }
+}
+
 @media (width < 40rem) {
   .page section h2 {
     font-size: clamp(1.625rem, 7.5vw, 2rem);
@@ -184,8 +259,8 @@
 }
 
 .primaryBtn:hover {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--color-coral) !important;
+  color: var(--color-ink);
 }
 
 .primaryBtn:active {
@@ -242,14 +317,96 @@
     transform var(--duration-fast) var(--ease-signature);
 }
 
+/* The care cards enter in sequence as their section scrolls into view. */
+.careCardReveal {
+  animation: care-card-enter 650ms var(--ease-signature) both;
+  animation-delay: calc(var(--card-index, 0) * 90ms);
+}
+
+@keyframes care-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .timelineCardTitle,
 .pelvicItemTitle {
   line-height: var(--leading-snug);
 }
 
+.timelineCard {
+  transition:
+    transform var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature);
+}
+
+.timelineCard:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-paper-dim);
+  border-color: var(--color-terracotta);
+  box-shadow: var(--pp-shadow);
+}
+
+.timelineCard img {
+  transition: transform var(--duration-base) var(--ease-signature);
+}
+
+.timelineCard:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timelineCard,
+  .timelineCard img {
+    transition: none;
+  }
+
+  .timelineCard:hover,
+  .timelineCard:hover img {
+    transform: none;
+  }
+}
+
 .pelvicItemTitle,
 .coverCardTitle {
   font-size: var(--text-lg);
+}
+
+.pelvicConcernItem {
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    padding-inline var(--duration-fast) var(--ease-signature);
+}
+
+.pelvicConcernItem:hover {
+  background-color: var(--color-paper-dim);
+  padding-inline: 0.75rem;
+}
+
+.pelvicConcernItem > span {
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature);
+}
+
+.pelvicConcernItem:hover > span {
+  background-color: var(--color-paper);
+  color: var(--color-terracotta-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelvicConcernItem,
+  .pelvicConcernItem > span {
+    transition: none;
+  }
 }
 
 .coverCardTitle {
@@ -269,8 +426,68 @@
   transform: translateY(-2px);
 }
 
+.careCard:hover,
+.recoveryCard:hover {
+  background-color: var(--color-paper-dim);
+  border-color: var(--color-terracotta);
+  color: var(--color-ink);
+  box-shadow: var(--pp-shadow);
+}
+
+.careCard:hover h3,
+.careCard:hover p,
+.recoveryCard:hover h3,
+.recoveryCard:hover p,
+.recoveryCard:hover li span {
+  color: var(--color-ink);
+}
+
+.careCard:hover span {
+  color: var(--color-terracotta-deep);
+}
+
+.careCard:hover > div > div:first-child > span:first-child,
+.careCard:hover > div > div:first-child > span:last-child {
+  background-color: var(--color-paper);
+  border-color: var(--pp-border);
+  color: var(--color-terracotta-deep);
+}
+
+.recoveryCard {
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.recoveryCard:hover {
+  border-color: color-mix(in srgb, var(--color-terracotta) 65%, transparent);
+  box-shadow: 0 14px 30px -20px rgba(36, 26, 23, 0.24);
+  transform: translateY(-3px);
+}
+
+.recoveryCard:hover li > span:first-child {
+  background-color: var(--color-paper);
+  color: var(--color-terracotta-deep);
+}
+
+.recoveryCard:hover > div:last-child {
+  border-color: var(--pp-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recoveryCard {
+    transition: none;
+  }
+
+  .recoveryCard:hover {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .careCard,
+  .careCardReveal,
   .primaryBtn,
   .secondaryBtn {
     transition: none;

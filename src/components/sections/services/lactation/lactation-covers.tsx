@@ -44,7 +44,7 @@ export function LactationCovers() {
                   {item.number}
                 </span>
                 <Image
-                  src={`/images/services/lactation-care-${item.number}.webp`}
+                  src={`/images/services/lactation-care-${item.number}-transparent.png`}
                   alt=""
                   width={144}
                   height={144}

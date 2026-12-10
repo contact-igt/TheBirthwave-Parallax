@@ -37,18 +37,18 @@ export function VbacIntro() {
               ))}
             </div>
 
-            {/* Stacked editorial rows with subtle dividers */}
-            <div className="mt-8 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {/* Stacked assessment items with clear number badges and hover feedback */}
+            <div className="mt-8 grid gap-3">
               {vbacIntro.cards.map((card, idx) => (
-                <div key={card.title} className="py-4.5 first:pt-4 last:pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="font-body text-xs font-semibold tracking-wider text-terracotta-deep uppercase">
+                <article key={card.title} data-service-motion-card className="group rounded-2xl border border-[var(--color-border)] bg-white/75 p-4 shadow-[0_10px_26px_-24px_rgba(65,40,30,0.4)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta-deep hover:bg-ink hover:shadow-[0_18px_34px_-22px_rgba(36,26,23,0.5)] focus-within:border-terracotta-deep focus-within:bg-ink motion-reduce:transform-none motion-reduce:transition-none sm:p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_16%,white)] font-display text-xs font-semibold tabular-nums tracking-wider text-terracotta-deep transition-colors duration-300 group-hover:bg-paper group-hover:text-terracotta-deep group-focus-within:bg-paper group-focus-within:text-terracotta-deep motion-reduce:transition-none">
                       0{idx + 1}
                     </span>
-                    <h3 className="text-base font-semibold text-ink sm:text-lg">{card.title}</h3>
+                    <h3 style={{ fontSize: "1.125rem" }} className="font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] group-focus-within:!text-[var(--color-paper)] motion-reduce:transition-none">{card.title}</h3>
                   </div>
-                  <p className="mt-1.5 pl-6 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{card.body}</p>
-                </div>
+                  <p className="mt-2 pl-12 text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] group-focus-within:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{card.body}</p>
+                </article>
               ))}
             </div>
           </div>

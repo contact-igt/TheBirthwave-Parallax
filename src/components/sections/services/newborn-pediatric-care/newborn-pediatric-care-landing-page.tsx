@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ServicePageMotion } from "../service-page-motion";
 import { NewbornHero } from "./newborn-pediatric-care-hero";
 import { NewbornIntro } from "./newborn-pediatric-care-intro";
 import { NewbornCovers } from "./newborn-pediatric-care-covers";
@@ -41,12 +42,14 @@ import { NewbornEnquiry, NewbornMobileEnquiryBar } from "./newborn-pediatric-car
 export function NewbornLandingPage() {
   return (
     <div
+      data-service-motion="newborn-pediatric-care"
       style={
         {
           "--newborn-sky-wash": "color-mix(in srgb, var(--color-sky) 12%, var(--color-paper))",
         } as CSSProperties
       }
     >
+      <ServicePageMotion page="newborn-pediatric-care" hero="newborn-hero" />
       <noscript>
         <style>{`.newborn-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

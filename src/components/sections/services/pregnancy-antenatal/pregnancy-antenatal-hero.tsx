@@ -14,7 +14,7 @@ export function PregnancyAntenatalHero() {
       body={pregnancyLandingHero.body}
       primaryCta={pregnancyLandingHero.primaryCta}
       secondaryCta={pregnancyLandingHero.secondaryCta}
-      image={{ src: image.src, alt: image.alt, objectPosition: "74% 14%" }}
+      image={{ src: image.src, alt: image.alt, objectPosition: image.objectPosition }}
       disclosure=""
       location={pregnancyLandingHero.location}
     />

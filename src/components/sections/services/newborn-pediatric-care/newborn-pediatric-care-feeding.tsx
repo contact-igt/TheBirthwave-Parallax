@@ -34,10 +34,10 @@ export function NewbornFeeding() {
             </figure>
           </div>
 
-          <ol role="list" className="list-none divide-y divide-[var(--color-border)] rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-linear-to-br from-paper via-paper to-paper-dim px-4 shadow-sm sm:px-7">
+          <ol role="list" className="list-none divide-y divide-[var(--color-border)] rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-linear-to-br from-paper via-paper to-paper-dim px-2 shadow-sm sm:px-4">
             {newbornFeeding.topics.map(({ title, paragraphs }, index) => (
-              <li key={title} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-5 sm:gap-4">
-                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-paper-dim text-sm font-semibold tabular-nums text-terracotta-deep sm:size-9">
+              <li key={title} className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-xl px-2 py-5 transition-colors duration-200 hover:bg-paper-dim/70 sm:gap-4 sm:px-2.5 motion-reduce:transition-none">
+                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-paper-dim text-sm font-semibold tabular-nums text-terracotta-deep transition-[background-color,transform] duration-200 group-hover:scale-105 group-hover:bg-paper sm:size-9 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import styles from "./pregnancy-backgrounds.module.css";
+import { PregnancyPageMotion } from "./pregnancy-page-motion";
 import { PregnancyAntenatalHero } from "./pregnancy-antenatal-hero";
 import { PregnancyAntenatalIntro } from "./pregnancy-antenatal-intro";
 import { PregnancyAntenatalCareIncludes, PregnancyAntenatalFirstConsultation } from "./pregnancy-antenatal-care-includes";
@@ -30,6 +31,7 @@ export function PregnancyAntenatalLandingPage() {
   return (
     <div
       className={styles.root}
+      data-pregnancy-page
       style={
         {
           "--pregnancy-sage-wash": "color-mix(in srgb, #CA9585 12%, var(--color-paper))",
@@ -37,6 +39,7 @@ export function PregnancyAntenatalLandingPage() {
         } as CSSProperties
       }
     >
+      <PregnancyPageMotion />
       <PregnancyAntenatalHero />
       <PregnancyAntenatalIntro />
       <PregnancyAntenatalCareIncludes />

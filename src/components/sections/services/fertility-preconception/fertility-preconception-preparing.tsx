@@ -1,7 +1,14 @@
 ﻿import { fertilityPreparing } from "@/content/pages/fertility-preconception";
+import Image from "next/image";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 import { cx } from "@/lib/cx";
 import styles from "./fertility-preconception.module.css";
+
+const preparationImages = [
+  { src: "/images/services/fertility-preparing-health-review-v2.png", alt: "A doctor and patient reviewing health notes together." },
+  { src: "/images/services/fertility-preparing-body-v2.png", alt: "A woman doing a gentle stretch as part of healthy lifestyle preparation." },
+  { src: "/images/services/fertility-preparing-holistic-v2.png", alt: "A woman taking a quiet moment for mindful breathing." },
+];
 
 /**
  * Section 4 — Before Pregnancy.
@@ -25,9 +32,17 @@ export function FertilityPreparing() {
         </div>
 
         <ul className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
-          {fertilityPreparing.points.map((point) => (
+          {fertilityPreparing.points.map((point, index) => (
             <li key={point.title}>
               <AnimatedContent distance={16} duration={0.5} ease="power2.out" threshold={0.08} rowStagger={0.08} className="h-full border-t-2 border-terracotta pt-5">
+                <Image
+                  src={preparationImages[index]?.src ?? preparationImages[0].src}
+                  alt={preparationImages[index]?.alt ?? "Illustration for fertility preparation."}
+                  width={512}
+                  height={512}
+                  sizes="11rem"
+                  className={styles.preparingIllustration}
+                />
                 <h3 className={cx(styles.display, styles.h3)}>{point.title}</h3>
                 <div className="mt-4 space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
                   {point.paragraphs.map((para, pIdx) => (

@@ -28,6 +28,17 @@
 .root > section[id="fertility-preparing"]:not([id="fertility-who"]) {
   --fertility-section-background: url('/images/about/backgrounds/birth-prep-preferences-illustration-bg-v1.png');
 }
+.root > section[id="fertility-options"] {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-paper) 22%, transparent),
+      color-mix(in srgb, var(--color-paper) 22%, transparent)
+    ),
+    url('/images/services/fertility-options-background-v1.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
 .display {
   font-family: var(--font-display);
@@ -60,6 +71,99 @@
 .h3 {
   font-size: clamp(1.3rem, 1.15rem + 0.55vw, 1.6rem);
   line-height: 1.25;
+}
+
+.categoryTitle {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.stepTitle {
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: 1.3;
+}
+
+.preparingIllustration {
+  display: block;
+  width: min(11rem, 100%);
+  height: 11rem;
+  margin: 0 auto 1.25rem;
+  object-fit: contain;
+  background: transparent;
+}
+
+.optionItem {
+  position: relative;
+  isolation: isolate;
+  margin-inline: -1rem;
+  padding: 1.5rem 1rem 1.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 240ms ease-out;
+}
+
+.optionItem::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 1.25rem;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background-color: var(--color-terracotta-deep);
+  content: "";
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 240ms ease-out;
+}
+
+.optionItem:first-child {
+  padding-top: 0.5rem;
+}
+
+.optionItem:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.optionItem:hover {
+  background-color: color-mix(in srgb, var(--color-terracotta) 8%, var(--color-paper));
+}
+
+.optionItem:hover::before {
+  transform: scaleY(1);
+}
+
+.optionItemTitle {
+  font-family: var(--font-display);
+  transition: color 240ms ease-out;
+}
+
+.optionItem:hover .optionItemTitle {
+  color: var(--color-terracotta-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optionItem,
+  .optionItemTitle {
+    transition: none;
+  }
+
+  .optionItem::before {
+    transition: none;
+  }
+}
+
+/* Preserve heading contrast on the consultation rows' dark hover surface. */
+.stepTitleOnDarkHover {
+  transition: color 300ms ease-out;
+}
+
+:global(.group:hover) .stepTitleOnDarkHover {
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepTitleOnDarkHover {
+    transition: none;
+  }
 }
 
 /* The consultation photograph sticks beside the longer card list only where

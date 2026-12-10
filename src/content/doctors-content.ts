@@ -145,7 +145,7 @@ export const doctors: DoctorContent[] = [
     description:
       "The Birthwave is designed as one continuous care journey, with space for questions, preferences, preparation and follow-up — across pregnancy, birth and recovery.",
     photo: {
-      src: "/images/doctors/dr-santoshi-web.jpg",
+      src: "/images/web-ready/founder-clinician-portrait.webp",
       alt: "Dr. Santoshi Nandigam",
       placeholderLabel: "Dr. Santoshi Nandigam",
     },

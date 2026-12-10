@@ -82,6 +82,79 @@
   background-size: 100% 100%, cover;
 }
 
+.safetyCard {
+  transition:
+    transform var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature);
+}
+
+.safetyCard:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-paper-dim);
+  border-color: var(--color-terracotta);
+  box-shadow: var(--lac-shadow);
+}
+
+.safetyCard h3,
+.safetyCard p {
+  transition: color var(--duration-fast) var(--ease-signature);
+}
+
+.safetyCard:hover h3,
+.safetyCard:hover p {
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safetyCard {
+    transition: none;
+  }
+
+  .safetyCard:hover {
+    transform: none;
+  }
+}
+
+.supplyAssessmentItem {
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    padding-inline var(--duration-fast) var(--ease-signature);
+}
+
+.supplyAssessmentItem:hover {
+  background-color: var(--lac-band-sky);
+  padding-inline: 0.75rem;
+}
+
+.supplyAssessmentItem > span {
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.supplyAssessmentItem:hover > span {
+  transform: scale(1.06);
+  background-color: var(--color-paper);
+  border-color: color-mix(in srgb, var(--color-sky) 45%, transparent);
+  color: var(--color-sky-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supplyAssessmentItem,
+  .supplyAssessmentItem > span {
+    transition: none;
+  }
+
+  .supplyAssessmentItem:hover > span {
+    transform: none;
+  }
+}
+
 .birthExperiencesBackdrop {
   --birth-experiences-art-width: clamp(38rem, 56vw, 72rem);
   background-color: var(--color-paper);
@@ -230,8 +303,8 @@
 }
 
 .primaryBtn:hover {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--color-coral) !important;
+  color: var(--color-ink);
 }
 
 .primaryBtn:active {
@@ -336,6 +409,24 @@
   border-color: color-mix(in srgb, var(--color-terracotta) 65%, transparent);
   box-shadow: 0 12px 26px -20px rgba(36, 26, 23, 0.22);
   transform: translateY(-2px);
+  background-color: var(--color-paper-dim);
+}
+
+.careCard img {
+  transition: transform var(--duration-base) var(--ease-signature);
+}
+
+.careCard:hover img {
+  transform: scale(1.04);
+}
+
+.careCard:hover h3,
+.careCard:hover p {
+  color: var(--color-ink);
+}
+
+.careCard:hover > div:first-child > span {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-terracotta) 20%, transparent);
 }
 
 .latchingListHeading {
@@ -356,11 +447,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .careCard,
+  .careCard img,
   .primaryBtn,
   .secondaryBtn {
     transition: none;
   }
   .careCard:hover {
+    transform: none;
+  }
+  .careCard:hover img {
     transform: none;
   }
 }

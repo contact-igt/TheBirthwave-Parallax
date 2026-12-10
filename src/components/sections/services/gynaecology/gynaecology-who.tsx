@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import {
   Activity,
   ArrowRight,
@@ -30,6 +34,7 @@ const POINT_ICONS = {
  * Section 02 — Understanding Your Health ("A Place to Begin").
  */
 export function GynaecologyWho() {
+  const [activePoint, setActivePoint] = useState<number | null>(null);
   return (
     <section
       id="gynaecology-who"
@@ -67,13 +72,29 @@ export function GynaecologyWho() {
             </h3>
 
             <ul className="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {gynaecologyWho.points.map((point) => {
+              {gynaecologyWho.points.map((point, index) => {
                 const Icon = POINT_ICONS[point.icon];
                 return (
-                  <li key={point.text} className="flex items-center gap-3.5 py-3">
+                  <li
+                    key={point.text}
+                    tabIndex={0}
+                    onMouseEnter={() => setActivePoint(index)}
+                    onFocus={() => setActivePoint(index)}
+                    onMouseLeave={() => setActivePoint(null)}
+                    onBlur={() => setActivePoint(null)}
+                    className={`flex items-center gap-3.5 py-3 ${styles.consultationPoint} ${styles.consultationInteractive}`}
+                  >
+                    {activePoint === index ? (
+                      <div className={styles.consultationPopover} role="note">
+                        <span className={styles.consultationPopoverIllustration}><Image src={`/images/services/gynaecology-hover-${index + 1}.webp`} alt={`Watercolor illustration for ${point.text}`} fill sizes="160px" /></span>
+                        <span className={styles.consultationDetailLabel}>A PLACE TO BEGIN</span>
+                        <strong className={styles.consultationDetailText}>{point.text}</strong>
+                        <span className={styles.consultationDetailCaption}>{gynaecologyWho.reassurance}</span>
+                      </div>
+                    ) : null}
                     <span
                       aria-hidden="true"
-                      className="flex size-9 shrink-0 items-center justify-center rounded-full border border-terracotta/25 bg-[linear-gradient(145deg,#fffaf6,#f4e5dc)] text-terracotta-deep shadow-[0_2px_7px_rgba(83,48,36,0.08)]"
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-full border border-terracotta/25 bg-[linear-gradient(145deg,#fffaf6,#f4e5dc)] text-terracotta-deep shadow-[0_2px_7px_rgba(83,48,36,0.08)] ${styles.consultationPointIcon}`}
                     >
                       <Icon className="size-4" strokeWidth={1.8} />
                     </span>

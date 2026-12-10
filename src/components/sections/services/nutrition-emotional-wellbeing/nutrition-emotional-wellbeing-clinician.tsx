@@ -29,7 +29,7 @@ export function NutritionClinician() {
           primaryButtonClassName={styles.primaryBtn}
           lead={{
             ...lead,
-            photo: leadDoctor && { ...leadDoctor.photo, src: "/images/web-ready/founder-clinician-portrait.webp" },
+            photo: leadDoctor?.photo,
             cta: nutritionHero.primaryCta,
           }}
         />

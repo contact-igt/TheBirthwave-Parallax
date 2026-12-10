@@ -33,7 +33,7 @@ export function PostpartumRecovery() {
             (pathway) => (
               <article
                 key={pathway.title}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6"
+                className={`${styles.recoveryCard} flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6`}
               >
                 <div>
                   <h3 className="font-display text-xl font-semibold text-ink">

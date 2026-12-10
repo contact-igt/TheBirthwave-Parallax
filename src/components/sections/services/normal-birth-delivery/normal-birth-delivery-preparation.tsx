@@ -51,10 +51,11 @@ export function NormalBirthPreparation() {
           {groups.map(({ title, topics }, index) => {
             const Icon = groupIcons[index];
             return (
-              <article key={title} className="min-w-0 rounded-3xl border border-[var(--color-border)] bg-paper p-5 shadow-sm sm:p-6">
+              <article key={title} className="group relative isolate min-w-0 overflow-hidden rounded-3xl border border-[var(--color-border)] bg-paper p-5 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-500 ease-[var(--ease-signature)] hover:-translate-y-2 hover:border-terracotta/70 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_5%,white)] hover:shadow-[0_26px_44px_-22px_rgba(74,45,36,0.4),0_8px_18px_-12px_rgba(140,90,74,0.28)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-0 h-px bg-linear-to-r from-transparent via-terracotta/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                 <div className="flex items-center gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f7e2dc] text-terracotta-deep sm:size-14">
-                    <Icon aria-hidden="true" className="size-7" />
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f7e2dc] text-terracotta-deep transition-[transform,background-color,color,box-shadow] duration-500 ease-[var(--ease-signature)] group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-terracotta-deep group-hover:text-paper group-hover:shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-terracotta)_18%,transparent)] motion-reduce:transition-none sm:size-14">
+                    <Icon aria-hidden="true" className="size-7 transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-105 motion-reduce:transition-none" />
                   </span>
                   <h3 className="text-[clamp(1.25rem,1.1rem+0.45vw,1.625rem)]! font-semibold leading-tight text-ink">{title}</h3>
                 </div>

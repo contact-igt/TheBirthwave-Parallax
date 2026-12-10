@@ -13,12 +13,11 @@ interface RelatedCareProps {
   services: readonly { title: string; description: string; href: string }[];
   cta?: { label: string; href: string };
   carousel?: boolean;
-  Reveal?: ComponentType<{ className?: string; children: ReactNode }>;
+  Reveal?: ComponentType<{ children: ReactNode }>;
 }
 
-/** Pregnancy's related-care cards, with each service page's original content. */
+/** Shared related-care section used by the service landing pages. */
 export function ServiceRelatedCare({ id, eyebrow, heading, description, services, cta, carousel, Reveal }: RelatedCareProps) {
-  const Container = Reveal ?? "div";
   const header = (
     <header className={styles.header}>
       <p className={styles.eyebrow}><span aria-hidden="true" />{eyebrow}</p>
@@ -26,8 +25,8 @@ export function ServiceRelatedCare({ id, eyebrow, heading, description, services
       {description ? <p className={styles.description}>{description}</p> : null}
     </header>
   );
-  const cards = services.map((service, index) => (
-    <Link key={`${service.href}-${index}`} href={service.href} className={styles.card}>
+  const cards = services.map((service) => (
+    <Link key={service.href} href={service.href} className={styles.card}>
       <div className={styles.titleRow}>
         <h3>{service.title}</h3>
         <span className={styles.arrow} aria-hidden="true"><ArrowUpRight size={16} /></span>
@@ -35,21 +34,26 @@ export function ServiceRelatedCare({ id, eyebrow, heading, description, services
       <p>{service.description}</p>
     </Link>
   ));
+  const content = (
+    <>
+      {carousel ? <ServiceRelatedCareCarousel header={header} cards={cards} /> : (
+        <>
+          {header}
+          <ul className={styles.grid}>{cards.map((card, index) => <li key={services[index]?.href ?? index}>{card}</li>)}</ul>
+        </>
+      )}
+      {cta ? (
+        <div className={carousel ? styles.carouselCta : styles.cta}>
+          <Button href={cta.href} variant={carousel ? "primary" : "ghost"}>{cta.label}</Button>
+        </div>
+      ) : null}
+    </>
+  );
   return (
     <section id={id} aria-labelledby={`${id}-heading`} data-service-related-care className={styles.section}>
-      <Container className="container-birthwave">
-        {carousel ? <ServiceRelatedCareCarousel header={header} cards={cards} /> : (
-          <>
-            {header}
-            <ul className={styles.grid}>{cards.map((card) => <li key={card.key}>{card}</li>)}</ul>
-          </>
-        )}
-        {cta ? (
-          <div className={carousel ? styles.carouselCta : styles.cta}>
-            <Button href={cta.href} variant={carousel ? "primary" : "ghost"}>{cta.label}</Button>
-          </div>
-        ) : null}
-      </Container>
+      <div className="container-birthwave">
+        {Reveal ? <Reveal>{content}</Reveal> : content}
+      </div>
     </section>
   );
 }

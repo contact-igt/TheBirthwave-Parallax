@@ -28,7 +28,7 @@ export function PostpartumSafety() {
         </div>
 
         <div className="mt-8 flex flex-col gap-5 lg:grid lg:grid-cols-2">
-          <article className="min-w-0 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6">
+          <article className={`${styles.safetyCard} min-w-0 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6`}>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <span
                 aria-hidden="true"
@@ -54,7 +54,7 @@ export function PostpartumSafety() {
             </ul>
           </article>
 
-          <article className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
+          <article className={`${styles.safetyCard} min-w-0 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6`}>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <span
                 aria-hidden="true"
@@ -83,7 +83,7 @@ export function PostpartumSafety() {
 
         <aside
           aria-labelledby="postpartum-safety-notes-heading"
-          className="mt-5 flex flex-col gap-4 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6"
+          className={`${styles.safetyCard} mt-5 flex flex-col gap-4 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6`}
         >
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-coral/15 text-terracotta-deep sm:size-12">

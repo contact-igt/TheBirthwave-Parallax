@@ -30,7 +30,7 @@ export function LactationSafety() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <article className="min-w-0 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6">
+          <article className={`${styles.safetyCard} min-w-0 rounded-2xl border border-coral/45 bg-white p-5 sm:p-6`}>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-2.5">
               <span
                 aria-hidden="true"
@@ -56,7 +56,7 @@ export function LactationSafety() {
             </ul>
           </article>
 
-          <article className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
+          <article className={`${styles.safetyCard} min-w-0 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6`}>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-2.5">
               <span
                 aria-hidden="true"
@@ -84,7 +84,7 @@ export function LactationSafety() {
         </div>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
-          <div className="flex flex-col items-start gap-3 rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:flex-row sm:items-start sm:gap-3.5">
+          <div className={`${styles.safetyCard} flex flex-col items-start gap-3 rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:flex-row sm:items-start sm:gap-3.5`}>
             <span
               aria-hidden="true"
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep"
@@ -103,7 +103,7 @@ export function LactationSafety() {
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-3 rounded-2xl border border-coral/45 border-l-4 border-l-coral bg-white p-5 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:flex-row sm:items-center sm:gap-3.5">
+          <div className={`${styles.safetyCard} flex flex-col items-start gap-3 rounded-2xl border border-coral/45 border-l-4 border-l-coral bg-white p-5 shadow-[0_10px_24px_-22px_rgba(36,26,23,0.22)] sm:flex-row sm:items-center sm:gap-3.5`}>
             <span
               aria-hidden="true"
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-coral/15 text-terracotta-deep"

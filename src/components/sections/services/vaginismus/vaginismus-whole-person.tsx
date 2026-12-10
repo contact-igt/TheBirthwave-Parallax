@@ -19,7 +19,7 @@ export function VaginismusWholePerson() {
     <section
       id="vaginismus-whole-person"
       aria-labelledby="vaginismus-whole-person-heading"
-      className="relative isolate bg-paper section-pad border-t border-[var(--color-border)]"
+      className={`${styles.wholePersonSection} relative isolate section-pad border-t border-[var(--color-border)]`}
     >
       <VaginismusReveal className="container-birthwave max-w-5xl">
         {/* Top: eyebrow + heading + intro, split asymmetrically */}

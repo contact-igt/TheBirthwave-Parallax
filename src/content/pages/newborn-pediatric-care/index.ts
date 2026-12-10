@@ -18,8 +18,8 @@ import { portraitGradient } from "@/components/ui/portrait-gradient";
  */
 export const newbornImagery = {
   hero: {
-    src: "/images/services/service5.jpg",
-    alt: "A clinician speaking with a family during a BirthWave consultation.",
+    src: "/images/banner/image3.jpg.jpeg",
+    alt: "A clinician and mother care for a newborn baby during a hospital consultation.",
     focalPoint: { mobile: "50% 50%", desktop: "50% 50%" },
   },
   introduction: {

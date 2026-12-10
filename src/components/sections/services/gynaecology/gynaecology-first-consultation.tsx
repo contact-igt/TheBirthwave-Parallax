@@ -51,7 +51,7 @@ export function GynaecologyFirstConsultation() {
               ))}
             </div>
 
-            <ConsultationSteps steps={gynaecologyFirstConsultation.steps} stackOnMobile />
+            <ConsultationSteps steps={gynaecologyFirstConsultation.steps} stackOnMobile variant="gynaecology" />
 
             <div className="mt-6">
               <Link href={gynaecologyFirstConsultation.cta.href} className={styles.primaryBtn}>

@@ -32,16 +32,16 @@ export function FertilityFirstConsultation() {
         <ol className="border-b border-[var(--color-border)]">
           {fertilityFirstConsultation.steps.map((step) => (
             <li key={step.number} className="border-t border-[var(--color-border)]">
-              <AnimatedContent distance={14} duration={0.5} ease="power2.out" threshold={0.08} className="grid grid-cols-[3.25rem_1fr] gap-x-4 py-6">
-                <span aria-hidden="true" className="font-body text-[2rem] leading-[1.12] font-medium tracking-[-0.012em] text-ink">
+              <AnimatedContent distance={14} duration={0.5} ease="power2.out" threshold={0.08} className="group relative -mx-3 grid grid-cols-[3.25rem_1fr] gap-x-4 rounded-[var(--radius-sm)] px-3 py-6 transition-[transform,background-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_14px_32px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] motion-reduce:transform-none motion-reduce:transition-none">
+                <span aria-hidden="true" className="font-display text-[2rem] leading-[1.12] font-medium tracking-[-0.012em] text-ink transition-colors duration-300 group-hover:text-terracotta motion-reduce:transition-none">
                   {step.number}
                 </span>
                 <div>
-                  <h3 className="font-body text-lg font-semibold text-ink">
+                  <h3 className={cx(styles.display, styles.stepTitle, styles.stepTitleOnDarkHover)}>
                     <span className="sr-only">Step {step.number}: </span>
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 text-base leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
+                  <p className="mt-1.5 text-base leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:text-paper/80 motion-reduce:transition-none">{step.body}</p>
                 </div>
               </AnimatedContent>
             </li>

@@ -13,7 +13,7 @@ const LEARNING_IMAGES = [
 export function BirthPrepIntro() {
   return (
     <section id="birth-prep-understand" aria-labelledby="birth-prep-understand-heading" className="relative isolate overflow-hidden bg-paper section-pad">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[url('/images/services/birth-prep-starting-point-background-v1.png')] bg-cover bg-center" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-paper)_78%,transparent),color-mix(in_srgb,var(--color-paper)_68%,transparent)),url('/images/services/birth-prep-understand-background-v1.png')] bg-cover bg-center" />
 
       <BirthPrepReveal className="relative z-10 container-birthwave">
         <header className="mx-auto max-w-[96rem] text-center">

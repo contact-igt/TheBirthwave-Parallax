@@ -30,7 +30,7 @@ export function VaginismusClinician() {
             role: lead.role,
             credentials: lead.credentials,
             bio: lead.description.split("\n\n"),
-            photo: leadDoctor && { ...leadDoctor.photo, src: "/images/web-ready/founder-clinician-portrait.webp" },
+            photo: leadDoctor?.photo,
             cta: vaginismusClinicians.cta,
             profileHref: lead.cta.href,
           }}

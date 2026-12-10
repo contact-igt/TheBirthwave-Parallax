@@ -19,7 +19,7 @@ const labelClass = "font-body text-sm font-semibold text-ink-soft";
 const inputClass =
   "w-full rounded-xs border border-[var(--color-border-strong)] bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-soft/50 transition-colors duration-[var(--duration-fast)] focus:border-terracotta-deep focus-visible:outline-none";
 const submitButtonClass =
-  "group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xs bg-terracotta px-6 py-3.5 font-body text-sm font-semibold tracking-[0.08em] text-[var(--color-on-brand)] uppercase transition-colors duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:bg-coral focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
+  "group inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-xs bg-terracotta px-5 py-3.5 text-left font-body text-sm font-semibold leading-snug tracking-[0.06em] text-[var(--color-on-brand)] uppercase transition-colors duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:bg-coral focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60 sm:justify-center sm:px-6 sm:text-center sm:tracking-[0.08em]";
 
 /**
  * Section 12 — Enquiry & Registration.
@@ -209,7 +209,8 @@ export function BirthPrepEnquiry() {
               ) : null}
 
               <button type="submit" disabled={status === "submitting"} aria-busy={status === "submitting"} className={submitButtonClass}>
-                {birthPrepEnquiry.submitLabel}
+                <span className="max-w-[25ch]">{birthPrepEnquiry.submitLabel.replace(/\s*→\s*$/, "")}</span>
+                <span aria-hidden="true" className="shrink-0 text-lg leading-none transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5">→</span>
               </button>
             </form>
           )}

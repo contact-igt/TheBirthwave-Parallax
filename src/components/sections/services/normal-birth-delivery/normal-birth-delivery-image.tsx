@@ -23,7 +23,7 @@ export function NormalBirthImage({ imageKey, corner = "tr", aspect = "aspect-[4/
   const image = normalBirthImagery[imageKey];
   const ref = useParallax<HTMLDivElement>({ factor: 0.05, maxOffsetPx: 12, minViewportWidth: 1024 });
   return (
-    <div ref={drift ? ref : undefined} data-nbd-image={imageKey} className={cx("relative overflow-hidden bg-paper-dim", aspect, corners[corner], className)}>
+    <div ref={drift ? ref : undefined} data-nbd-image={imageKey} data-service-motion-image className={cx("relative overflow-hidden bg-paper-dim", aspect, corners[corner], className)}>
       <div className={cx("absolute inset-0", drift && "lg:-inset-y-4")} style={drift ? { transform: "translate3d(0, var(--parallax-y, 0px), 0)" } : undefined}>
         <Image src={image.src} alt={image.alt} fill sizes="(max-width: 1023px) 92vw, 600px" loading="lazy" className="object-cover" style={{ objectPosition: image.objectPosition }} />
       </div>

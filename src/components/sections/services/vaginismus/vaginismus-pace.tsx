@@ -37,12 +37,12 @@ export function VaginismusPace() {
             {vaginismusPace.points.map((point, idx) => (
               <div
                 key={point.title}
-                className="flex gap-5 border-b border-[var(--color-border)] py-6 first:border-t first:border-t-[var(--color-border)]"
+                className={`${styles.paceStep} flex gap-5 border-b border-[var(--color-border)] py-6 first:border-t first:border-t-[var(--color-border)]`}
               >
                 {/* Number circle */}
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-terracotta-deep/10 font-body text-xs font-bold text-terracotta-deep"
+                  className={`${styles.paceStepNumber} mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-terracotta-deep/10 font-body text-xs font-bold text-terracotta-deep`}
                 >
                   {String(idx + 1).padStart(2, "0")}
                 </span>

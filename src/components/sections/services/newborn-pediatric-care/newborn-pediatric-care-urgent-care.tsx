@@ -26,8 +26,8 @@ export function NewbornUrgentCare() {
         <p className="mt-5 max-w-[62ch] text-base leading-[var(--leading-relaxed)] text-ink-soft">{care.intro}</p>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-8">
-          <div className="overflow-hidden rounded-md border border-terracotta-deep bg-paper lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0">
-            <h3 className="flex items-center gap-3 border-b border-terracotta-deep bg-paper-dim px-5 py-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)]! leading-tight! text-ink sm:px-7">
+          <div className="group overflow-hidden rounded-md border border-terracotta-deep bg-paper transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta-deep hover:bg-paper-dim hover:shadow-[0_16px_32px_-24px_rgba(140,90,74,0.28)] lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0 motion-reduce:transform-none motion-reduce:transition-none">
+            <h3 className="flex items-center gap-3 border-b border-terracotta-deep bg-paper-dim px-5 py-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)]! leading-tight! text-ink transition-colors duration-300 group-hover:border-terracotta-deep sm:px-7 motion-reduce:transition-none">
               <CircleAlert aria-hidden="true" className="size-6 shrink-0 text-terracotta-deep sm:size-7" />
               <span>{care.immediateHeading}</span>
             </h3>
@@ -36,8 +36,8 @@ export function NewbornUrgentCare() {
             </ul>
           </div>
 
-          <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-paper lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0">
-            <h3 className="flex items-center gap-3 border-b border-[var(--color-border)] bg-[var(--newborn-sky-wash)] px-5 py-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)]! leading-tight! text-ink sm:px-7">
+          <div className="group overflow-hidden rounded-md border border-terracotta-deep bg-paper transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta-deep hover:bg-paper-dim hover:shadow-[0_14px_30px_-24px_rgba(140,90,74,0.26)] lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0 motion-reduce:transform-none motion-reduce:transition-none">
+            <h3 className="flex items-center gap-3 border-b border-terracotta-deep bg-[var(--newborn-sky-wash)] px-5 py-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)]! leading-tight! text-ink transition-colors duration-300 group-hover:border-terracotta-deep group-hover:bg-paper-dim sm:px-7 motion-reduce:transition-none">
               <Clock aria-hidden="true" className="size-6 shrink-0 text-terracotta-deep sm:size-7" />
               <span>{care.promptHeading}</span>
             </h3>

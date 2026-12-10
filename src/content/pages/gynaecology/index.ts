@@ -22,20 +22,20 @@ export const gynaecologyImagery: Record<
 > = {
   hero: {
     src: "/images/clinic/consultation.webp",
-    alt: "A clinician speaking with a visitor across a desk at The Birthwave",
+    alt: "An expectant woman receives a fetal heartbeat check from a clinician.",
     placeholderLabel: "Hero visual placeholder — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 78%, var(--color-terracotta) 22%), color-mix(in srgb, var(--color-terracotta) 55%, var(--color-paper) 45%))",
   },
   understanding: {
     src: "/images/clinic/writing.webp",
-    alt: "A clinician taking notes during a consultation at The Birthwave",
+    alt: "A Birthwave doctor listening to a visitor during a women's health consultation",
     placeholderLabel: "Editorial detail — photography pending",
     gradient: portraitGradient(0),
   },
   conditions: {
-    src: "/images/clinic/consultation3.webp",
-    alt: "A clinician meeting with visitors in a Birthwave consultation room",
+    src: "/images/clinic/observation2.webp",
+    alt: "A Birthwave doctor discussing care options with a visitor during a consultation",
     placeholderLabel: "Consultation space — photography pending",
     gradient: portraitGradient(1),
   },
@@ -53,7 +53,7 @@ export const gynaecologyImagery: Record<
   },
   closing: {
     src: "/images/web-ready/contactus.jpg",
-    alt: "The Birthwave clinic waiting area with curved seating and warm lighting",
+    alt: "The Birthwave clinic lounge with curved seating and warm lighting",
     placeholderLabel: "Closing visual — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 72%, var(--color-sky) 28%), color-mix(in srgb, var(--color-terracotta) 48%, var(--color-paper-dim) 52%))",
@@ -453,8 +453,8 @@ export const gynaecologyFaq = {
   eyebrow: "GOOD TO KNOW",
   heading: "Questions you may already have.",
   media: {
-    src: "/images/clinic/observation2.webp",
-    alt: "A Birthwave clinician taking notes during a consultation.",
+    src: "/images/clinic/consultation3.webp",
+    alt: "A Birthwave clinician speaking with a patient during a consultation.",
     objectPosition: "50% 42%",
   },
   items: [

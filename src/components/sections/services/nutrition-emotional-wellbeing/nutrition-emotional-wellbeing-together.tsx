@@ -50,13 +50,13 @@ export function NutritionTogether() {
           ))}
         </div>
 
-        <div className="mt-5 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6">
-          <h3 className={`text-ink ${styles.careCardTitle}`}>
+        <div className={`mt-5 rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6 ${styles.coordinationCard}`}>
+          <h3 className={`text-ink ${styles.careCardTitle} ${styles.coordinationTitle}`}>
             {nutritionTogether.coordinationTitle}
           </h3>
-          <div className="mt-2.5 grid gap-3 text-sm leading-[1.62] text-ink-soft md:grid-cols-3 md:gap-6">
+          <div className={`mt-4 grid gap-3 text-sm leading-[1.62] text-ink-soft md:grid-cols-3 md:gap-5 ${styles.coordinationGrid}`}>
             {nutritionTogether.coordinationBody.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph} className={styles.coordinationItem}>{paragraph}</p>
             ))}
           </div>
         </div>

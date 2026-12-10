@@ -351,3 +351,26 @@ svg {
   }
 }
 
+/* Keep Caesarean preference icon badges high contrast during card hover/focus. */
+#caesarean-preferences .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon,
+#caesarean-considerations .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon {
+  background: var(--color-terracotta-deep) !important;
+  transform: none;
+}
+
+#caesarean-preferences .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon-svg,
+#caesarean-considerations .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon-svg {
+  color: var(--color-paper) !important;
+  stroke: var(--color-paper) !important;
+}
+
+#vbac-assessment .group:is(:hover, :focus-within) .vbac-assessment-icon {
+  background: var(--color-terracotta-deep) !important;
+  color: var(--color-paper) !important;
+}
+
+#vbac-assessment .group:is(:hover, :focus-within) .vbac-assessment-icon-svg {
+  color: var(--color-paper) !important;
+  stroke: var(--color-paper) !important;
+}
+

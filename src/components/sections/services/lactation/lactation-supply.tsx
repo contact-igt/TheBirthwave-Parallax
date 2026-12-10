@@ -70,7 +70,7 @@ export function LactationSupply() {
               {lactationSupply.assessedItems.map((item) => (
                 <li
                   key={item.number}
-                  className="flex items-start gap-3 py-3.5 first:pt-1 last:pb-1 sm:gap-4"
+                  className={`${styles.supplyAssessmentItem} flex items-start gap-3 py-3.5 first:pt-1 last:pb-1 sm:gap-4`}
                 >
                   <span
                     aria-hidden="true"

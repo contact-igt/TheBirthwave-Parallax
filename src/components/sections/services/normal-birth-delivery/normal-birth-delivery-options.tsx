@@ -42,16 +42,17 @@ export function NormalBirthOptions() {
           {factors.map(({ title, body }, index) => {
             const artwork = factorArtwork[index];
             return (
-              <li key={title} className="flex min-w-0 flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-paper p-4 shadow-sm lg:p-5">
+              <li key={title} className="group relative isolate flex min-w-0 flex-col gap-4 overflow-hidden rounded-3xl border border-[var(--color-border)] bg-paper p-4 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-500 ease-[var(--ease-signature)] hover:-translate-y-2 hover:border-terracotta/70 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_5%,white)] hover:shadow-[0_26px_44px_-22px_rgba(74,45,36,0.4),0_8px_18px_-12px_rgba(140,90,74,0.28)] motion-reduce:transform-none motion-reduce:transition-none lg:p-5">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-0 h-px bg-linear-to-r from-transparent via-terracotta/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                 <div className="relative flex justify-center">
-                  <span aria-hidden="true" className="absolute start-0 top-0 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold tabular-nums text-white">{String(index + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className="absolute start-0 top-0 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold tabular-nums text-white shadow-sm transition-[transform,box-shadow] duration-500 ease-[var(--ease-signature)] group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] motion-reduce:transition-none">{String(index + 1).padStart(2, "0")}</span>
                   <Image
                     src={`/images/services/normal-birth-options-${artwork}.webp`}
                     alt=""
                     width={320}
                     height={320}
                     sizes="(min-width: 1024px) 128px, 112px"
-                    className="size-28 object-contain mix-blend-multiply lg:size-32"
+                    className="size-28 object-contain mix-blend-multiply transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-110 group-hover:-rotate-2 motion-reduce:transition-none lg:size-32"
                   />
                 </div>
                 <div className="min-w-0">

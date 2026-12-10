@@ -16,7 +16,7 @@ export interface NutritionPlaceholderMedia {
 export const nutritionImagery = {
   hero: {
     src: "/images/clinic/consultation2.webp",
-    alt: "A clinician smiles while speaking with two visitors across a desk at The Birthwave.",
+    alt: "An expectant mother discusses pregnancy nutrition and wellbeing with a clinician.",
     objectPosition: "center 44%",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
@@ -38,9 +38,9 @@ export const nutritionImagery = {
       "linear-gradient(145deg, color-mix(in srgb, var(--color-coral) 18%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper-dim)))",
   },
   nutrition: {
-    src: "/images/services/nutrition-everyday-nourishment.webp",
-    alt: "A pregnant woman seated comfortably at a wooden dining table with a balanced home-cooked meal of steamed rice, phulkas, dal, green vegetables and curd.",
-    objectPosition: "50% 62%",
+    src: "/images/clinic/consultation2.webp",
+    alt: "A visitor speaks with a care professional during a consultation at The Birthwave.",
+    objectPosition: "center 54%",
     placeholderLabel: "Everyday pregnancy nutrition — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
@@ -54,8 +54,8 @@ export const nutritionImagery = {
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
   },
   closing: {
-    src: "/images/clinic/observation.webp",
-    alt: "A Birthwave clinician listens to a visitor across a desk.",
+    src: "/images/web-ready/contactus.jpg",
+    alt: "The Birthwave clinic lounge with curved seating and warm lighting.",
     objectPosition: "50% 45%",
     placeholderLabel: "Well-being support — placeholder",
     gradient:

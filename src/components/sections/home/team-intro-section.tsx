@@ -31,7 +31,7 @@ export function TeamIntroSection() {
     };
   };
 
-  const drSantoshi = pick("dr-santoshi-nandigam", "46% 30%", "/images/doctors/dr-santoshi-web.jpg");
+  const drSantoshi = pick("dr-santoshi-nandigam", "46% 30%", "/images/web-ready/founder-clinician-portrait.webp");
   const drDeepika = pick("dr-deepika-sivathanu", "50% 14%");
 
   if (!drSantoshi || !drDeepika) return null;

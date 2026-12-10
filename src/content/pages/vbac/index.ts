@@ -24,8 +24,8 @@ import { portraitGradient } from "@/components/ui/portrait-gradient";
  */
 export const vbacImagery = {
   hero: {
-    src: "/images/clinic/observation.webp",
-    alt: "A thoughtful expectant mother and her partner near a sunlit window.",
+    src: "/images/banner/image7.jpg.jpeg",
+    alt: "A maternity care team prepares to support a birth in an operating room.",
     gradient: portraitGradient(0),
   },
   consultation: {
@@ -218,7 +218,7 @@ export const vbacClinician = {
       "A previous caesarean may leave you with questions about your next pregnancy and delivery.",
       "Dr. Santoshi's approach focuses on understanding your previous experience, reviewing your current pregnancy and discussing your birth options with you.",
     ],
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     primaryCta: { label: "BOOK A CONSULTATION ↗", href: "/contact#contact-form" },
     secondaryCta: { label: "VIEW FULL PROFILE ↗", href: "/doctors/dr-santoshi-nandigam" },
   },

@@ -50,6 +50,7 @@ export function PregnancyAntenatalRelatedCare() {
           {pregnancyLandingRelatedCare.services.map((service) => (
             <Link
               key={service.title}
+              data-pregnancy-motion-card
               href={service.href}
               className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CA9585]/25 bg-[#FFF8F6] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#CA9585] hover:bg-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352B29]"
             >

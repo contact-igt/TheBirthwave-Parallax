@@ -1,5 +1,6 @@
 import { pregnancyLandingIntro } from "@/content/pregnancy-antenatal-landing-content";
 import { PregnancyReveal } from "./pregnancy-antenatal-reveal";
+import styles from "./pregnancy-antenatal-intro.module.css";
 
 /**
  * Section 2 — More Than a Check-In.
@@ -64,14 +65,14 @@ export function PregnancyAntenatalIntro() {
           {pregnancyLandingIntro.points.map((point, idx) => (
             <div
               key={point.number}
-              className="group p-7 sm:p-8 rounded-3xl bg-[#FAF6F2] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] shadow-[0_4px_16px_rgba(53,43,41,0.03)] hover:shadow-[0_12px_28px_-6px_rgba(53,43,41,0.08)] transition-all duration-300 hover:-translate-y-1"
+              className={`group ${styles.card} p-7 sm:p-8 rounded-3xl bg-[#FAF6F2] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,transparent)]`}
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="font-body text-xs font-semibold tracking-widest text-terracotta-deep uppercase">
                   {accentTags[idx] ?? point.number}
                 </span>
                 <span
-                  className={`size-2 rounded-full ${accentDots[idx] ?? "bg-terracotta"} opacity-85 group-hover:scale-125 transition-transform`}
+                  className={`size-2 rounded-full ${accentDots[idx] ?? "bg-terracotta"} opacity-85 ${styles.dot}`}
                   aria-hidden="true"
                 />
               </div>

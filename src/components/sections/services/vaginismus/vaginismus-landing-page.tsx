@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import styles from "./vaginismus-page.module.css";
+import { VaginismusPageMotion } from "./vaginismus-page-motion";
 import { VaginismusHero } from "./vaginismus-hero";
 import { VaginismusWhatIs } from "./vaginismus-what-is";
 import { VaginismusWho } from "./vaginismus-who";
@@ -21,6 +22,7 @@ export function VaginismusLandingPage() {
   return (
     <div
       className={styles.root}
+      data-vaginismus-page
       style={
         {
           "--vaginismus-rose-wash": "color-mix(in srgb, var(--color-terracotta) 14%, var(--color-paper))",
@@ -28,6 +30,7 @@ export function VaginismusLandingPage() {
         } as CSSProperties
       }
     >
+      <VaginismusPageMotion />
       <noscript>
         <style>{`.vaginismus-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

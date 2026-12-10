@@ -10,15 +10,9 @@ export const servicesImagery = {
   // for where it actually appears on this page, without a second copy of
   // the file itself.
   "pregnancy-antenatal-hero": {
-    src: "/images/services/heroservice.jpg",
-    alt: "A pregnant woman in a softly lit, warm interior.",
-    // Source photo is 1440x810 (16:9), subject seated at roughly the
-    // right two-thirds with a wide, genuinely empty wall on the left —
-    // already composed for this hero's own text-left/subject-right
-    // treatment. Focal point set to 74% 12% on desktop (and 74% 16% on tablet)
-    // so the subject's head and face clear the fixed header and remain completely
-    // visible, while keeping her dress and hands on bump in full frame.
-    focalPoint: { mobile: "74% 22%", tablet: "74% 16%", desktop: "74% 12%" },
+    src: "/images/doctors/dr-santoshi-web.jpg",
+    alt: "Dr. Santoshi Nandigam, obstetrician and founder of The Birthwave.",
+    objectPosition: "50% 46%",
   },
   "pregnancy-antenatal-checkins-scans": {
     src: "/images/services/service3.jpg",
@@ -58,7 +52,7 @@ export const servicesImagery = {
   // Real workshop and clinic photography for the Birth Preparation page.
   "birth-prep-landing-hero": {
     src: "/images/web-ready/exp04711.jpg",
-    alt: "Childbirth educator speaking with families during a prenatal workshop.",
+    alt: "Expectant parents attending a childbirth preparation workshop.",
     focalPoint: { mobile: "50% 35%", desktop: "50% 35%" },
   },
   "birth-prep-landing-consultation": {

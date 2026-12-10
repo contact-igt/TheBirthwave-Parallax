@@ -7,6 +7,185 @@
   background-size: cover;
 }
 
+.press {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid rgba(114, 76, 60, 0.2);
+}
+
+.pressHeading {
+  display: block;
+  margin-bottom: 1.75rem;
+}
+
+.pressHeading h3 {
+  margin-top: .55rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.3vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+}
+
+.pressHeading > p {
+  max-width: 42rem;
+  margin-top: .85rem;
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.pressGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pressCarousel { position: relative; margin: 0 -.5rem; }
+.pressCarousel :global(.slick-list) { padding: .25rem .5rem 1rem; }
+.pressCarousel :global(.slick-track) { display: flex; }
+.pressCarousel :global(.slick-slide) { height: auto; padding: 0 .5rem; }
+.pressCarousel :global(.slick-slide) > div { height: 100%; }
+.pressSlide { height: 100%; }
+.pressCarousel :global(.slick-dots) { position: static; display: flex !important; justify-content: center; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.pressCarousel :global(.slick-dots li) { width: auto; height: auto; margin: 0; }
+.pressCarousel :global(.slick-dots button) { width: .65rem; height: .65rem; padding: 0; border: 0; border-radius: 50%; background: rgba(133, 74, 53, .3); font-size: 0; cursor: pointer; }
+.pressCarousel :global(.slick-dots button::before) { display: none; }
+.pressCarousel :global(.slick-active button) { background: #854a35; }
+.pressControls { display: flex; justify-content: flex-end; gap: .5rem; margin: -3.5rem .5rem .75rem; }
+.pressControls button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(133, 74, 53, .25); border-radius: 50%; background: #fffaf7; color: #854a35; cursor: pointer; }
+.pressControls button:hover { background: #854a35; color: white; }
+.pressControls button:focus-visible, .pressCarousel :global(.slick-dots button:focus-visible) { outline: 2px solid #854a35; outline-offset: 3px; }
+.pressImage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin: .65rem .65rem 0; border-radius: .85rem; background: #ead8cd; }
+.pressImage img { object-fit: cover; }
+.pressBody { position: relative; display: flex; flex: 1; flex-direction: column; padding: 1.2rem; }
+
+.pressCard {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 31rem;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(137, 91, 69, .15);
+  border-radius: 1rem;
+  background: rgba(255, 250, 247, .86);
+  box-shadow: 0 .5rem 1.4rem rgba(94, 57, 43, .06);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.pressCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(137, 76, 49, .32);
+  box-shadow: 0 .9rem 1.8rem rgba(94, 57, 43, .11);
+}
+
+.pressMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding-right: 1.2rem;
+}
+
+.publication {
+  display: inline-flex;
+  min-height: 1.8rem;
+  align-items: center;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  background: #854a35;
+  color: white;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.category {
+  color: #70564a;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.pressNumber {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.1rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgba(133, 74, 53, .2);
+  border-radius: 50%;
+  background: #f6e9e0;
+  color: #854a35;
+  font-size: .76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pressCard h4 {
+  max-width: 26rem;
+  margin-top: 1.2rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.5vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+}
+
+.pressBody > p {
+  margin-top: .65rem;
+  color: var(--color-ink-soft);
+  font-size: .96rem;
+  line-height: 1.6;
+}
+
+.pressLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.15rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.pressLinks a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: .4rem;
+  color: #874a30;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.pressLinks a:hover { text-decoration: underline; }
+.pressLinks a:focus-visible { outline: 2px solid #874a30; outline-offset: 3px; border-radius: .2rem; }
+.pressPrimaryLink::after { position: absolute; inset: 0; content: ""; }
+.pressLinks a:not(.pressPrimaryLink) { position: relative; z-index: 1; }
+.pressCard:focus-within { outline: 2px solid #874a30; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .pressGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .pressHeading { margin-bottom: 1.25rem; }
+  .pressGrid { grid-template-columns: 1fr; gap: .75rem; }
+  .pressCard { min-height: 29rem; }
+  .pressControls { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressCard { transition: none; }
+  .pressCard:hover { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section { background-attachment: scroll; }
 }

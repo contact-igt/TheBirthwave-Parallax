@@ -99,7 +99,7 @@ export function PregnancyAntenatalAppointment() {
     <section
       id="appointment"
       aria-labelledby="appointment-heading"
-      data-service-enquiry className={`${conversion.enquiry} ${conversion.pregnancy} relative isolate overflow-hidden scroll-mt-[calc(var(--header-height)+1rem)] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 bg-[#FAF3EE]`}
+      data-service-enquiry className={`${conversion.enquiry} ${conversion.pregnancy} relative isolate overflow-hidden scroll-mt-[calc(var(--header-height)+1rem)] pt-32 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 bg-[#FAF3EE]`}
     >
       {/* Decorative organic background curves matching reference screenshot */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -175,13 +175,13 @@ export function PregnancyAntenatalAppointment() {
             {/* Main Heading */}
             <h2
               id="appointment-heading"
-              className="font-display !text-2xl sm:!text-3xl lg:!text-[36px] font-bold tracking-tight text-[#241A17] !leading-[1.14] mb-3.5 text-balance"
+              className="font-display !text-[clamp(1.875rem,8vw,2.25rem)] sm:!text-3xl lg:!text-[36px] font-bold tracking-tight text-[#241A17] !leading-[1.14] mb-3.5 text-balance"
             >
               Start your pregnancy care with a conversation.
             </h2>
 
             {/* Paragraphs */}
-            <div className="space-y-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[#5A4942] mb-5 max-w-xl">
+            <div className="space-y-3 text-sm sm:text-base leading-relaxed text-[#5A4942] mb-5 max-w-xl">
               <p>
                 Whether you&apos;re recently discovered you&apos;re pregnant,
                 have questions about your current pregnancy or are considering
@@ -203,10 +203,10 @@ export function PregnancyAntenatalAppointment() {
                     <div className="size-7.5 rounded-full bg-[#FFF0EB] border border-[#ECC7BC] text-[#C85D3F] flex items-center justify-center mb-2 shadow-2xs">
                       <Icon className="size-3.5" aria-hidden="true" />
                     </div>
-                    <p className="font-body text-xs sm:text-[12.5px] font-bold text-[#241A17] leading-snug mb-1">
+                    <p className="font-body text-sm sm:text-[15px] font-bold text-[#241A17] leading-snug mb-1">
                       {benefit.title}
                     </p>
-                    <p className="text-[11px] leading-relaxed text-[#75645D]">
+                    <p className="text-[13px] sm:text-sm leading-relaxed text-[#75645D]">
                       {benefit.description}
                     </p>
                   </div>
@@ -215,7 +215,7 @@ export function PregnancyAntenatalAppointment() {
             </div>
 
             {/* Privacy Reassurance Line */}
-            <div className="flex items-center gap-2.5 pt-2.5 border-t border-[#E8DDD5]/60 text-[11px] sm:text-xs text-[#75645D] max-w-xl">
+            <div className="flex items-center gap-2.5 pt-2.5 border-t border-[#E8DDD5]/60 text-xs sm:text-sm text-[#75645D] max-w-xl">
               <ShieldCheck
                 className="size-4 shrink-0 text-[#C85D3F]"
                 aria-hidden="true"
@@ -380,7 +380,7 @@ export function PregnancyAntenatalAppointment() {
                     <legend className="text-[10.5px] font-bold uppercase tracking-wider text-[#352B29]">
                       PREFERRED CONTACT METHOD
                     </legend>
-                    <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
                       {(["Phone Call", "WhatsApp", "Email"] as const).map(
                         (option) => {
                           const isSelected = method === option;
@@ -388,7 +388,7 @@ export function PregnancyAntenatalAppointment() {
                             <label
                               key={option}
                               className={cx(
-                                "flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 rounded-xl border text-xs font-medium cursor-pointer transition-all shadow-2xs select-none",
+                                "flex min-h-12 items-center justify-start sm:justify-center gap-2 py-2.5 px-3 sm:px-2 rounded-xl border text-sm sm:text-xs font-medium cursor-pointer transition-all shadow-2xs select-none",
                                 isSelected
                                   ? "border-[#E06D53] bg-[#FFF5F2] text-[#241A17] font-semibold ring-1 ring-[#E06D53]"
                                   : "border-[#E8DDD5] bg-[#FAF7F5] text-[#6E5D53] hover:bg-[#FFF8F6] hover:border-[#E06D53]/60",
@@ -455,7 +455,7 @@ export function PregnancyAntenatalAppointment() {
                   {/* Row 5: Submit Button */}
                   <button
                     type="submit" disabled={status === "submitting"} aria-busy={status === "submitting"}
-                    className="w-full rounded-xl bg-[#E06D53] hover:bg-[#CF5D43] text-white py-3.5 sm:py-4 px-6 font-bold text-xs sm:text-[13px] tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                    className="w-full rounded-xl bg-[#E06D53] hover:bg-[#CF5D43] text-white py-3.5 sm:py-4 px-4 sm:px-6 font-bold text-xs sm:text-[13px] tracking-[0.045em] uppercase leading-snug transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                   >
                     <span>REQUEST A PREGNANCY CONSULTATION</span>
                     <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />

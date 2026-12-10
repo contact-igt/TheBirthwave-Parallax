@@ -42,25 +42,25 @@ export function NewbornGrowth() {
           {newbornGrowth.groups.map(({ heading, topics }, index) => {
             const Icon = index === 0 ? Ruler : Footprints;
             return (
-              <div key={heading} className="grid min-w-0 grid-rows-[subgrid] row-span-2 gap-0 overflow-hidden rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper shadow-sm [--growth-card-tint:var(--color-paper-dim)] even:[--growth-card-tint:var(--newborn-sky-wash)]">
-                <h3 className="flex items-center gap-3 border-b border-[var(--color-border)] bg-[var(--growth-card-tint)] px-5 py-5 text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)]! leading-tight! text-ink sm:gap-4 sm:px-7">
-                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-terracotta-deep sm:size-12">
+              <div key={heading} data-service-motion-card className="group grid min-w-0 grid-rows-[subgrid] row-span-2 gap-0 overflow-hidden rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:!border-terracotta-deep hover:!bg-terracotta-deep hover:shadow-[0_16px_32px_-22px_rgba(140,90,74,0.42)] motion-reduce:transform-none motion-reduce:transition-none [--growth-card-tint:var(--color-paper-dim)] even:[--growth-card-tint:var(--newborn-sky-wash)]">
+                <h3 className="flex items-center gap-3 border-b border-[var(--color-border)] bg-[var(--growth-card-tint)] px-5 py-5 text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)]! leading-tight! text-ink transition-[background-color,color,border-color] duration-300 group-hover:border-paper/25 group-hover:!bg-transparent group-hover:!text-paper sm:gap-4 sm:px-7 motion-reduce:transition-none">
+                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-terracotta-deep transition-colors duration-300 group-hover:bg-paper group-hover:text-terracotta-deep sm:size-12 motion-reduce:transition-none">
                     <Icon className="size-6" strokeWidth={1.85} />
                   </span>
                   <span className="min-w-0 text-pretty">{heading}</span>
                 </h3>
-                <dl className="grid content-start divide-y divide-[var(--color-border)] px-5 py-1 sm:px-7">
+                <dl className="grid content-start divide-y divide-[var(--color-border)] px-5 py-1 transition-[color] duration-300 group-hover:divide-paper/20 sm:px-7 motion-reduce:transition-none">
                   {topics.map(({ title, body }) => {
                     const TopicIcon = topicIcons[title] ?? Icon;
                     return (
                       <div key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-4">
-                        <dt className="col-span-2 grid grid-cols-subgrid items-center text-[clamp(1.1875rem,1.08rem+0.4vw,1.375rem)] leading-tight font-semibold text-ink">
-                          <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-[var(--growth-card-tint)] text-terracotta-deep sm:size-10">
+                        <dt className="col-span-2 grid grid-cols-subgrid items-center text-[clamp(1.1875rem,1.08rem+0.4vw,1.375rem)] leading-tight font-semibold text-ink transition-colors duration-300 group-hover:!text-paper sm:size-10 motion-reduce:transition-none">
+                          <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-[var(--growth-card-tint)] text-terracotta-deep transition-colors duration-300 group-hover:bg-paper group-hover:text-terracotta-deep sm:size-10 motion-reduce:transition-none">
                             <TopicIcon className="size-5" strokeWidth={1.85} />
                           </span>
                           <span>{title}</span>
                         </dt>
-                        <dd className="col-start-2 text-[clamp(1.0625rem,1rem+0.23vw,1.1875rem)] leading-[1.6] text-ink-soft">{body}</dd>
+                        <dd className="col-start-2 text-[clamp(1.0625rem,1rem+0.23vw,1.1875rem)] leading-[1.6] text-ink-soft transition-colors duration-300 group-hover:!text-paper-dim motion-reduce:transition-none">{body}</dd>
                       </div>
                     );
                   })}

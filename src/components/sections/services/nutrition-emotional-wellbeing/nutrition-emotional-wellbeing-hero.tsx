@@ -16,7 +16,7 @@ export function NutritionHero() {
     >
       <div className="container-birthwave">
         <div className="grid items-center gap-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
-          <div className="max-w-xl">
+          <div className={`max-w-xl ${styles.heroCopy}`}>
             <p className="eyebrow">{nutritionHero.eyebrow}</p>
 
             <h1
@@ -56,7 +56,7 @@ export function NutritionHero() {
             </p>
           </div>
 
-          <div className="order-first w-full lg:order-none">
+          <div className={`order-first w-full lg:order-none ${styles.heroMedia}`}>
             <NutritionImage
               imageKey="hero"
               corner="none"

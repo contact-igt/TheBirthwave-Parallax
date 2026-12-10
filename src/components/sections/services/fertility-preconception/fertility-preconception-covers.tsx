@@ -7,12 +7,14 @@ import { fertilityImagery } from "@/content/pages/fertility-preconception";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 import { cx } from "@/lib/cx";
+import { CalendarDays, ClipboardList, HeartPulse } from "@/components/ui/lucide";
 import styles from "./fertility-preconception.module.css";
 
 /** Total image drift is 20px (±10) — inside the 12px-per-side overscan below. */
 const DRIFT_PX = 10;
 /** The photo only sticks when the card column is at least this much taller than it. */
 const MIN_STICKY_TRAVEL_PX = 120;
+const coverIcons = [ClipboardList, CalendarDays, HeartPulse];
 
 /**
  * Section 3 — What We Talk Through.
@@ -98,16 +100,24 @@ export function FertilityCovers() {
 
         <div className="lg:col-start-2 lg:row-start-2">
           <ul ref={listRef} className="flex flex-col gap-4">
-            {fertilityCovers.cards.map((card) => (
+            {fertilityCovers.cards.map((card, index) => {
+              const Icon = coverIcons[index] ?? ClipboardList;
+              return (
               <li key={card.title}>
                 <AnimatedContent distance={16} duration={0.5} ease="power2.out" threshold={0.08}>
-                  <article className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--fertility-tint)] p-6 sm:p-7">
-                    <h3 className={cx(styles.display, styles.h3)}>{card.title}</h3>
+                  <article className="group rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--fertility-tint)] p-6 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta/45 hover:bg-paper/90 hover:shadow-[0_14px_32px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
+                    <div className="flex items-center gap-4">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-full border border-terracotta/20 bg-paper/80 text-terracotta-deep transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-terracotta group-hover:text-[var(--color-on-brand)] motion-reduce:transform-none motion-reduce:transition-none">
+                        <Icon aria-hidden="true" className="size-5" />
+                      </span>
+                      <h3 className={cx(styles.display, styles.h3)}>{card.title}</h3>
+                    </div>
                     <p className="mt-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">{card.body}</p>
                   </article>
                 </AnimatedContent>
               </li>
-            ))}
+              );
+            })}
           </ul>
 
           <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm leading-relaxed text-ink-soft">

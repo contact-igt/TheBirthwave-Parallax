@@ -80,7 +80,7 @@ export function NutritionCovers() {
                 return (
                   <li
                     key={item.number}
-                    className="flex min-w-0 flex-col gap-4 rounded-3xl border border-[var(--color-border)] bg-white p-4 shadow-sm transition-colors duration-[var(--duration-fast)] hover:border-terracotta/65 lg:p-5"
+                    className={`group relative flex min-w-0 flex-col gap-4 overflow-hidden rounded-3xl border border-[var(--color-border)] bg-white p-4 shadow-sm transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[var(--ease-signature)] hover:-translate-y-1.5 hover:border-terracotta/65 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_4%,white)] hover:shadow-[0_22px_38px_-22px_rgba(74,45,36,0.42)] focus-within:-translate-y-1.5 focus-within:border-terracotta/65 focus-within:shadow-[0_22px_38px_-22px_rgba(74,45,36,0.32)] motion-reduce:transform-none motion-reduce:transition-none ${styles.coverCard} lg:p-5`}
                   >
                     <div className="relative flex justify-center">
                       <span
@@ -95,12 +95,12 @@ export function NutritionCovers() {
                         width={320}
                         height={320}
                         sizes="(min-width: 1024px) 128px, 112px"
-                        className="size-28 object-contain mix-blend-multiply lg:size-32"
+                        className={`size-28 object-contain mix-blend-multiply transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-110 lg:size-32 ${styles.coverArtwork}`}
                       />
                     </div>
 
                     <div className="min-w-0">
-                      <h4 className="font-display text-card-title leading-tight font-semibold text-ink">
+                      <h4 className="font-display text-[1.125rem] leading-tight font-semibold text-ink sm:text-card-title">
                         {item.title}
                       </h4>
                       <p className="mt-2 text-sm leading-[1.62] text-ink-soft sm:text-[0.9375rem]">

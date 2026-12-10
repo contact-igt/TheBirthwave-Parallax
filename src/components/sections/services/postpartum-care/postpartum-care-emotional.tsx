@@ -34,7 +34,7 @@ function EmotionalCard({
   action?: ReactNode;
 }) {
   return (
-    <article className="flex min-w-0 flex-col gap-4 rounded-3xl border border-terracotta/35 bg-white p-4 shadow-sm lg:p-5">
+    <article className={`${styles.emotionalCard} flex min-w-0 flex-col gap-4 rounded-3xl border border-terracotta/35 bg-white p-4 shadow-sm lg:p-5`}>
       <div className="relative flex justify-center">
         <span aria-hidden="true" className="absolute start-0 top-0 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold tabular-nums text-white">
           {number}

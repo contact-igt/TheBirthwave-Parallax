@@ -42,9 +42,10 @@ export function NormalBirthDeliveryPlan() {
           {details.map(({ title, body }, index) => {
             const Icon = detailIcons[index];
             return (
-              <li key={title} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-paper px-4 py-3 shadow-sm sm:px-5">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f6e0da] text-terracotta-deep sm:size-14">
-                  <Icon aria-hidden="true" className="size-6 sm:size-7" />
+              <li key={title} className="group relative isolate flex min-w-0 items-center gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-paper px-4 py-3 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-500 ease-[var(--ease-signature)] hover:-translate-y-1.5 hover:border-terracotta/70 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_5%,white)] hover:shadow-[0_20px_36px_-22px_rgba(74,45,36,0.36),0_6px_14px_-10px_rgba(140,90,74,0.24)] motion-reduce:transform-none motion-reduce:transition-none sm:px-5">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-3 start-0 w-1 origin-center scale-y-0 rounded-e-full bg-terracotta-deep transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-y-100 motion-reduce:transition-none" />
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f6e0da] text-terracotta-deep transition-[transform,background-color,color,box-shadow] duration-500 ease-[var(--ease-signature)] group-hover:scale-110 group-hover:bg-terracotta-deep group-hover:text-white group-hover:shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] motion-reduce:transition-none sm:size-14">
+                  <Icon aria-hidden="true" className="size-6 transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-110 motion-reduce:transition-none sm:size-7" />
                 </span>
                 <div className="min-w-0">
                   <h4 className="text-[clamp(1.125rem,1.03rem+0.35vw,1.375rem)]! font-semibold leading-tight text-ink">{title}</h4>

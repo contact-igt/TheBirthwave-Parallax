@@ -156,7 +156,7 @@ export function PregnancyAntenatalApproach() {
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-ink mb-3">{value.title}</h3>
+                  <h3 className="text-[clamp(1.75rem,1.2rem+1.25vw,2.5rem)] leading-[1.12] tracking-[-0.025em] font-semibold text-ink mb-4">{value.title}</h3>
                   <p className="text-sm sm:text-base leading-[var(--leading-relaxed)] text-ink-soft font-normal">
                     {value.body}
                   </p>

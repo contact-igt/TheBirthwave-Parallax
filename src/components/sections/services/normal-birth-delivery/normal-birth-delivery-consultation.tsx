@@ -16,6 +16,7 @@ export function NormalBirthConsultation() {
       intro={intro}
       steps={steps.map((step, index) => ({ ...step, icon: stepIcons[index] }))}
       decorateLastStep
+      cardClassName="bg-paper hover:bg-[linear-gradient(145deg,color-mix(in_srgb,var(--color-ink)_90%,var(--color-terracotta-deep)),color-mix(in_srgb,var(--color-ink)_97%,black))] focus-within:bg-[linear-gradient(145deg,color-mix(in_srgb,var(--color-ink)_90%,var(--color-terracotta-deep)),color-mix(in_srgb,var(--color-ink)_97%,black))] hover:text-paper focus-within:text-paper hover:shadow-[0_26px_44px_-22px_rgba(34,23,19,0.55),0_8px_20px_-14px_rgba(140,75,53,0.34)] focus-within:shadow-[0_26px_44px_-22px_rgba(34,23,19,0.48)] hover:border-terracotta/75 focus-within:border-terracotta/75 [&:hover_h3]:text-paper [&:focus-within_h3]:text-paper [&:hover_p]:text-paper/85 [&:focus-within_p]:text-paper/85 [&:hover_.sm\\:border-s]:border-paper/25 [&:focus-within_.sm\\:border-s]:border-paper/25"
     >
       <div className="mt-7 grid items-center gap-5 rounded-3xl bg-linear-to-r from-[#f8ddd5] to-[#f9e5df] p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-6">
         <span className="grid size-14 place-items-center rounded-full bg-paper/70 text-terracotta-deep sm:size-20">

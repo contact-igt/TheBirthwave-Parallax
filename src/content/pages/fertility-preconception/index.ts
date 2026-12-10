@@ -8,20 +8,18 @@
 // ─── IMAGERY ──────────────────────────────────────────────────────────────────
 
 /**
- * Both photographs are AI-generated illustrations (files in
- * public/images/generated) and are disclosed as such in a caption under each
- * frame. The clinician portrait is separate: it is read from the doctor
- * record in doctors-content.ts, never from this file. Replace `src` here when
- * approved clinic photography exists.
+ * The hero uses existing Birthwave clinic photography. The consultation
+ * illustration is separate; the clinician portrait is read from the doctor
+ * record in doctors-content.ts, never from this file.
  */
 export const fertilityImagery = {
   hero: {
     src: "/images/web-ready/planning2.jpg",
-    alt: "A woman and a man sit side by side at a wooden table, talking with a female clinician who holds a pen above an open notebook.",
+    alt: "A woman speaking with a clinician about health before pregnancy.",
     objectPosition: "50% 45%",
   },
   covers: {
-    src: "/images/clinic/explaining.webp",
+    src: "/images/web-ready/fertility2.jpg",
     alt: "A woman and a clinician in pink scrubs sit close together at a wooden table, writing in an open notebook.",
     objectPosition: "50% 40%",
   },

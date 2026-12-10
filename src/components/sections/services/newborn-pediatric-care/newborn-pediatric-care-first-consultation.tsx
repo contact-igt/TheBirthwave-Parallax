@@ -40,8 +40,8 @@ export function NewbornFirstConsultation() {
                   <span aria-hidden="true" className="relative mt-4 grid size-8 place-items-center rounded-full bg-terracotta-deep text-xs font-semibold text-paper sm:mt-3 sm:size-10 sm:text-sm">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="flex flex-col items-start gap-3 rounded-md border border-[var(--color-border)] bg-paper p-4 shadow-sm sm:flex-row sm:gap-4 sm:p-5">
-                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-paper-dim text-terracotta-deep sm:size-12">
+                  <div className="group flex flex-col items-start gap-3 rounded-md border border-[var(--color-border)] bg-paper p-4 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta/55 hover:bg-paper-dim hover:shadow-[0_14px_30px_-24px_rgba(140,90,74,0.28)] sm:flex-row sm:gap-4 sm:p-5 motion-reduce:transform-none motion-reduce:transition-none">
+                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-paper-dim text-terracotta-deep transition-[transform,background-color,color,box-shadow] duration-300 group-hover:scale-110 group-hover:bg-terracotta-deep group-hover:text-paper group-hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-terracotta)_18%,transparent)] sm:size-12 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
                       <Icon className="size-5 sm:size-6" strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0">

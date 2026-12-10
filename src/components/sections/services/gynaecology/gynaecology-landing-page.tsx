@@ -1,4 +1,5 @@
 import styles from "./gynaecology-page.module.css";
+import { GynaecologyPageMotion } from "./gynaecology-page-motion";
 import { GynaecologyHero } from "./gynaecology-hero";
 import { GynaecologyWho } from "./gynaecology-who";
 import { GynaecologyCovers } from "./gynaecology-covers";
@@ -16,7 +17,8 @@ import { GynaecologyEnquiry, GynaecologyMobileEnquiryBar } from "./gynaecology-e
  */
 export function GynaecologyLandingPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-gynaecology-page>
+      <GynaecologyPageMotion />
       <noscript>
         <style>{`.gynaecology-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

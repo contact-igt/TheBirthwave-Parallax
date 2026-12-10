@@ -13,6 +13,7 @@ import { gynaecologyCareAreas } from "@/content/pages/gynaecology";
 import { GynaecologyReveal } from "./gynaecology-reveal";
 import styles from "./gynaecology-page.module.css";
 import { GynaecologyCareCard } from "./gynaecology-care-card";
+import { GynaecologyCareCarousel } from "./gynaecology-care-carousel";
 
 const CARE_ICONS = {
   droplet: Droplet,
@@ -51,12 +52,10 @@ export function GynaecologyCovers() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {gynaecologyCareAreas.items.map((item) => {
+        <GynaecologyCareCarousel cards={gynaecologyCareAreas.items.map((item) => {
             const Icon = CARE_ICONS[item.icon];
             return <GynaecologyCareCard key={item.number} item={item} number={item.number} icon={<Icon className="size-4" strokeWidth={1.75} />} />;
-          })}
-        </div>
+          })} />
 
         <p className={`mt-6 max-w-2xl ${styles.guidanceNote}`}>
           <Info aria-hidden="true" />

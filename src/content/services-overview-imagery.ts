@@ -1,51 +1,51 @@
 export const servicesOverviewImagery = {
   hero: {
-    src: "/images/services/heroservice.jpg",
-    alt: "A mother cradles her sleeping newborn beside a softly lit window.",
+    src: "/images/clinic/consultation2.webp",
+    alt: "A Birthwave clinician speaking with a visitor in a private consultation room.",
   },
   careFinderYourHealth: {
-    src: "/images/services/health.jpg",
+    src: "/images/clinic/observation.webp",
     alt: "A woman discusses her health with a clinician in a calm consultation room.",
   },
   careFinderPregnancyBirth: {
-    src: "/images/services/service3.jpg",
-    alt: "A couple in a consultation discussing pregnancy and birth options.",
+    src: "/images/web-ready/delivery-31.jpg",
+    alt: "A Birthwave obstetrician in surgical scrubs preparing to support a patient in the hospital.",
   },
   careFinderAfterBirthBaby: {
-    src: "/images/services/service4.jpg",
-    alt: "A mother holds her newborn during a consultation.",
+    src: "/images/services/lactation-hospital-mother-newborn.jpg",
+    alt: "A mother holds her newborn while resting in a hospital room.",
   },
   careJourneyWomensHealth: {
-    src: "/images/services/health.jpg",
+    src: "/images/clinic/observation2.webp",
     alt: "A woman discusses her health and wellbeing with a clinician in a calm consultation room.",
   },
   careJourneyPlanningPregnancy: {
-    src: "/images/services/service7.jpg",
-    alt: "A couple talks with a clinician about planning a pregnancy.",
+    src: "/images/clinic/writing.webp",
+    alt: "A Birthwave clinician listens and takes notes during a private consultation.",
   },
   careJourneyPregnancyCare: {
-    src: "/images/services/service4.jpg",
-    alt: "A pregnant woman talks with a clinician during an antenatal consultation.",
+    src: "/images/web-ready/delivery-31.jpg",
+    alt: "An obstetrician prepares to support a patient in a hospital delivery room.",
   },
   careJourneyPreparingBirth: {
-    src: "/images/services/needscare.JPG",
-    alt: "An expectant couple practises calm breathing with a childbirth educator.",
+    src: "/images/clinic/birthwave-antenatal-movement-coaching.png",
+    alt: "Expectant mothers practise guided movement during an antenatal class.",
   },
   careJourneyBirthOptions: {
-    src: "/images/web-ready/service1.jpg",
-    alt: "An expectant couple discusses birth plans and options with a clinician.",
+    src: "/images/banner/image10.jpg.jpeg",
+    alt: "A maternity care team prepares to support a Caesarean birth in an operating room.",
   },
   careJourneyAfterBirth: {
-    src: "/images/services/afterbirth.jpg",
-    alt: "A mother holds her newborn during a feeding-support consultation.",
+    src: "/images/services/lactation-hospital-mother-newborn.jpg",
+    alt: "A mother holds her newborn while recovering in a hospital room.",
   },
   careJourneyBabyCare: {
-    src: "/images/services/planning2.jpg",
-    alt: "Parents hold their newborn during a conversation with a paediatric clinician.",
+    src: "/images/banner/image1.jpg.jpeg",
+    alt: "A newborn's feet are gently held in a clinician's hands.",
   },
   birthApproach: {
-    src: "/images/services/service2.jpg",
-    alt: "An expectant couple discusses birth preferences and options with a clinician.",
+    src: "/images/banner/image3.jpg.jpeg",
+    alt: "A patient and clinician hold hands in a reassuring moment of care.",
   },
 } as const;
 

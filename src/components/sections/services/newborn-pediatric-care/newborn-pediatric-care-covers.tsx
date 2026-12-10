@@ -24,16 +24,16 @@ export function NewbornCovers() {
 
         <ol role="list" className="mt-9 grid list-none gap-4 md:grid-cols-2 lg:mt-12 lg:gap-5">
           {newbornCovers.areas.map((area, index) => (
-            <li key={area.title} className="min-w-0 rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper p-5 shadow-sm sm:p-6 lg:p-7">
-              <div className="flex items-start gap-3 border-b border-[var(--color-border)] pb-3 sm:items-center">
-                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-paper-dim font-body text-sm font-semibold tabular-nums text-terracotta-deep">
+            <li key={area.title} data-service-motion-card className="group min-w-0 rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper p-5 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:!border-terracotta-deep hover:!bg-terracotta-deep hover:shadow-[0_16px_32px_-22px_rgba(140,90,74,0.42)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 lg:p-7">
+                <div className="flex items-start gap-3 border-b border-[var(--color-border)] pb-3 transition-colors duration-300 group-hover:border-paper/25 sm:items-center motion-reduce:transition-none">
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-paper-dim font-body text-sm font-semibold tabular-nums text-terracotta-deep transition-colors duration-300 group-hover:bg-paper group-hover:text-terracotta-deep motion-reduce:transition-none">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="min-w-0 text-[clamp(1.125rem,1rem+0.45vw,1.5rem)]! leading-tight! font-semibold text-ink">
+                <h3 className="min-w-0 text-[clamp(1.125rem,1rem+0.45vw,1.5rem)]! leading-tight! font-semibold text-ink transition-colors duration-300 group-hover:!text-paper motion-reduce:transition-none">
                   {area.title}
                 </h3>
               </div>
-              <div className="mt-3 max-w-[60ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
+              <div className="mt-3 max-w-[60ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-paper-dim motion-reduce:transition-none">
                 {area.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </li>

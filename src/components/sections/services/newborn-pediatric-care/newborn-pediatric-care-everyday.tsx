@@ -59,9 +59,9 @@ export function NewbornEverydayCare() {
           {care.topics.map(({ title, paragraphs }, index) => {
             const Icon = topicIcons[index] ?? Baby;
             return (
-              <article key={title} className="min-w-0 overflow-hidden rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper shadow-sm [--everyday-card-tint:var(--color-paper-dim)] even:[--everyday-card-tint:var(--newborn-sky-wash)]">
-                <h3 className="flex min-h-20 items-center gap-3 border-b border-[var(--color-border)] bg-[var(--everyday-card-tint)] px-5 py-4 text-[clamp(1.1875rem,1.05rem+0.4vw,1.5rem)]! leading-tight! text-ink">
-                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-terracotta-deep">
+              <article key={title} className="group min-w-0 overflow-hidden rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:!border-terracotta/70 hover:!bg-[color-mix(in_srgb,var(--color-paper-dim)_72%,var(--color-paper))] hover:shadow-[0_18px_34px_-22px_rgba(140,90,74,0.3)] motion-reduce:transform-none motion-reduce:transition-none [--everyday-card-tint:var(--color-paper-dim)] even:[--everyday-card-tint:var(--newborn-sky-wash)]">
+                <h3 className="flex min-h-20 items-center gap-3 border-b border-[var(--color-border)] bg-[var(--everyday-card-tint)] px-5 py-4 text-[clamp(1.1875rem,1.05rem+0.4vw,1.5rem)]! leading-tight! text-ink transition-[background-color,border-color] duration-300 group-hover:border-terracotta/25 group-hover:bg-paper-dim motion-reduce:transition-none">
+                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-terracotta-deep transition-[transform,box-shadow] duration-300 group-hover:scale-110 group-hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-terracotta)_16%,transparent)] motion-reduce:transition-none motion-reduce:group-hover:transform-none">
                     <Icon className="size-6" strokeWidth={1.75} />
                   </span>
                   <span className="min-w-0 text-pretty">{title}</span>

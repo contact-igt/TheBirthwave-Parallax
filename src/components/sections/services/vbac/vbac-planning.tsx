@@ -1,12 +1,14 @@
 import { vbacAssessmentFactors, vbacPlanningLabour } from "@/content/pages/vbac";
 import { VbacImage } from "./vbac-image";
 import { VbacReveal } from "./vbac-reveal";
+import { Baby, ClipboardList, MessageCircle, Sprout, RefreshCw } from "@/components/ui/lucide";
 
 /**
  * Section 05 — WHAT MAY INFLUENCE THE DISCUSSION? / TOPICS COVERED:
  * Cleaner editorial strip with 5 numbered items, thin separators, and strong numbering.
  */
 export function VbacAssessmentFactors() {
+  const factorIcons = [Baby, ClipboardList, MessageCircle, Sprout, RefreshCw];
   return (
     <section id="vbac-assessment" aria-labelledby="vbac-assessment-heading" className="relative isolate overflow-hidden bg-paper section-pad border-t border-[var(--color-border)]">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[url('/images/services/birth-prep-topics-background-v1.png')] bg-cover bg-center" />
@@ -21,29 +23,22 @@ export function VbacAssessmentFactors() {
           </p>
         </div>
 
-        {/* 5-item horizontal editorial strip on desktop, clean list on mobile */}
-        <div className="mt-10 overflow-hidden rounded-sm border border-[var(--color-border)] bg-paper shadow-2xs">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
-            {vbacAssessmentFactors.factors.map((factor, idx) => (
-              <div
-                key={factor.title}
-                className="p-6 lg:p-5 xl:p-6 flex flex-col justify-between hover:bg-paper-dim/40 transition-colors"
-              >
-                <div>
-                  <span className="font-body text-xs font-semibold tracking-wider text-terracotta-deep uppercase">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="mt-2 text-base font-semibold text-ink">{factor.title}</h3>
-                  <p className="mt-2 text-xs lg:text-sm leading-[var(--leading-relaxed)] text-ink-soft">
-                    {factor.body}
-                  </p>
+        <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-6 lg:gap-x-5">
+          {vbacAssessmentFactors.factors.map((factor, idx) => {
+            const Icon = factorIcons[idx];
+            const placement = idx === 3 ? "lg:col-span-2 lg:col-start-2" : idx === 4 ? "lg:col-span-2 lg:col-start-4" : "lg:col-span-2";
+            return (
+              <article key={factor.title} className={`group relative flex min-h-72 flex-col items-center rounded-[1.75rem] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,var(--color-border))] bg-white/90 px-6 pb-7 pt-16 text-center shadow-[0_18px_44px_-34px_rgba(65,40,30,0.42)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:border-terracotta-deep hover:bg-ink hover:shadow-[0_28px_54px_-34px_rgba(36,26,23,0.5)] motion-reduce:transform-none motion-reduce:transition-none ${placement}`}>
+                <div className="vbac-assessment-icon absolute -top-10 left-1/2 grid size-[5.25rem] -translate-x-1/2 place-items-center rounded-full border-[6px] border-white bg-[linear-gradient(145deg,color-mix(in_srgb,var(--color-paper)_82%,white),color-mix(in_srgb,var(--color-terracotta)_16%,white))] text-terracotta-deep shadow-[0_12px_28px_-14px_rgba(65,40,30,0.46)] transition-colors duration-300" aria-hidden="true">
+                  <Icon className="vbac-assessment-icon-svg" size={32} strokeWidth={1.8} />
                 </div>
-                <div className="mt-6 pt-3 border-t border-[var(--color-border)]/60 text-[0.6875rem] font-medium tracking-wide text-ink-soft uppercase">
-                  Assessment Focus
-                </div>
-              </div>
-            ))}
-          </div>
+                <span className="absolute right-[calc(50%-3.75rem)] top-[-2.5rem] grid size-8 place-items-center rounded-full border-2 border-white bg-terracotta-deep font-body text-xs font-semibold tabular-nums text-paper shadow-sm" aria-hidden="true">0{idx + 1}</span>
+                <h3 style={{ fontSize: "1.125rem" }} className="font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] motion-reduce:transition-none">{factor.title}</h3>
+                <span className="my-4 h-1 w-12 rounded-full bg-terracotta-deep/80 transition-[width] duration-300 group-hover:w-20 motion-reduce:transition-none" aria-hidden="true" />
+                <p className="text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{factor.body}</p>
+              </article>
+            );
+          })}
         </div>
       </VbacReveal>
     </section>

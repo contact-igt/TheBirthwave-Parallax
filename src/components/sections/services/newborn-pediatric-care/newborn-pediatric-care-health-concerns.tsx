@@ -27,17 +27,17 @@ export function ChildhoodHealthConcerns() {
 
         <ChildhoodHealthCarousel titles={childhoodHealthConcerns.topics.map((topic) => topic.title)}>
           {childhoodHealthConcerns.topics.map((topic, index) => (
-            <article key={topic.title} className="min-w-0 overflow-hidden rounded-md border border-[var(--color-border)] bg-paper shadow-sm">
+            <article key={topic.title} className="group min-w-0 overflow-hidden rounded-md border border-[var(--color-border)] bg-paper shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta/55 hover:bg-paper-dim hover:shadow-[0_14px_30px_-24px_rgba(140,90,74,0.28)] motion-reduce:transform-none motion-reduce:transition-none">
               <div className="relative aspect-[2/1] border-b border-[var(--color-border)] bg-paper-dim">
                 <Image
                   src={`/images/services/childhood-concern-${index + 1}.webp`}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 30vw, 92vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
                 />
               </div>
-              <div className="p-5 sm:p-6">
+              <div className="p-5 transition-colors duration-300 group-hover:bg-paper-dim sm:p-6 motion-reduce:transition-none">
                 <h3 className="text-[clamp(1.25rem,1.1rem+0.45vw,1.625rem)]! leading-tight! font-semibold text-ink">{topic.title}</h3>
                 <div className="mt-3 max-w-[60ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
                   {topic.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

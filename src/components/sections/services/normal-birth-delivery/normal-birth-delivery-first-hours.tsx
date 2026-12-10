@@ -33,14 +33,15 @@ export function NormalBirthFirstHours() {
           {topics.map(({ title, paragraphs: body }, index) => {
             const { image, icon: Icon } = artwork[index];
             return (
-              <article key={title} className="flex min-w-0 flex-col rounded-[1.75rem] border border-terracotta/20 bg-paper p-1.5 shadow-sm md:grid md:grid-cols-[minmax(0,33%)_minmax(0,1fr)]">
+              <article key={title} className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-terracotta/20 bg-paper p-1.5 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-500 ease-[var(--ease-signature)] hover:-translate-y-2 hover:border-terracotta/60 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_4%,white)] hover:shadow-[0_26px_44px_-22px_rgba(74,45,36,0.38),0_8px_18px_-12px_rgba(140,90,74,0.24)] motion-reduce:transform-none motion-reduce:transition-none md:grid md:grid-cols-[minmax(0,33%)_minmax(0,1fr)]">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-0 z-10 h-px bg-linear-to-r from-transparent via-terracotta/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                 <div className="relative min-h-32 overflow-hidden rounded-t-[1.45rem] rounded-b-lg max-md:aspect-[16/10] md:rounded-s-[1.45rem] md:rounded-e-lg">
-                  <Image src={`/images/services/normal-birth-first-hours-${image}.webp`} alt="" fill sizes="(min-width: 768px) 16vw, 92vw" className="object-cover" />
+                  <Image src={`/images/services/normal-birth-first-hours-${image}.webp`} alt="" fill sizes="(min-width: 768px) 16vw, 92vw" className="object-cover transition-transform duration-700 ease-[var(--ease-signature)] group-hover:scale-105 motion-reduce:transition-none" />
                 </div>
                 <div className="min-w-0 p-3 sm:p-4">
                   <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f8dcd3] text-terracotta-deep sm:size-12">
-                      <Icon aria-hidden="true" className="size-6" />
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f8dcd3] text-terracotta-deep transition-[transform,background-color,color,box-shadow] duration-500 ease-[var(--ease-signature)] group-hover:scale-110 group-hover:bg-terracotta-deep group-hover:text-white group-hover:shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] motion-reduce:transition-none sm:size-12">
+                      <Icon aria-hidden="true" className="size-6 transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-110 motion-reduce:transition-none" />
                     </span>
                     <h3 className="min-w-0 flex-1 text-[clamp(1.125rem,1rem+0.45vw,1.45rem)]! font-semibold leading-tight text-ink">{title}</h3>
                   </div>

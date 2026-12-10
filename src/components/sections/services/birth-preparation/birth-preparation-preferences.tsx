@@ -32,7 +32,7 @@ export function BirthPrepPreferences() {
           {preferencePrompts.map(({ title, body, icon: Icon, tint }) => (
             <div key={title} className="grid min-h-28 grid-cols-[4.25rem_1fr_2.5rem] items-center gap-4 rounded-[1.6rem] border border-[#e8cfc4]/75 bg-[#fffaf5]/70 px-4 py-4 shadow-[0_14px_30px_-24px_rgba(111,72,54,0.28)] backdrop-blur-md sm:px-5">
               <span aria-hidden="true" className={`flex size-16 items-center justify-center rounded-full ${tint}`}><Icon className="size-8" strokeWidth={1.55} /></span>
-              <div><h3 className="font-display text-xl font-semibold tracking-[var(--tracking-tight)] text-ink">{title}</h3><p className="mt-1 text-sm leading-snug text-ink-soft sm:text-base">{body}</p></div>
+              <div><h3 className="font-display text-lg font-semibold tracking-[var(--tracking-tight)] text-ink sm:text-xl">{title}</h3><p className="mt-1 text-sm leading-snug text-ink-soft sm:text-base">{body}</p></div>
               <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full border border-[#efd8cf] text-terracotta-deep"><ArrowRight className="size-4" strokeWidth={1.8} /></span>
             </div>
           ))}

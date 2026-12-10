@@ -63,8 +63,8 @@ export const postpartumImagery = {
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
   },
   closing: {
-    src: "/images/clinic/observation.webp",
-    alt: "A Birthwave clinician listening to a visitor during a consultation.",
+    src: "/images/web-ready/contactus.jpg",
+    alt: "The Birthwave clinic lounge with curved seating and warm lighting.",
     placeholderLabel: "Postpartum care — placeholder",
     gradient:
       "linear-gradient(135deg, color-mix(in srgb, var(--color-terracotta) 26%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 16%, var(--color-paper-dim)))",

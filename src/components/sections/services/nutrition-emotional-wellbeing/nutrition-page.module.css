@@ -10,6 +10,16 @@
   --nutr-shadow: 0 14px 32px -24px rgba(36, 26, 23, 0.2);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy > * { animation: nutritionHeroCopyIn 720ms both cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .heroCopy > :nth-child(2) { animation-delay: 90ms; }
+  .heroCopy > :nth-child(3) { animation-delay: 170ms; }
+  .heroCopy > :nth-child(n+4) { animation-delay: 240ms; }
+  .heroMedia { animation: nutritionHeroImageIn 950ms 130ms both cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+@keyframes nutritionHeroCopyIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nutritionHeroImageIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
 .sectionCompact {
   padding-block: clamp(2.75rem, 2.2rem + 2.6vw, 4.5rem);
 }
@@ -24,6 +34,47 @@
     url('/images/services/nutrition-wellbeing-intro-background.webp');
   background-position: right center;
   background-size: cover;
+}
+
+.questionRow {
+  border-radius: 0.75rem;
+  transition: background-color 220ms ease;
+}
+
+.questionRow:hover {
+  background-color: color-mix(in srgb, var(--color-terracotta) 5%, transparent);
+}
+
+.questionIcon {
+  display: inline-flex;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: 0 0 2.125rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.05rem;
+  border: 1px solid color-mix(in srgb, var(--color-terracotta) 35%, white);
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-terracotta) 18%, white),
+    color-mix(in srgb, var(--color-coral) 12%, var(--color-paper))
+  );
+  color: var(--color-terracotta-deep);
+  box-shadow: 0 2px 6px rgb(70 45 37 / 8%), inset 0 1px 0 rgb(255 255 255 / 75%);
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.questionRow:hover .questionIcon {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-terracotta) 12%, transparent), 0 4px 10px rgb(70 45 37 / 12%);
+  transform: translateY(-1px) scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questionRow,
+  .questionIcon {
+    transition-duration: 0.01ms;
+  }
 }
 
 @media (width < 1024px) {
@@ -241,15 +292,70 @@
   border: 1px solid var(--nutr-border);
   background-color: var(--nutr-surface);
   padding: 1.25rem;
+  box-shadow: 0 1px 2px rgb(36 26 23 / 3%);
   transition:
-    border-color var(--duration-fast) var(--ease-signature),
-    box-shadow var(--duration-fast) var(--ease-signature),
-    transform var(--duration-fast) var(--ease-signature);
+    box-shadow 220ms var(--ease-signature),
+    transform 220ms var(--ease-signature);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .careCard:hover {
+    box-shadow: 0 12px 24px -20px rgb(36 26 23 / 24%), 0 3px 8px -6px rgb(36 26 23 / 12%);
+    transform: translateY(-3px);
+  }
+}
+
+.careCard:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--color-terracotta) 55%, white);
+  outline-offset: 3px;
 }
 
 .careCardTitle {
   font-size: var(--text-card-title);
   line-height: var(--leading-snug);
+}
+
+.coordinationCard {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.78fr) minmax(0, 2fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.coordinationTitle {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.coordinationGrid {
+  margin-top: 0;
+  align-self: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.coordinationItem {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--color-terracotta) 44%, var(--color-border));
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  .coordinationCard {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .coordinationTitle {
+    max-width: none;
+  }
+
+  .coordinationGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
 }
 
 .stagesSection {
@@ -278,6 +384,24 @@
   border-radius: 1rem;
   background: var(--nutr-surface);
   padding: clamp(1rem, 0.7rem + 0.8vw, 1.5rem);
+  box-shadow: 0 1px 2px rgb(36 26 23 / 3%);
+  transition:
+    border-color 220ms var(--ease-signature),
+    box-shadow 260ms var(--ease-signature),
+    transform 260ms var(--ease-signature);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stageCard:hover {
+    border-color: color-mix(in srgb, var(--color-terracotta) 58%, var(--nutr-border));
+    box-shadow: 0 18px 32px -24px rgb(74 45 36 / 38%), 0 5px 12px -9px rgb(74 45 36 / 20%);
+    transform: translateY(-5px);
+  }
+}
+
+.stageCard:focus-within {
+  border-color: color-mix(in srgb, var(--color-terracotta) 58%, var(--nutr-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-terracotta) 15%, transparent), 0 12px 24px -20px rgb(74 45 36 / 30%);
 }
 
 .stageLabel {
@@ -295,6 +419,26 @@
   height: 0.5rem;
   border-radius: 50%;
   background: var(--color-terracotta-deep);
+  transition: transform 220ms var(--ease-signature), box-shadow 220ms var(--ease-signature);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stageCard:hover .stageLabel::before {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-terracotta) 12%, transparent);
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageCard,
+  .stageLabel::before {
+    transition: none;
+  }
+
+  .stageCard:hover,
+  .stageCard:focus-within {
+    transform: none;
+  }
 }
 
 .stageTitle {
@@ -327,6 +471,65 @@
   transform: translateY(-2px);
 }
 
+.coverCard {
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--color-terracotta) 18%, var(--color-border));
+  border-top: 3px solid transparent;
+  transition:
+    border-color 220ms var(--ease-signature),
+    border-top-color 220ms var(--ease-signature),
+    box-shadow 260ms var(--ease-signature),
+    transform 260ms var(--ease-signature),
+    background-color 220ms var(--ease-signature);
+}
+
+.coverCard:hover,
+.coverCard:focus-within {
+  border-color: color-mix(in srgb, var(--color-terracotta-deep) 46%, white);
+  border-top-color: var(--color-terracotta-deep);
+  background-color: color-mix(in srgb, var(--color-terracotta) 3%, white);
+  box-shadow: 0 18px 32px -24px color-mix(in srgb, var(--color-terracotta-deep) 38%, transparent);
+  transform: translateY(-3px);
+}
+
+/* Retain the rounded top border accent on touch screens where hover is unavailable. */
+@media (hover: none) {
+  .coverCard {
+    border-top-color: color-mix(in srgb, var(--color-terracotta) 58%, white);
+  }
+}
+
+.coverCard::before { content: none; }
+
+.coverArtwork {
+  transform-origin: 50% 58%;
+  filter: drop-shadow(0 8px 8px rgb(74 45 36 / 7%));
+  transition: transform 420ms var(--ease-signature), filter 300ms ease;
+}
+
+.coverCard:hover .coverArtwork,
+.coverCard:focus-within .coverArtwork {
+  filter: drop-shadow(0 13px 11px rgb(74 45 36 / 14%));
+  transform: translateY(-3px) scale(1.09) rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverCard,
+  .coverArtwork {
+    transition: none;
+  }
+
+  .coverCard:hover,
+  .coverCard:focus-within {
+    transform: none;
+  }
+
+  .coverCard:hover .coverArtwork,
+  .coverCard:focus-within .coverArtwork {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .careCard,
   .primaryBtn,
@@ -339,5 +542,64 @@
 }
 
 .emotionalCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: color-mix(in srgb, var(--color-terracotta) 26%, var(--color-paper));
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    background-color var(--duration-fast) var(--ease-signature),
+    box-shadow var(--duration-fast) var(--ease-signature),
+    transform var(--duration-fast) var(--ease-signature);
+}
+
+.emotionalCard::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.72), transparent 65%);
+  content: "";
+  opacity: 0;
+  transition: opacity 280ms var(--ease-signature);
+  pointer-events: none;
+}
+
+.emotionalCard > * {
+  transition: transform 280ms var(--ease-signature);
+}
+
+.emotionalCard:hover {
+  border-color: color-mix(in srgb, var(--color-terracotta-deep) 72%, white);
+  background-color: color-mix(in srgb, var(--color-terracotta) 20%, white);
+  box-shadow: 0 20px 38px -22px rgba(74, 45, 36, 0.38), 0 4px 12px -8px rgba(74, 45, 36, 0.22);
+  transform: translateY(-6px) scale(1.012);
+}
+
+.emotionalCard:hover::before {
+  opacity: 1;
+}
+
+.emotionalCard:hover > * {
+  transform: translateY(-2px);
+}
+
+.emotionalCard:hover > span {
+  box-shadow: 0 5px 14px -5px rgba(74, 45, 36, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emotionalCard {
+    transition: none;
+  }
+
+  .emotionalCard::before,
+  .emotionalCard > * {
+    transition: none;
+  }
+
+  .emotionalCard:hover,
+  .emotionalCard:hover > * {
+    transform: none;
+  }
 }

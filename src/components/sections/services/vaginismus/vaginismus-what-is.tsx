@@ -14,6 +14,12 @@ export function VaginismusWhatIs() {
       id="vaginismus-what-is"
       aria-labelledby="vaginismus-what-is-heading"
       className="relative isolate scroll-mt-[var(--header-height)] bg-paper section-pad"
+      style={{
+        backgroundImage: "url('/images/vaginismus-information-background-v1.png')",
+        backgroundPosition: "center",
+        backgroundSize: "100% 100%",
+        backgroundRepeat: "no-repeat",
+      }}
     >
       <VaginismusReveal className="container-birthwave max-w-4xl">
         <p className="eyebrow">{vaginismusWhatIs.eyebrow}</p>
@@ -31,7 +37,7 @@ export function VaginismusWhatIs() {
         {/* International medical sources & treatment evidence grid */}
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {/* International sources */}
-          <div className="rounded-xs border border-[var(--color-border)] bg-[var(--vaginismus-rose-wash)] p-7">
+          <div data-vaginismus-motion-card className={`${styles.hoverCard} rounded-xs border border-[var(--color-border)] bg-[var(--vaginismus-rose-wash)] p-7`}>
             <h3 className={styles.evidenceCardHeading}>
               {vaginismusWhatIs.internationalSources.heading}
             </h3>
@@ -50,7 +56,7 @@ export function VaginismusWhatIs() {
           </div>
 
           {/* Treatment evidence */}
-          <div className="rounded-xs border border-[var(--color-border)] bg-[var(--vaginismus-sky-wash)] p-7">
+          <div data-vaginismus-motion-card className={`${styles.hoverCard} rounded-xs border border-[var(--color-border)] bg-[var(--vaginismus-sky-wash)] p-7`}>
             <h3 className={styles.evidenceCardHeading}>
               {vaginismusWhatIs.evidence.heading}
             </h3>
@@ -67,7 +73,7 @@ export function VaginismusWhatIs() {
 
         {/* You may experience symptoms list */}
         <div className={styles.symptomLayout}>
-        <div className={styles.symptomPanel}>
+        <div className={`${styles.symptomPanel} ${styles.hoverCard}`} data-vaginismus-motion-card>
           <p className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink uppercase">
             {vaginismusWhatIs.subhead}
           </p>
@@ -86,13 +92,13 @@ export function VaginismusWhatIs() {
 
         {/* Reassurance note */}
         <div className={styles.symptomSidebar}>
-        <p className={styles.symptomReassurance}>
+          <p className={`${styles.symptomReassurance} ${styles.hoverCard}`}>
           <HeartHandshake aria-hidden="true" className="mb-3 size-6 text-terracotta-deep" />
           {vaginismusWhatIs.closing}
         </p>
 
         {/* Medical references */}
-        <div className={styles.symptomReferences}>
+        <div className={`${styles.symptomReferences} ${styles.hoverCard}`}>
           <p className={styles.referenceHeading}>
             <BookOpen aria-hidden="true" className="size-5" />
             {vaginismusWhatIs.references.heading}

@@ -34,9 +34,9 @@ export function NewbornHealthChecks() {
             {checks.topics.map(({ title, body }, index) => {
               const Icon = topicIcons[index] ?? ClipboardList;
               return (
-                <div key={title} className="min-w-0 overflow-hidden rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper shadow-sm [--check-card-tint:var(--color-paper-dim)] even:[--check-card-tint:var(--newborn-sky-wash)]">
-                  <dt className="flex items-center gap-3.5 border-b border-[var(--color-border)] bg-[var(--check-card-tint)] px-5 py-4 font-display text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-tight font-semibold text-ink sm:px-6">
-                    <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--color-border)] bg-paper text-terracotta-deep">
+                <div key={title} data-service-motion-card className="group min-w-0 overflow-hidden rounded-tr-[2rem] rounded-tl-md rounded-br-md rounded-bl-md border border-[var(--color-border)] bg-paper shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:!border-terracotta/55 hover:!bg-[color-mix(in_srgb,var(--color-paper-dim)_62%,var(--color-paper))] hover:shadow-[0_14px_30px_-24px_rgba(140,90,74,0.28)] motion-reduce:transform-none motion-reduce:transition-none [--check-card-tint:var(--color-paper-dim)] even:[--check-card-tint:var(--newborn-sky-wash)]">
+                  <dt className="flex items-center gap-3.5 border-b border-[var(--color-border)] bg-[var(--check-card-tint)] px-5 py-4 font-display text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-tight font-semibold text-ink transition-colors duration-300 group-hover:border-terracotta/20 sm:px-6 motion-reduce:transition-none">
+                    <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--color-border)] bg-paper text-terracotta-deep transition-[background-color,color] duration-300 group-hover:bg-white group-hover:text-terracotta-deep motion-reduce:transition-none">
                       <Icon className="size-5" strokeWidth={1.75} />
                     </span>
                     {title}

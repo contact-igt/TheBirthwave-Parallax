@@ -47,7 +47,7 @@ export function PostpartumTimeline() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {postpartumTimeline.phases.map((phase) => (
-            <article key={phase.number} className="flex min-w-0 flex-col gap-4 rounded-3xl border border-terracotta/35 bg-white p-4 shadow-sm lg:p-5">
+            <article key={phase.number} className={`${styles.timelineCard} flex min-w-0 flex-col gap-4 rounded-3xl border border-terracotta/35 bg-white p-4 shadow-sm lg:p-5`}>
               <div className="relative flex justify-center">
                 <span aria-hidden="true" className="absolute start-0 top-0 grid size-9 place-items-center rounded-full bg-terracotta-deep text-sm font-semibold tabular-nums text-white">
                   {phase.number}

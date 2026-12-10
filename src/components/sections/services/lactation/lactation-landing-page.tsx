@@ -1,4 +1,5 @@
 import styles from "./lactation-page.module.css";
+import { ServicePageMotion } from "../service-page-motion";
 import { LactationHero } from "./lactation-hero";
 import { LactationIntro } from "./lactation-intro";
 import { LactationCovers } from "./lactation-covers";
@@ -18,7 +19,8 @@ import { LactationEnquiry, LactationMobileEnquiryBar } from "./lactation-enquiry
  */
 export function LactationLandingPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-service-motion="lactation">
+      <ServicePageMotion page="lactation" hero="lactation-hero" />
       <noscript>
         <style>{`.lactation-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

@@ -1,4 +1,8 @@
+"use client";
+
 import Image, { type StaticImageData } from "next/image";
+import { useEffect, useRef } from "react";
+import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 import { MapPin } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -58,14 +62,33 @@ export function CareServiceHero({
   disclosure,
   location,
 }: CareServiceHeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const headingId = id ? `${id}-heading` : "care-service-hero-heading";
   const paragraphs = typeof body === "string" ? [body] : (body ?? []);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    ensureScrollTriggerRegistered();
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const copy = section.querySelector<HTMLElement>("[data-hero-copy]");
+      const imageFrame = section.querySelector<HTMLElement>("[data-hero-image]");
+      if (!copy || !imageFrame) return;
+      const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+      timeline
+        .fromTo(copy.children, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1 })
+        .fromTo(imageFrame, { clipPath: "inset(8% 5% 0 5% round 2rem)", autoAlpha: 0.7 }, { clipPath: "inset(0% 0% 0 0% round 2rem)", autoAlpha: 1, duration: 1 }, "<0.12");
+      return () => { timeline.kill(); gsap.set([copy.children, imageFrame], { clearProps: "all" }); };
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id={id} aria-labelledby={headingId} className="relative isolate bg-paper">
+    <section ref={sectionRef} id={id} aria-labelledby={headingId} className="relative isolate bg-paper">
       <div className="container-birthwave pt-[calc(var(--header-height)+2rem)] pb-14 lg:pt-[calc(var(--header-height)+2.5rem)] lg:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div className="max-w-xl">
+          <div className="max-w-xl" data-hero-copy>
             <p className="eyebrow">{eyebrow}</p>
             <h1 id={headingId} className={`${styles.display} ${styles.h1} mt-5`}>
               {typeof heading === "string" ? heading : (
@@ -112,7 +135,7 @@ export function CareServiceHero({
           </div>
 
           <figure className={image ? "order-first w-full lg:order-none" : "w-full"}>
-            <div className={`relative overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim ${image?.frameSizeClassName ?? "aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]"}`}>
+            <div data-hero-image className={`relative overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim ${image?.frameSizeClassName ?? "aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]"}`}>
               {image ? (
                 <Image
                   src={image.src}

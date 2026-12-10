@@ -11,8 +11,8 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const naturalBirthImagery = {
   hero: {
-    src: "/images/web-ready/planning2.jpg",
-    alt: "Clinician speaking with patients during a birth-planning consultation",
+    src: "/images/banner/image6.jpg.jpeg",
+    alt: "A clinician offers hands-on support to a woman during labour.",
     focalPoint: {
       mobile: "65% 30%",
       desktop: "70% 35%",
@@ -184,22 +184,22 @@ export const naturalBirthWhenLabourBegins = {
   points: [
     {
       number: "01",
-      title: "MOVEMENT & POSITIONS",
+      title: "Movement & Positions",
       body: "Walking, changing positions or remaining mobile may be possible depending on your clinical needs.",
     },
     {
       number: "02",
-      title: "BREATHING & COMFORT",
+      title: "Breathing & Comfort",
       body: "Breathing, relaxation and other comfort measures may help you cope with contractions.",
     },
     {
       number: "03",
-      title: "LABOUR COMPANIONSHIP",
+      title: "Labour Companionship",
       body: "Your chosen support person may offer reassurance and practical assistance, subject to facility arrangements.",
     },
     {
       number: "04",
-      title: "MONITORING & PAIN RELIEF",
+      title: "Monitoring & Pain Relief",
       body: "Your maternity team monitors your progress and your newborn's wellbeing, with pain-relief and other care options discussed as needed.",
     },
   ],
@@ -254,7 +254,7 @@ export const naturalBirthClinician = {
       "Dr. Santoshi discusses your pregnancy, birth preferences and available care options to help you make informed decisions.",
       "Birth planning considers both your preferences and the medical needs of you and your newborn.",
     ],
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     primaryCta: { label: "VIEW DOCTOR PROFILE ↗", href: "/doctors/dr-santoshi-nandigam" },
   },
 } as const;

@@ -1,6 +1,7 @@
 import { vbacConsultationCover, vbacBenefitsRisks } from "@/content/pages/vbac";
 import { VbacReveal } from "./vbac-reveal";
 import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "@/components/ui/lucide";
 
 /**
  * Section 03 — WHAT A VBAC CONSULTATION MAY COVER / EVALUATION CRITERIA:
@@ -21,25 +22,26 @@ export function VbacConversation() {
         {/* 3-column flat editorial panels */}
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {vbacConsultationCover.topics.map((topic, idx) => (
-            <div
+            <article
               key={topic.title}
-              className="flex flex-col justify-between rounded-sm border border-[var(--color-border)] bg-paper p-6 sm:p-7 shadow-2xs transition-colors hover:border-terracotta/40"
+              className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white/85 p-6 shadow-[0_12px_30px_-26px_rgba(65,40,30,0.4)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-terracotta-deep hover:bg-ink hover:shadow-[0_22px_38px_-24px_rgba(36,26,23,0.48)] focus-within:border-terracotta-deep focus-within:bg-ink motion-reduce:transform-none motion-reduce:transition-none sm:p-7"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
-                  <span className="font-body text-xs font-semibold tracking-wider text-terracotta-deep uppercase">
-                    Topic 0{idx + 1}
+                <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3 transition-colors duration-300 group-hover:border-white/20 group-focus-within:border-white/20 motion-reduce:transition-none">
+                  <span className="inline-flex items-center gap-2 font-body text-[0.6875rem] font-semibold tracking-[0.14em] text-terracotta-deep uppercase transition-colors duration-300 group-hover:text-[var(--color-terracotta)] group-focus-within:text-[var(--color-terracotta)] motion-reduce:transition-none">
+                    Topic <span className="grid size-6 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_14%,white)] font-display text-[0.6875rem] tracking-normal text-terracotta-deep transition-colors duration-300 group-hover:bg-white/15 group-hover:text-[var(--color-paper)] group-focus-within:bg-white/15 group-focus-within:text-[var(--color-paper)] motion-reduce:transition-none">0{idx + 1}</span>
                   </span>
-                  <span className="size-1.5 rounded-full bg-terracotta/60" />
+                  <span className="grid size-8 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_12%,white)] text-terracotta-deep transition-colors duration-300 group-hover:bg-[var(--color-terracotta-deep)] group-hover:text-[var(--color-paper)] group-focus-within:bg-[var(--color-terracotta-deep)] group-focus-within:text-[var(--color-paper)] motion-reduce:transition-none" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2} /></span>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-ink sm:text-xl">{topic.title}</h3>
-                <p className="mt-2.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{topic.body}</p>
+                <h3 style={{ fontSize: "1.125rem" }} className="mt-4 font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] group-focus-within:!text-[var(--color-paper)] motion-reduce:transition-none">{topic.title}</h3>
+                <p className="mt-2.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] group-focus-within:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{topic.body}</p>
               </div>
 
-              <div className="mt-6 pt-3 text-xs font-medium tracking-wide text-terracotta-deep uppercase">
-                Clinical Focus →
+              <div className="mt-6 flex items-center justify-between border-t border-transparent pt-3 text-sm font-medium tracking-wide text-terracotta-deep transition-colors duration-300 group-hover:border-white/20 group-hover:!text-[var(--color-terracotta)] group-focus-within:border-white/20 group-focus-within:!text-[var(--color-terracotta)] motion-reduce:transition-none">
+                <span>Clinical focus</span>
+                <span className="grid size-8 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_12%,white)] transition-[background-color,color,transform] duration-300 group-hover:translate-x-1 group-hover:bg-[var(--color-terracotta-deep)] group-hover:text-[var(--color-paper)] group-focus-within:bg-[var(--color-terracotta-deep)] group-focus-within:text-[var(--color-paper)] motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2} /></span>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </VbacReveal>
@@ -73,35 +75,35 @@ export function VbacBenefitsRisks() {
             return (
               <div
                 key={card.title}
-                className={`flex flex-col justify-between rounded-sm bg-paper p-7 sm:p-8 transition-shadow ${
+                className={`group flex flex-col justify-between rounded-2xl bg-white/85 p-6 shadow-[0_12px_30px_-26px_rgba(65,40,30,0.4)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-terracotta-deep hover:bg-ink hover:shadow-[0_22px_38px_-24px_rgba(36,26,23,0.48)] focus-within:border-terracotta-deep focus-within:bg-ink motion-reduce:transform-none motion-reduce:transition-none sm:p-8 ${
                   isMiddle
-                    ? "border-2 border-terracotta/60 shadow-md relative"
+                    ? "relative border-2 border-terracotta/60 shadow-md"
                     : "border border-[var(--color-border)] shadow-2xs"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
+                  <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3 transition-colors duration-300 group-hover:border-white/20 group-focus-within:border-white/20 motion-reduce:transition-none">
                     <span
                       className={`font-body text-xs font-semibold tracking-[var(--tracking-wider)] uppercase ${
                         isMiddle
-                          ? "rounded-xs bg-[var(--vbac-coral-wash)] px-2.5 py-1 text-terracotta-deep"
-                          : "text-terracotta-deep"
+                          ? "rounded-full bg-[var(--vbac-coral-wash)] px-3 py-1 text-terracotta-deep group-hover:bg-white/15 group-hover:!text-[var(--color-paper)] group-focus-within:bg-white/15 group-focus-within:!text-[var(--color-paper)]"
+                          : "text-terracotta-deep group-hover:text-[var(--color-terracotta)] group-focus-within:text-[var(--color-terracotta)]"
                       }`}
                     >
                       {card.tag}
                     </span>
                     {isMiddle && (
-                      <span className="text-[0.6875rem] font-semibold tracking-wider text-terracotta uppercase">
+                      <span className="text-[0.6875rem] font-semibold tracking-wider text-terracotta uppercase group-hover:text-[var(--color-terracotta)] group-focus-within:text-[var(--color-terracotta)]">
                         Safeguards
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-ink sm:text-xl">{card.title}</h3>
-                  <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{card.body}</p>
+                  <h3 style={{ fontSize: "1.25rem" }} className="mt-4 font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] group-focus-within:!text-[var(--color-paper)] motion-reduce:transition-none">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] group-focus-within:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{card.body}</p>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-[var(--color-border)]">
-                  <span className="text-xs font-medium text-ink-soft">
+                <div className="mt-8 border-t border-[var(--color-border)] pt-4 transition-colors duration-300 group-hover:border-white/20 group-focus-within:border-white/20 motion-reduce:transition-none">
+                  <span className="text-xs font-medium text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] group-focus-within:!text-[var(--color-paper-dim)] motion-reduce:transition-none">
                     {idx === 0
                       ? "Physiological recovery & birth pathway"
                       : idx === 1
@@ -121,7 +123,7 @@ export function VbacBenefitsRisks() {
 
           <div className="mt-8">
             <Button href={vbacBenefitsRisks.cta.href} variant="primary">
-              {vbacBenefitsRisks.cta.label.replace(/\s*↗$/, "")}
+              {vbacBenefitsRisks.cta.label.replace(/\s*?$/, "")}
             </Button>
           </div>
         </div>

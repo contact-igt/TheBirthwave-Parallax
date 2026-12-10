@@ -6,9 +6,9 @@ export const normalBirthImagery = {
     objectPosition: "50% 42%",
   },
   hero: {
-    src: "/images/clinic/consultation.webp",
-    alt: "A BirthWave clinician speaking with visitors across her desk.",
-    objectPosition: "50% 48%",
+    src: "/images/banner/image4.jpg.jpeg",
+    alt: "A newborn's hand rests gently in a parent's hand after birth.",
+    objectPosition: "50% 50%",
   },
   consultation: {
     src: "/images/clinic/observation.webp",

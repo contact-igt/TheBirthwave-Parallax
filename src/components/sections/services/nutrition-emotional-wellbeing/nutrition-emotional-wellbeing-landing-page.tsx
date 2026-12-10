@@ -1,4 +1,5 @@
 import styles from "./nutrition-page.module.css";
+import { NutritionPageMotion } from "./nutrition-page-motion";
 import { NutritionHero } from "./nutrition-emotional-wellbeing-hero";
 import { NutritionIntro } from "./nutrition-emotional-wellbeing-intro";
 import { NutritionEmotionalSupport } from "./nutrition-emotional-wellbeing-emotional";
@@ -18,7 +19,8 @@ import { NutritionEnquiry, NutritionMobileEnquiryBar } from "./nutrition-emotion
  */
 export function NutritionLandingPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-nutrition-page>
+      <NutritionPageMotion />
       <noscript>
         <style>{`.nutrition-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

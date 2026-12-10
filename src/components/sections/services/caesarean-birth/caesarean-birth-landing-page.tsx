@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ServicePageMotion } from "../service-page-motion";
 import { CaesareanBirthHero } from "./caesarean-birth-hero";
 import { CaesareanBirthEnquiry, CaesareanBirthMobileEnquiryBar } from "./caesarean-birth-enquiry";
 import {
@@ -16,7 +17,8 @@ import {
 
 export function CaesareanBirthLandingPage() {
   return (
-    <div style={{ "--caesarean-birth-coral-wash": "color-mix(in srgb, var(--color-coral) 14%, var(--color-paper))" } as CSSProperties}>
+    <div data-service-motion="caesarean-birth" style={{ "--caesarean-birth-coral-wash": "color-mix(in srgb, var(--color-coral) 14%, var(--color-paper))" } as CSSProperties}>
+      <ServicePageMotion page="caesarean-birth" hero="caesarean-birth-hero" />
       <noscript><style>{`.caesarean-birth-reveal{opacity:1 !important;transform:none !important}`}</style></noscript>
       <CaesareanBirthHero />
       <CaesareanBirthUnderstanding />

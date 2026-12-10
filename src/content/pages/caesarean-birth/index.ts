@@ -8,8 +8,8 @@
 
 export const caesareanBirthImagery = {
   hero: {
-    src: "/images/services/heroservice.jpg",
-    alt: "A woman sits in a warm, calm care setting while considering her birth journey.",
+    src: "/images/banner/image10.jpg.jpeg",
+    alt: "A maternity care team supports a Caesarean birth in a hospital operating room.",
     objectPosition: "70% 36%",
     gradient: "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 82%, var(--color-sky) 18%), color-mix(in srgb, var(--color-terracotta) 68%, var(--color-paper) 32%))",
   },
@@ -25,10 +25,10 @@ export const caesareanBirthImagery = {
   },
   backgrounds: {
     understanding: "/images/natural-birth/natural-birth-approach-background-v1.png",
-    considerations: "/images/natural-birth/natural-birth-flexibility-background-v1.png",
+    considerations: "/images/services/caesarean-preferences-background-v1.png",
     preparation: "/images/services/birth-prep-starting-point-background-v1.png",
     during: "/images/natural-birth/natural-birth-journey-background-v1.png",
-    preferences: "/images/natural-birth/natural-birth-preferences-background-v1.png",
+    preferences: "/images/services/caesarean-preferences-background-v1.png",
     recovery: "/images/natural-birth/natural-birth-clinician-background-v1.png",
     consultation: "/images/services/birth-prep-learning-experience-background-v1.png",
     clinician: "/images/natural-birth/natural-birth-clinician-background-v1.png",
@@ -161,7 +161,7 @@ export const caesareanBirthClinician = {
     credentials: "MBBS, DNB – Obstetrics & Gynaecology",
     role: "Founder · Obstetrician & Gynaecologist",
     specialty: "Pregnancy Care · Natural Birth · VBAC · Birth Planning",
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     paragraphs: [
       "Dr. Santoshi discusses your pregnancy, medical history and birth preferences to help you understand the options relevant to your care.",
       "For women considering Caesarean Birth, consultation includes understanding the reasons for surgery, preparation, recovery and future pregnancy considerations.",

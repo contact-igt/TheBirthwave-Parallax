@@ -56,7 +56,11 @@ export function PostpartumCovers() {
           {postpartumCovers.items.map((item) => {
             const Icon = CARE_ICONS[item.icon];
             return (
-              <article key={item.number} className={styles.careCard}>
+              <article
+                key={item.number}
+                className={`${styles.careCard} ${styles.careCardReveal}`}
+                style={{ "--card-index": Number(item.number) - 1 } as React.CSSProperties}
+              >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span

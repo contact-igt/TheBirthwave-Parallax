@@ -21,6 +21,26 @@ h3.evidenceCardHeading {
   color: var(--color-ink);
 }
 
+.hoverCard {
+  transition: transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 260ms ease, background-color 260ms ease,
+    box-shadow 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hoverCard:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-terracotta-deep) 30%, var(--color-border));
+    background-color: color-mix(in srgb, var(--vaginismus-rose-wash) 34%, white);
+    box-shadow: 0 18px 36px -26px rgba(65, 40, 30, 0.34),
+      0 8px 18px -14px rgba(140, 75, 53, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoverCard { transition: none; }
+}
+
 .symptomLayout {
   display: grid;
   gap: 1.5rem;
@@ -144,6 +164,54 @@ h3.paceStepTitle {
   text-transform: none;
 }
 
+.firstConsultationImage { width: 100%; }
+.consultationStepCard {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 30px -28px rgba(65, 40, 30, 0.35);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+}
+.consultationStepCard > div { min-width: 0; }
+.consultationStepNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--vaginismus-rose-wash);
+  color: var(--color-terracotta-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: transform 240ms ease, background-color 240ms ease, color 240ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .consultationStepCard:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--color-terracotta) 70%, var(--color-ink));
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-ink) 88%, var(--color-terracotta-deep)), color-mix(in srgb, var(--color-ink) 96%, black));
+    box-shadow: 0 22px 40px -24px rgba(34, 23, 19, 0.48), 0 8px 20px -14px rgba(140, 75, 53, 0.32);
+  }
+  .consultationStepCard:hover .consultationStepNumber {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--color-terracotta-deep);
+    color: var(--color-paper);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-terracotta-deep) 14%, transparent);
+  }
+  .consultationStepCard:hover h3,
+  .consultationStepCard:hover p { color: var(--color-paper); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .consultationStepCard, .consultationStepNumber { transition: none; }
+}
+
 .clinicianPrimaryButton {
   display: inline-flex;
   align-items: center;
@@ -185,11 +253,23 @@ span.clinicianRoleLabel {
 }
 .root > section:nth-of-type(3n) { --vaginismus-section-background: var(--vaginismus-watercolor); }
 .root > section:nth-of-type(3n + 1) { --vaginismus-section-background: var(--vaginismus-learning); }
+.root > section#vaginismus-first-consultation {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(rgba(255, 252, 249, 0.34), rgba(255, 252, 249, 0.34)), url('/images/services/vaginismus-first-appointment-background.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
 .relevanceList { margin-top: 1.5rem; background: rgba(255, 255, 255, 0.85); padding: 0 1.5rem; border: 1px solid var(--color-border); border-radius: 1.25rem; box-shadow: 0 14px 30px -28px rgba(65, 40, 30, 0.3); }
-.relevanceItem { display: flex; align-items: flex-start; gap: 1rem; padding-block: 1.25rem; }
+.relevanceItem { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 0.75rem; border-radius: 0.875rem; transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), background-color 260ms ease, box-shadow 260ms ease; }
 .relevanceItem > div { min-width: 0; }
-.relevanceIcon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; background: var(--vaginismus-rose-wash); color: var(--color-terracotta-deep); }
+.relevanceIcon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; background: var(--vaginismus-rose-wash); color: var(--color-terracotta-deep); transition: transform 260ms ease, background-color 260ms ease, color 260ms ease; }
 .relevanceItem + .relevanceItem { border-top: 1px solid var(--color-border); }
+@media (hover: hover) and (pointer: fine) {
+  .relevanceItem:hover { position: relative; z-index: 1; transform: translateX(4px); background: color-mix(in srgb, var(--vaginismus-rose-wash) 62%, white); box-shadow: 0 10px 24px -20px rgba(97, 54, 38, 0.28); }
+  .relevanceItem:hover .relevanceIcon { transform: scale(1.08); background: var(--color-terracotta-deep); color: var(--color-paper); }
+}
+@media (prefers-reduced-motion: reduce) { .relevanceItem, .relevanceIcon { transition: none; } }
 h3.relevanceTitle { font-family: var(--font-display); font-size: clamp(1rem, 0.95rem + 0.18vw, 1.125rem); line-height: 1.4; letter-spacing: -0.02em; }
 .comparisonPanel { margin-top: clamp(3rem, 5vw, 5rem); padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-paper); }
 h2.comparisonHeading {
@@ -245,12 +325,16 @@ h3.comparisonTableHeading {
   }
 }
 .pillar {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   padding: clamp(1.25rem, 2.5vw, 2rem);
-  background: rgba(255, 255, 255, 0.9);
+  background: color-mix(in srgb, var(--vaginismus-rose-wash) 24%, white);
+  color: var(--color-ink);
   box-shadow: 0 12px 32px -28px rgba(65, 40, 30, 0.3);
+  transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 320ms ease, background 360ms ease, color 300ms ease, box-shadow 360ms ease;
 }
 .pillarNumber {
   display: inline-grid;
@@ -265,6 +349,29 @@ h3.comparisonTableHeading {
   font-size: 0.8125rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1), background-color 300ms ease, color 300ms ease, box-shadow 320ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pillar:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--color-terracotta) 72%, var(--color-ink));
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-ink) 88%, var(--color-terracotta-deep)), color-mix(in srgb, var(--color-ink) 96%, black));
+    color: var(--color-paper);
+    box-shadow: 0 26px 48px -26px rgba(34, 23, 19, 0.54), 0 10px 22px -15px rgba(140, 75, 53, 0.34);
+  }
+  .pillar:hover .pillarNumber {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--color-terracotta-deep);
+    color: var(--color-paper);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-terracotta-deep) 14%, transparent);
+  }
+  .pillar:hover .pillarTitle,
+  .pillar:hover p { color: var(--color-paper); }
+  .pillar:hover > div > div { border-top-color: rgba(255, 255, 255, 0.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar,
+  .pillarNumber { transition: none; }
 }
 h3.pillarTitle {
   font-family: var(--font-display);
@@ -275,9 +382,22 @@ h3.pillarTitle {
   color: var(--color-ink);
   text-wrap: balance;
 }
-.pillar > div > div { border-top: 1px solid var(--color-border); padding-top: 1rem; }
-.domain { min-width: 0; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1.25rem; background: rgba(255, 255, 255, 0.9); box-shadow: 0 12px 30px -28px rgba(65, 40, 30, 0.3); }
-.domainIcon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: 50%; background: var(--vaginismus-rose-wash); color: var(--color-terracotta-deep); }
+.pillar > div > div { border-top: 1px solid var(--color-border); padding-top: 1rem; transition: border-color 300ms ease; }
+.pillar p { color: var(--color-ink-soft); transition: color 300ms ease; }
+.root > section#vaginismus-support-work {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(rgba(255, 252, 249, 0.32), rgba(255, 252, 249, 0.32)), url('/images/services/vaginismus-whole-person-background.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.domain { min-width: 0; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1.25rem; background: rgba(255, 255, 255, 0.9); box-shadow: 0 12px 30px -28px rgba(65, 40, 30, 0.3); transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease; }
+.domainIcon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: 50%; background: var(--vaginismus-rose-wash); color: var(--color-terracotta-deep); transition: transform 240ms ease, background-color 240ms ease, color 240ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .domain:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--color-terracotta-deep) 30%, var(--color-border)); background: #fffdfa; box-shadow: 0 18px 36px -24px rgba(65, 40, 30, 0.34); }
+  .domain:hover .domainIcon { transform: scale(1.07); background: var(--color-terracotta-deep); color: var(--color-paper); }
+}
+@media (prefers-reduced-motion: reduce) { .domain, .domainIcon { transition: none; } }
 h3.domainTitle { font-family: var(--font-display); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.25rem); line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); }
 @media (min-width: 1024px) {
   .domainGrid > .domain { grid-column: span 2; }
@@ -288,5 +408,7 @@ h3.domainTitle { font-family: var(--font-display); font-size: clamp(1.0625rem, 1
 @media (min-width: 640px) { .pillarGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 639px) {
   .relevanceList { padding-inline: 1.25rem; }
+  .firstConsultationImage { aspect-ratio: 4 / 3; }
+  .consultationStepCard { gap: 0.875rem; padding: 1rem; }
   .comparisonPanel { margin-top: 2rem; }
 }

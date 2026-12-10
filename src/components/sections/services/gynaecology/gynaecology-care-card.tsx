@@ -20,8 +20,8 @@ export function GynaecologyCareCard({ item, number, icon }: { item: CareItem; nu
     <article className={`${styles.careCard} ${expanded ? styles.careCardExpanded : ""}`}>
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep">{icon}</span>
-          <span aria-hidden="true" className="inline-grid h-7 min-w-10 shrink-0 place-items-center rounded-full border border-terracotta/30 bg-paper-dim px-2 font-body text-xs leading-none font-semibold tracking-wide text-terracotta-deep tabular-nums">{number}</span>
+          <span aria-hidden="true" className={`${styles.careCardIcon} flex size-8 items-center justify-center rounded-full bg-paper-dim text-terracotta-deep`}>{icon}</span>
+          <span aria-hidden="true" className={`${styles.careCardNumber} inline-grid h-7 min-w-10 shrink-0 place-items-center rounded-full border border-terracotta/30 bg-paper-dim px-2 font-body text-xs leading-none font-semibold tracking-wide text-terracotta-deep tabular-nums`}>{number}</span>
         </div>
         <h3 className={`mt-3.5 font-display font-semibold text-ink ${styles.careCardTitle}`}>{item.title}</h3>
         <div className={`mt-2 text-[0.9375rem] leading-relaxed text-ink-soft ${!expanded && hasMore ? styles.careCardPreview : ""}`}>

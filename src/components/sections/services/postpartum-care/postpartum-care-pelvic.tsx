@@ -48,7 +48,7 @@ export function PostpartumPelvicRehab() {
               {postpartumPelvicRehab.items.map((item) => (
                 <li
                   key={item.number}
-                  className="flex flex-col items-start gap-3 py-3.5 first:pt-1 last:pb-1 sm:grid sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-4"
+                  className={`${styles.pelvicConcernItem} flex flex-col items-start gap-3 py-3.5 first:pt-1 last:pb-1 sm:grid sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-4`}
                 >
                   <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-paper-dim font-body text-xs font-semibold tabular-nums text-terracotta-deep sm:size-9">
                     {item.number}

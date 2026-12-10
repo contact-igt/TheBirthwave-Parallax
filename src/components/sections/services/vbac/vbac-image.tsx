@@ -36,6 +36,7 @@ export function VbacImage({
     return (
       <div
         data-vbac-image={imageKey}
+        data-service-motion-image
         className={cx(
           "relative overflow-hidden border border-[var(--color-border)] bg-paper shadow-sm",
           aspect,

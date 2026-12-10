@@ -57,7 +57,7 @@ export function PregnancyAntenatalImage({
     objectPosition ?? ("objectPosition" in image ? (image as { objectPosition?: string }).objectPosition : undefined);
 
   return (
-    <div className={cx("relative overflow-hidden bg-paper-dim", aspect, CORNER_CLASSES[corner], className)}>
+    <div data-pregnancy-image className={cx("relative overflow-hidden bg-paper-dim", aspect, CORNER_CLASSES[corner], className)}>
       <div
         ref={drift ? driftRef : undefined}
         style={drift ? { transform: "translate3d(0, var(--parallax-y, 0px), 0)" } : undefined}

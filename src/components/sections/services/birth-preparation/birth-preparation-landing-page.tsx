@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ServicePageMotion } from "../service-page-motion";
 import { BirthPrepHero } from "./birth-preparation-hero";
 import { BirthPrepIntro } from "./birth-preparation-intro";
 import { BirthPrepWho } from "./birth-preparation-who";
@@ -31,6 +32,7 @@ export function BirthPreparationLandingPage() {
   return (
     <div
       className="overflow-x-clip"
+      data-service-motion="birth-preparation"
       style={
         {
           "--birth-prep-rose-wash": "color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper))",
@@ -38,6 +40,7 @@ export function BirthPreparationLandingPage() {
         } as CSSProperties
       }
     >
+      <ServicePageMotion page="birth-preparation" hero="birth-prep-hero" />
       <noscript>
         <style>{`.birth-prep-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
