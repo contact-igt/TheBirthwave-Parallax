@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/content/services-content";
-import { doctors } from "@/content/doctors-content";
+import { doctors, hasDoctorProfilePage } from "@/content/doctors-content";
 import { siteOrigin } from "@/lib/seo";
 import { isCheckinApp } from "@/lib/app-mode";
 import { INDEXABLE_SERVICE_SLUGS } from "@/lib/service-indexing-policy";
@@ -41,11 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     }));
 
-  const doctorPages: MetadataRoute.Sitemap = doctors.map((doctor) => ({
-    url: `${siteOrigin}/doctors/${doctor.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  const doctorPages: MetadataRoute.Sitemap = doctors
+    .filter((doctor) => hasDoctorProfilePage(doctor.slug))
+    .map((doctor) => ({
+      url: `${siteOrigin}/doctors/${doctor.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
 
   const blogPages: MetadataRoute.Sitemap = [];
   if (blogConfigured() && !blogDesignPreview()) {

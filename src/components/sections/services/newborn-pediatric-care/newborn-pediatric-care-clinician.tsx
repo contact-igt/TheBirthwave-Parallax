@@ -1,7 +1,7 @@
-﻿import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
-import { doctors, getDoctorBySlug } from "@/content/doctors-content";
+import { doctors, getDoctorBySlug, hasDoctorProfilePage } from "@/content/doctors-content";
 import { newbornClinician } from "@/content/pages/newborn-pediatric-care";
 
 export function NewbornClinician() {
@@ -46,7 +46,9 @@ export function NewbornClinician() {
 
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Button href={newbornClinician.bookHref}>{newbornClinician.bookLabel}</Button>
-              <CtaLink href={`/doctors/${doctor.slug}`}>{newbornClinician.profileLabel}</CtaLink>
+              {hasDoctorProfilePage(doctor.slug) ? (
+                <CtaLink href={`/doctors/${doctor.slug}`}>{newbornClinician.profileLabel}</CtaLink>
+              ) : null}
             </div>
             <p className="mt-4 text-sm text-ink-soft italic">{newbornClinician.availabilityNote}</p>
           </div>

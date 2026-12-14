@@ -96,7 +96,9 @@ export function AnimatedContent({
 
     const cancelSchedule = scheduleAfterInteractive(() => {
       void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
-        if (cancelled) return;
+        if (cancelled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Re-check after async chunk load in case the user scrolled this element into view.
+        if (el.getBoundingClientRect().top <= window.innerHeight * (startPct / 100)) return;
         ensureScrollTriggerRegistered();
         const axis = direction === "horizontal" ? "x" : "y";
         const travel =
@@ -126,6 +128,10 @@ export function AnimatedContent({
             tween.delay(delay + stagger).restart(true);
           },
         });
+
+        if (st.progress > 0) {
+          gsap.set(el, { clearProps: "transform,opacity" });
+        }
 
         const revealNow = () => {
           st.kill();

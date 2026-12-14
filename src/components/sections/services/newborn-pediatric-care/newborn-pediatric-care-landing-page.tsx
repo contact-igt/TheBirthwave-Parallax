@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { NewbornHero } from "./newborn-pediatric-care-hero";
 import { NewbornIntro } from "./newborn-pediatric-care-intro";
 import { NewbornCovers } from "./newborn-pediatric-care-covers";
@@ -66,6 +67,7 @@ export function NewbornLandingPage() {
       <NewbornFirstConsultation />
       <NewbornClinician />
       <NewbornUrgentCare />
+      <ServiceVideosSection slug="newborn-pediatric-care" />
       <NewbornFaq />
       <NewbornEnquiry />
       <NewbornMobileEnquiryBar />

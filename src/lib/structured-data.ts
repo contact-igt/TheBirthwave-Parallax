@@ -1,5 +1,7 @@
 import type { DoctorContent } from "@/content/doctors-content";
 import type { ServiceContent } from "@/content/services-content";
+import type { ServiceVideo } from "@/content/service-videos";
+import { awards, type Award } from "@/data/awards";
 import { absoluteUrl, homeDescription, siteOrigin } from "@/lib/seo";
 
 const schemaContext = "https://schema.org";
@@ -130,6 +132,9 @@ export function personStructuredData(doctor: DoctorContent) {
   const path = `/doctors/${doctor.slug}`;
   const isPhysician = doctor.name.startsWith("Dr.");
   const medicalSpecialty = medicalSpecialtyFor(doctor);
+  const doctorAwards = awards
+    .filter((award) => award.recipient === doctor.name)
+    .map((award) => `${award.title}, ${award.event}`);
   return {
     "@context": schemaContext,
     "@type": isPhysician ? "Physician" : "Person",
@@ -138,8 +143,49 @@ export function personStructuredData(doctor: DoctorContent) {
     name: doctor.name,
     jobTitle: doctor.role,
     ...(medicalSpecialty ? { medicalSpecialty } : {}),
+    ...(doctorAwards.length > 0 ? { award: doctorAwards } : {}),
     ...(doctor.photo.src ? { image: absoluteUrl(doctor.photo.src) } : {}),
     worksFor: { "@id": clinicId },
+  };
+}
+
+export function awardVideoStructuredData(award: Award) {
+  if (!award.youtubeId) return null;
+  const id = encodeURIComponent(award.youtubeId);
+  return {
+    "@context": schemaContext,
+    "@type": "VideoObject",
+    name: `${award.title} — ${award.event}`,
+    description: `${award.recipient} receiving ${award.title} at ${award.event} presented by ${award.presenter} in ${award.place}.`,
+    thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    uploadDate: award.date,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${id}`,
+  };
+}
+
+export function awardVideosStructuredData(recipient?: string) {
+  return awards
+    .filter((award) => award.youtubeId && (!recipient || award.recipient === recipient))
+    .map(awardVideoStructuredData)
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+export function videoObjectStructuredData(video: ServiceVideo, pageUrl: string) {
+  const id = encodeURIComponent(video.id);
+  return {
+    "@context": schemaContext,
+    "@type": "VideoObject",
+    "@id": `${pageUrl}#video-${id}`,
+    mainEntityOfPage: pageUrl,
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    ...(video.uploadDate ? { uploadDate: video.uploadDate } : {}),
+    ...(video.duration ? { duration: video.duration } : {}),
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${id}`,
+    publisher: { "@id": clinicId },
   };
 }
 

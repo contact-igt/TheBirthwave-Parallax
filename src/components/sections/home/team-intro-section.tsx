@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/lucide";
-import { doctors } from "@/content/doctors-content";
+import { doctors, hasDoctorProfilePage } from "@/content/doctors-content";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 
 /**
@@ -184,19 +184,21 @@ export function TeamIntroSection() {
                     )}
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#EADBCE]/70">
-                    <Link
-                      href={`/doctors/${item.doctor.slug}`}
-                      prefetch={false}
-                      className="group/cta inline-flex items-center gap-1.5 font-body text-xs font-bold tracking-wider uppercase text-ink hover:text-terracotta-deep transition-colors"
-                    >
-                      <span>View Profile</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="size-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                      />
-                    </Link>
-                  </div>
+                  {hasDoctorProfilePage(item.doctor.slug) ? (
+                    <div className="mt-6 pt-4 border-t border-[#EADBCE]/70">
+                      <Link
+                        href={`/doctors/${item.doctor.slug}`}
+                        prefetch={false}
+                        className="group/cta inline-flex items-center gap-1.5 font-body text-xs font-bold tracking-wider uppercase text-ink hover:text-terracotta-deep transition-colors"
+                      >
+                        <span>View Profile</span>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                        />
+                      </Link>
+                    </div>
+                  ) : null}
                 </div>
               </AnimatedContent>
             );

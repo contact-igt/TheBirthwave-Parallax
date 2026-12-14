@@ -30,7 +30,7 @@ export function PageShell({ children }: { children: ReactNode }) {
     <>
       <AmbientBackground />
       <SiteHeader />
-      <main id="main-content" className="overflow-x-clip">{children}</main>
+      <main id="main-content" className="relative overflow-x-clip">{children}</main>
       <SiteFooter />
       <SiteActionRail />
     </>

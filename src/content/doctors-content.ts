@@ -346,6 +346,16 @@ export const doctors: DoctorContent[] = [
   },
 ];
 
+export const PUBLIC_DOCTOR_PROFILE_SLUG = "dr-santoshi-nandigam";
+
+export function hasDoctorProfilePage(slug: string): boolean {
+  return slug === PUBLIC_DOCTOR_PROFILE_SLUG;
+}
+
+export function isDoctorProfileHref(href: string): boolean {
+  return href === `/doctors/${PUBLIC_DOCTOR_PROFILE_SLUG}`;
+}
+
 export function getDoctorBySlug(slug: string): DoctorContent | undefined {
   return doctors.find((doctor) => doctor.slug === slug);
 }
@@ -578,19 +588,7 @@ export const doctorsEnquiryForm = {
   headingLines: ["You don't need to know exactly", "who you need before reaching out."],
   supporting:
     "Tell The Birthwave team what you would like help with, and they can guide you toward the appropriate care pathway.",
-  fields: {
-    name: "Full name",
-    contact: "Email or phone number",
-    concern: "What would you like help with?",
-    message: "Anything else we should know?",
-  },
-  concernPlaceholder: "Select a starting point",
-  submitLabel: "Send Enquiry",
-  submittingLabel: "Sending…",
-  confirmation: {
-    heading: "Thank you.",
-    body: "We've received your details and will be in touch shortly.",
-  },
+  cta: { label: "Book a consultation", href: "/contact#contact-form" },
 } as const;
 
 export const founderSectionContent = {

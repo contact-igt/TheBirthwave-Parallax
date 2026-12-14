@@ -1,33 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
-import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
+import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
 import styles from "./nutrition-page.module.css";
 
 export function NutritionPageMotion() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>("[data-nutrition-page]");
     if (!page) return;
-    ensureScrollTriggerRegistered();
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const targets = page.querySelectorAll<HTMLElement>(
-        `section:not(#nutrition-hero) :is(h2, article, figure, ol > li, [data-nutrition-image], .${styles.stageCard}, .${styles.careCard}, .${styles.emotionalCard})`,
-      );
-      const tweens: gsap.core.Tween[] = [];
-      targets.forEach((target) => {
-        if (target.getBoundingClientRect().bottom < 0) return;
-        tweens.push(gsap.fromTo(target, { y: 22, autoAlpha: 0 }, {
-          y: 0, autoAlpha: 1, duration: 0.76, ease: "power2.out",
-          scrollTrigger: { trigger: target, start: "top 78%", once: true },
-        }));
-      });
-      return () => {
-        tweens.forEach((tween) => tween.kill());
-        gsap.set(targets, { clearProps: "transform,opacity,visibility" });
-      };
+    return observeDeferredScrollReveal({
+      root: page,
+      selector: `section:not(#nutrition-hero) :is(h2, article, figure, ol > li, [data-nutrition-image], .${styles.stageCard}, .${styles.careCard}, .${styles.emotionalCard})`,
+      fromY: 22,
+      duration: 0.76,
+      ease: "power2.out",
+      startPct: 78,
     });
-    return () => mm.revert();
   }, []);
   return null;
 }

@@ -6,6 +6,7 @@ import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";
 import { isIndexableServiceSlug } from "@/lib/service-indexing-policy";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Button } from "@/components/ui/button";
+import { AwardsSection } from "@/components/sections/awards/awards-section";
 
 /**
  * Renders one team member's profile — the shared template every
@@ -47,6 +48,9 @@ export function DoctorProfileTemplate({ doctor }: { doctor: DoctorContent }) {
             <h1 className="mt-4 text-display font-semibold text-ink">{doctor.name}</h1>
             {qualifications ? <p className="mt-3 text-lg font-medium text-terracotta-deep">{qualifications}</p> : null}
             {doctor.specialFocus ? <p className="mt-2 text-base text-ink-soft">{doctor.specialFocus}</p> : null}
+            {doctor.slug === "dr-santoshi-nandigam" ? (
+              <AwardsSection recipient={doctor.name} variant="inline" />
+            ) : null}
 
             {doctor.careAreas && doctor.careAreas.length > 0 ? (
               <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">

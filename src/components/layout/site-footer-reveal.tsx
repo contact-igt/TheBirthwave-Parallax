@@ -29,7 +29,8 @@ export function SiteFooterReveal({ children }: { children: ReactNode }) {
 
     const cancelSchedule = scheduleAfterInteractive(() => {
       void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, SIGNATURE_EASE }) => {
-        if (cancelled) return;
+        if (cancelled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (root.getBoundingClientRect().top <= window.innerHeight * 0.88) return;
         ensureScrollTriggerRegistered();
         ctx = gsap.context(() => {
           // Logo first (16px), then description + columns (20px), in DOM order.
@@ -44,7 +45,12 @@ export function SiteFooterReveal({ children }: { children: ReactNode }) {
           gsap.set(fade, { autoAlpha: 0 });
 
           gsap
-            .timeline({ scrollTrigger: { trigger: root, start: "top 88%", once: true } })
+            .timeline({
+              scrollTrigger: { trigger: root, start: "top 88%", once: true },
+              onComplete: () => {
+                gsap.set([...rise, ...fade], { clearProps: "transform,opacity,visibility" });
+              },
+            })
             .to(rise, { autoAlpha: 1, y: 0, duration: 0.7, ease: SIGNATURE_EASE, stagger: 0.08 })
             .to(fade, { autoAlpha: 1, duration: 0.6, ease: "power1.out" }, "-=0.35");
         }, root);

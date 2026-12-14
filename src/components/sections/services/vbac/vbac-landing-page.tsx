@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { VbacHero } from "./vbac-hero";
 import { VbacIntro } from "./vbac-intro";
 import { VbacConversation, VbacBenefitsRisks } from "./vbac-conversation";
@@ -76,6 +77,7 @@ export function VbacLandingPage() {
       <VbacPracticalInformation />
 
       {/* 11 — FAQs */}
+      <ServiceVideosSection slug="vbac" />
       <VbacFaq />
 
       {/* 12 — FINAL CTA */}

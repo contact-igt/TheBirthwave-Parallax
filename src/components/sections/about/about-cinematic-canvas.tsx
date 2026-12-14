@@ -66,8 +66,11 @@ function AboutCinematicFlow() {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Exterior Scroll Scene (Sections 1 + 2) — ScrollSequence (400vh desktop / 300vh mobile)
+// 1. Exterior Scroll Scene (Sections 1 + 2) — ScrollSequence (600vh desktop / 450vh mobile)
 // ---------------------------------------------------------------------------
+
+/** Smoothstep, so text fades start and finish gently instead of switching on a straight line. */
+const smooth = (t: number) => t * t * (3 - 2 * t);
 
 function ExteriorScrollScene() {
   const heroBeatRef = useRef<HTMLDivElement>(null);
@@ -95,32 +98,32 @@ function ExteriorScrollScene() {
 
     if (isMobile) {
       // ── Mobile Timeline ────────────────────────────────────────────────
-      // Section 1 (0 to ~0.44):
-      // 0.00 to 0.08: Video first (hero opacity = 0)
-      // 0.08 to 0.18: Fade and slide up (hero opacity 0 -> 1)
-      // 0.18 to 0.36: Fully visible
-      // 0.36 to 0.44: Fade out before Section 2 (hero opacity 1 -> 0)
-      // 0.44 to 0.56: Inter-section gap (both sections at 0 opacity, only video plays)
+      // Section 1 (0 to ~0.46):
+      // 0.00 to 0.05: Video first (hero opacity = 0)
+      // 0.05 to 0.13: Fade and slide up (hero opacity 0 -> 1)
+      // 0.13 to 0.34: Fully visible
+      // 0.34 to 0.46: Fade out before Section 2 (hero opacity 1 -> 0)
+      // 0.46 to 0.52: Inter-section gap (both sections at 0 opacity, only video plays)
       //
-      // Section 2 (~0.56 to 1.00):
-      // 0.56 to 0.66: Fade and slide up (problem opacity 0 -> 1)
+      // Section 2 (~0.52 to 1.00):
+      // 0.52 to 0.66: Fade and slide up (problem opacity 0 -> 1)
       // 0.66 to 1.00: Fully visible
 
-      if (progress < 0.08) {
+      if (progress < 0.05) {
         hero.style.opacity = "0";
         hero.style.transform = "translate3d(0, 24px, 0)";
         hero.style.pointerEvents = "none";
-      } else if (progress < 0.18) {
-        const t = (progress - 0.08) / 0.10;
+      } else if (progress < 0.13) {
+        const t = smooth((progress - 0.05) / 0.08);
         hero.style.opacity = String(t);
         hero.style.transform = `translate3d(0, ${24 * (1 - t)}px, 0)`;
         hero.style.pointerEvents = t > 0.5 ? "auto" : "none";
-      } else if (progress <= 0.36) {
+      } else if (progress <= 0.34) {
         hero.style.opacity = "1";
         hero.style.transform = "translate3d(0, 0px, 0)";
         hero.style.pointerEvents = "auto";
-      } else if (progress < 0.44) {
-        const t = (progress - 0.36) / 0.08;
+      } else if (progress < 0.46) {
+        const t = smooth((progress - 0.34) / 0.12);
         hero.style.opacity = String(Math.max(0, 1 - t));
         hero.style.transform = `translate3d(0, ${-20 * t}px, 0)`;
         hero.style.pointerEvents = t > 0.5 ? "none" : "auto";
@@ -130,12 +133,12 @@ function ExteriorScrollScene() {
         hero.style.pointerEvents = "none";
       }
 
-      if (progress < 0.56) {
+      if (progress < 0.52) {
         problem.style.opacity = "0";
         problem.style.transform = "translate3d(0, 24px, 0)";
         problem.style.pointerEvents = "none";
       } else if (progress < 0.66) {
-        const t = (progress - 0.56) / 0.10;
+        const t = smooth((progress - 0.52) / 0.14);
         problem.style.opacity = String(Math.min(1, t));
         problem.style.transform = `translate3d(0, ${24 * (1 - t)}px, 0)`;
         problem.style.pointerEvents = t > 0.5 ? "auto" : "none";
@@ -145,14 +148,14 @@ function ExteriorScrollScene() {
         problem.style.pointerEvents = "auto";
       }
     } else {
-      // ── Desktop Timeline (Unchanged) ───────────────────────────────────
-      // Section 1 (Hero): visible over ~0–45%
-      if (progress <= 0.35) {
+      // ── Desktop Timeline ───────────────────────────────────────────────
+      // Section 1 (Hero): visible over ~0–46%
+      if (progress <= 0.32) {
         hero.style.opacity = "1";
         hero.style.transform = "translate3d(0, 0px, 0)";
         hero.style.pointerEvents = "auto";
-      } else if (progress < 0.45) {
-        const t = (progress - 0.35) / 0.10; // 0 -> 1
+      } else if (progress < 0.46) {
+        const t = smooth((progress - 0.32) / 0.14); // 0 -> 1
         hero.style.opacity = String(Math.max(0, 1 - t));
         hero.style.transform = `translate3d(0, ${-24 * t}px, 0)`;
         hero.style.pointerEvents = t > 0.5 ? "none" : "auto";
@@ -162,13 +165,13 @@ function ExteriorScrollScene() {
         hero.style.pointerEvents = "none";
       }
 
-      // Section 2 (Why The Birthwave): fades in for ~50–100%
+      // Section 2 (Why The Birthwave): fades in for ~48–62%, then holds
       if (progress < 0.48) {
         problem.style.opacity = "0";
         problem.style.transform = "translate3d(0, 24px, 0)";
         problem.style.pointerEvents = "none";
-      } else if (progress < 0.58) {
-        const t = (progress - 0.48) / 0.10; // 0 -> 1
+      } else if (progress < 0.62) {
+        const t = smooth((progress - 0.48) / 0.14); // 0 -> 1
         problem.style.opacity = String(Math.min(1, t));
         problem.style.transform = `translate3d(0, ${24 * (1 - t)}px, 0)`;
         problem.style.pointerEvents = t > 0.5 ? "auto" : "none";
@@ -184,9 +187,9 @@ function ExteriorScrollScene() {
     <ScrollSequence
       frameCount={{ desktop: 158, mobile: 79 }}
       folder={{ desktop: "/frames/desktop", mobile: "/frames/mobile" }}
-      ease={0.2}
+      ease={0.1}
       crossfade
-      height="h-[300vh] md:h-[400vh]"
+      height="h-[450vh] md:h-[600vh]"
       onProgress={handleProgress}
       ariaLabel="The Birthwave clinic walk-up exterior sequence"
     >

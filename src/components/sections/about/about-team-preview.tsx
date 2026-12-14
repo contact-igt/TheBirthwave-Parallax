@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AboutPreviewImage } from "./about-preview-image";
 import { aboutTeamPreview } from "@/content/about-content";
-import { doctors } from "@/content/doctors-content";
+import { doctors, hasDoctorProfilePage } from "@/content/doctors-content";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { CtaLink } from "@/components/ui/cta-link";
 import { cx } from "@/lib/cx";
@@ -109,12 +109,8 @@ export function AboutTeamPreview() {
             <div className="mx-auto grid w-full max-w-[39rem] gap-10 sm:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] sm:items-start sm:gap-6 lg:mx-0">
               {preview.map((doctor, index) => {
                 const slot = SLOTS[index] ?? SLOTS[SLOTS.length - 1];
-                return (
-                  <Link
-                    key={doctor.slug}
-                    href={`/doctors/${doctor.slug}`}
-                    className={cx("group block", slot.card, slot.offset)}
-                  >
+                const cardInner = (
+                  <>
                     {doctor.slug === "doctor-name-placeholder" ? (
                       <AboutPreviewImage kind="portrait" />
                     ) : (
@@ -123,14 +119,40 @@ export function AboutTeamPreview() {
                         index={index}
                         corner={slot.corner}
                         sizes={index === 0 ? "(max-width: 639px) calc(100vw - 40px), 320px" : "(max-width: 639px) calc(100vw - 40px), 272px"}
-                        className="transition-[transform] duration-[var(--duration-base)] ease-[var(--ease-signature)] group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        className={
+                          hasDoctorProfilePage(doctor.slug)
+                            ? "transition-[transform] duration-[var(--duration-base)] ease-[var(--ease-signature)] group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            : undefined
+                        }
                       />
                     )}
-                    <p className="mt-4 font-body text-base font-medium text-ink transition-colors duration-[var(--duration-fast)] group-hover:text-terracotta-deep">
+                    <p
+                      className={cx(
+                        "mt-4 font-body text-base font-medium text-ink",
+                        hasDoctorProfilePage(doctor.slug) &&
+                          "transition-colors duration-[var(--duration-fast)] group-hover:text-terracotta-deep",
+                      )}
+                    >
                       {doctor.name}
                     </p>
                     <p className="mt-0.5 text-sm text-ink-soft">{doctor.role}</p>
+                  </>
+                );
+                return hasDoctorProfilePage(doctor.slug) ? (
+                  <Link
+                    key={doctor.slug}
+                    href={`/doctors/${doctor.slug}`}
+                    className={cx("group block", slot.card, slot.offset)}
+                  >
+                    {cardInner}
                   </Link>
+                ) : (
+                  <div
+                    key={doctor.slug}
+                    className={cx("block", slot.card, slot.offset)}
+                  >
+                    {cardInner}
+                  </div>
                 );
               })}
             </div>

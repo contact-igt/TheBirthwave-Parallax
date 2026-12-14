@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
 import { DoctorProfileTemplate } from "@/features/doctors/doctor-profile-template";
-import { doctors, getDoctorBySlug, type DoctorContent } from "@/content/doctors-content";
+import { doctors, getDoctorBySlug, hasDoctorProfilePage, type DoctorContent } from "@/content/doctors-content";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
+  awardVideosStructuredData,
   breadcrumbStructuredData,
   personStructuredData,
 } from "@/lib/structured-data";
 
 export function generateStaticParams() {
-  return doctors.map((doctor) => ({ slug: doctor.slug }));
+  return doctors
+    .filter((doctor) => hasDoctorProfilePage(doctor.slug))
+    .map((doctor) => ({ slug: doctor.slug }));
 }
 
 const SHORT_DOCTOR_TITLES: Record<string, string> = {
@@ -60,7 +63,7 @@ export default async function DoctorDetailPage({
 }) {
   const { slug } = await params;
   const doctor = getDoctorBySlug(slug);
-  if (!doctor) notFound();
+  if (!doctor || !hasDoctorProfilePage(slug)) permanentRedirect("/doctors");
 
   return (
     <PageShell>
@@ -72,6 +75,9 @@ export default async function DoctorDetailPage({
           { name: doctor.name, path: `/doctors/${slug}` },
         ])}
       />
+      {awardVideosStructuredData(doctor.name).map((video) => (
+        <JsonLd key={video.contentUrl} data={video} />
+      ))}
       <DoctorProfileTemplate doctor={doctor} />
     </PageShell>
   );

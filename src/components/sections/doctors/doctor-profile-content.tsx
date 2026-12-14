@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./doctors-refinements.module.css";
 import { ArrowUpRight } from "@/components/ui/lucide";
-import type { DoctorContent, TeamCategory } from "@/content/doctors-content";
+import { hasDoctorProfilePage, type DoctorContent, type TeamCategory } from "@/content/doctors-content";
 import { getServiceBySlug } from "@/content/services-content";
 import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
@@ -160,7 +160,7 @@ export function DoctorProfileContent({
           </ul>
         ) : null}
 
-        {relatedServices.length > 0 ? (
+        {doctor.team !== "founder" && relatedServices.length > 0 ? (
           <div className="mt-6">
             <ul className={styles.pills}>
               {relatedServices.map((service) => (
@@ -181,16 +181,18 @@ export function DoctorProfileContent({
           <Button href="/contact#contact-form" variant="primary" className={styles.bookButton}>
             Book a Consultation
           </Button>
-          <Link
-            href={`/doctors/${doctor.slug}`}
-            className="group inline-flex items-center gap-1.5 font-body text-sm font-semibold text-ink transition-colors duration-[var(--duration-fast)] hover:text-terracotta-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus-ring)]"
-          >
-            <span className="border-b border-current/40 pb-0.5 group-hover:border-current">View Full Profile</span>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-signature)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
+          {hasDoctorProfilePage(doctor.slug) ? (
+            <Link
+              href={`/doctors/${doctor.slug}`}
+              className="group inline-flex items-center gap-1.5 font-body text-sm font-semibold text-ink transition-colors duration-[var(--duration-fast)] hover:text-terracotta-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus-ring)]"
+            >
+              <span className="border-b border-current/40 pb-0.5 group-hover:border-current">View Full Profile</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-signature)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          ) : null}
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/lucide";
+import { isDoctorProfileHref } from "@/content/doctors-content";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import type { ComponentProps } from "react";
 import styles from "./clinician-spotlight.module.css";
@@ -88,13 +89,15 @@ export function ClinicianSpotlight({
                 <span>{lead.cta.label}</span>
                 <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
               </Link>
-              <Link
-                href={lead.profileHref}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-4 py-2.5 font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:w-auto"
-              >
-                <span>View profile</span>
-                <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
-              </Link>
+              {isDoctorProfileHref(lead.profileHref) ? (
+                <Link
+                  href={lead.profileHref}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-4 py-2.5 font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:w-auto"
+                >
+                  <span>View profile</span>
+                  <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import styles from "./lactation-page.module.css";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { LactationHero } from "./lactation-hero";
 import { LactationIntro } from "./lactation-intro";
 import { LactationCovers } from "./lactation-covers";
@@ -59,6 +60,7 @@ export function LactationLandingPage() {
       <LactationSafety />
 
       {/* Section 12 — Frequently Asked Questions */}
+      <ServiceVideosSection slug="lactation" />
       <LactationFaq />
 
       {/* Section 13 — Final Consultation CTA */}

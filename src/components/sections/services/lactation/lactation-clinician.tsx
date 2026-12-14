@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "@/components/ui/lucide";
+import { isDoctorProfileHref } from "@/content/doctors-content";
 import { lactationClinicians } from "@/content/pages/lactation";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { CareTeamCard } from "../care-team-card";
@@ -92,13 +93,15 @@ export function LactationClinician() {
                     <span className="min-w-0 text-balance">{lead.cta.label}</span>
                     <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
                   </Link>
-                  <Link
-                    href={lead.profileHref}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-4 py-2.5 font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:w-auto"
-                  >
-                    <span>View profile</span>
-                    <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
-                  </Link>
+                  {isDoctorProfileHref(lead.profileHref) ? (
+                    <Link
+                      href={lead.profileHref}
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-4 py-2.5 font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:w-auto"
+                    >
+                      <span>View profile</span>
+                      <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </div>

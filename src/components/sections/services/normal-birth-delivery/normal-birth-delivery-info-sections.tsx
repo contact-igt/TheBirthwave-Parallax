@@ -5,7 +5,7 @@ import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
-import { doctors } from "@/content/doctors-content";
+import { doctors, hasDoctorProfilePage } from "@/content/doctors-content";
 import { NormalBirthReveal } from "./normal-birth-delivery-reveal";
 
 export function NormalBirthCareTeam() {
@@ -51,7 +51,9 @@ export function NormalBirthCareTeam() {
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <Button href={primaryCta.href} variant="primary" className="max-w-full whitespace-normal">{primaryCta.label}</Button>
-            <CtaLink href={`/doctors/${doctor.slug}`}>{secondaryCtaLabel}</CtaLink>
+            {hasDoctorProfilePage(doctor.slug) ? (
+              <CtaLink href={`/doctors/${doctor.slug}`}>{secondaryCtaLabel}</CtaLink>
+            ) : null}
           </div>
           <p className="mx-auto mt-4 text-center text-sm italic text-ink-soft">{footnote}</p>
         </div>

@@ -75,6 +75,16 @@ export function CareServiceHero({
   const sectionRef = useRef<HTMLElement>(null);
   const headingId = id ? `${id}-heading` : "care-service-hero-heading";
   const paragraphs = typeof body === "string" ? [body] : (body ?? []);
+  const displayHeadline =
+    typeof heading === "string" ? (
+      heading
+    ) : (
+      <>
+        {heading[0]}{" "}
+        <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
+        {heading[2] ? ` ${heading[2]}` : null}
+      </>
+    );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -99,41 +109,25 @@ export function CareServiceHero({
       <div className="container-birthwave pt-[calc(var(--header-height)+2rem)] pb-14 lg:pt-[calc(var(--header-height)+2.5rem)] lg:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="max-w-xl" data-hero-copy>
-            <p className="eyebrow">{eyebrow}</p>
             {seoH1 ? (
               <>
-                <p className={`${styles.display} ${styles.h1} mt-5`}>
-                  {typeof heading === "string" ? heading : (
-                    <>
-                      {heading[0]}{" "}
-                      <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
-                      {heading[2] ? ` ${heading[2]}` : null}
-                    </>
-                  )}
-                </p>
-                <h1 id={headingId} className={`mt-4 ${styles.leadH1}`}>
+                <h1 id={headingId} className="eyebrow">
                   {seoH1}
                 </h1>
+                <p className={`${styles.display} ${styles.h1} mt-5`}>
+                  {displayHeadline}
+                </p>
               </>
             ) : (
-              <h1 id={headingId} className={`${styles.display} ${styles.h1} mt-5`}>
-                {typeof heading === "string" ? heading : (
-                  <>
-                    {heading[0]}{" "}
-                    <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
-                    {heading[2] ? ` ${heading[2]}` : null}
-                  </>
-                )}
-              </h1>
+              <>
+                <p className="eyebrow">{eyebrow}</p>
+                <h1 id={headingId} className={`${styles.display} ${styles.h1} mt-5`}>
+                  {displayHeadline}
+                </h1>
+              </>
             )}
             {supporting ? (
-              <p
-                className={
-                  seoH1
-                    ? "mt-3 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink"
-                    : "mt-6 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink"
-                }
-              >
+              <p className="mt-6 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink">
                 {supporting}
               </p>
             ) : null}

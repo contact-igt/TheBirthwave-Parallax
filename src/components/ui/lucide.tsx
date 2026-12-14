@@ -19,7 +19,7 @@ export type LucideIcon = ComponentType<
 
 export const {
   Activity, AlertCircle, AlertTriangle, ArrowDown, ArrowLeft, ArrowRight,
-  ArrowUpRight, Baby, Bath, Bed, BookOpen, Brain, Calendar, CalendarCheck,
+  ArrowUpRight, Award, Baby, Bath, Bed, BookOpen, Brain, Calendar, CalendarCheck,
   CalendarClock, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft,
   ChevronRight, CircleAlert, CircleDashed, CircleHelp, Clipboard, ClipboardCheck,
   ClipboardList, ClipboardPlus, Clock, CloudSun, Compass, CreditCard, Cross,

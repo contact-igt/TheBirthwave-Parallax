@@ -1,5 +1,6 @@
 import styles from "./gynaecology-page.module.css";
 import { GynaecologyPageMotion } from "./gynaecology-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { GynaecologyHero } from "./gynaecology-hero";
 import { GynaecologyWho } from "./gynaecology-who";
 import { GynaecologyCovers } from "./gynaecology-covers";
@@ -54,6 +55,7 @@ export function GynaecologyLandingPage() {
       <GynaecologyPractical />
 
       {/* Section 11 — Frequently Asked Questions */}
+      <ServiceVideosSection slug="gynaecology" />
       <GynaecologyFaq />
 
       {/* Section 12 — Final Consultation CTA */}

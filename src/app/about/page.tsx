@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
 import { AboutCinematicCanvas } from "@/components/sections/about/about-cinematic-canvas";
 import { AboutFounderStory } from "@/components/sections/about/about-founder-story";
+import { AwardsSection } from "@/components/sections/awards/awards-section";
 import { AboutInsideClinic } from "@/components/sections/about/about-inside-clinic";
 import { AboutHowWeCare } from "@/components/sections/about/about-how-we-care";
 import { AboutTeamPreview } from "@/components/sections/about/about-team-preview";
@@ -14,6 +15,7 @@ import styles from "./about-backgrounds.module.css";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
+  awardVideosStructuredData,
   breadcrumbStructuredData,
   webPageStructuredData,
 } from "@/lib/structured-data";
@@ -55,9 +57,13 @@ export default function AboutPage() {
           { name: "About Us", path: "/about" },
         ])}
       />
+      {awardVideosStructuredData().map((video) => (
+        <JsonLd key={video.contentUrl} data={video} />
+      ))}
       <div className={styles.page}>
       <AboutCinematicCanvas />
       <AboutFounderStory />
+      <AwardsSection />
       <AboutInsideClinic />
       <AboutHowWeCare />
       <AboutTeamPreview />

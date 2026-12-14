@@ -17,9 +17,11 @@ export function GynaecologyHero() {
       <div className="container-birthwave">
         <div className="grid items-center gap-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
           <div className={`max-w-xl ${styles.heroCopy}`}>
-            <p className="eyebrow">{gynaecologyHero.eyebrow}</p>
+            <h1 id="gynaecology-hero-heading" className="eyebrow">
+              {gynaecologyHero.heading}
+            </h1>
 
-            <p className="mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink">
+            <p className={`mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink ${styles.heroDisplayTitle}`}>
               {gynaecologyHero.headingLead}{" "}
               <span className="serif-emphasis font-medium text-terracotta-deep">
                 {gynaecologyHero.headingEmphasis}
@@ -27,14 +29,7 @@ export function GynaecologyHero() {
               {gynaecologyHero.headingTail}
             </p>
 
-            <h1
-              id="gynaecology-hero-heading"
-              className={`mt-4 ${styles.heroLeadH1}`}
-            >
-              {gynaecologyHero.heading}
-            </h1>
-
-            <div className="mt-3 space-y-2.5 text-[0.9375rem] leading-[1.65] text-ink-soft">
+            <div className="mt-5 space-y-2.5 text-[0.9375rem] leading-[1.65] text-ink-soft">
               {gynaecologyHero.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

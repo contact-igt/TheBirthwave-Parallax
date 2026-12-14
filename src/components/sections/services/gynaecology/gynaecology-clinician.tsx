@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/lucide";
+import { hasDoctorProfilePage } from "@/content/doctors-content";
 import { gynaecologyClinicians } from "@/content/pages/gynaecology";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { GynaecologyReveal } from "./gynaecology-reveal";
@@ -76,13 +77,15 @@ export function GynaecologyClinician() {
                       <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
                         {clinician.name}
                       </h3>
-                      <Link
-                        href={`/doctors/${clinician.id}`}
-                        className="inline-flex items-center gap-1 font-body text-xs font-medium text-terracotta-deep underline underline-offset-4 hover:text-ink"
-                      >
-                        <span>View profile</span>
-                        <ArrowRight aria-hidden="true" className="size-3" />
-                      </Link>
+                      {hasDoctorProfilePage(clinician.id) ? (
+                        <Link
+                          href={`/doctors/${clinician.id}`}
+                          className="inline-flex items-center gap-1 font-body text-xs font-medium text-terracotta-deep underline underline-offset-4 hover:text-ink"
+                        >
+                          <span>View profile</span>
+                          <ArrowRight aria-hidden="true" className="size-3" />
+                        </Link>
+                      ) : null}
                     </div>
 
                     <p className="mt-1 font-body text-xs font-medium text-ink-soft">

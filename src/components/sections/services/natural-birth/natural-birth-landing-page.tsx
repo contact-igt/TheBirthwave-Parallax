@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { NaturalBirthHero } from "./natural-birth-hero";
 import { NaturalBirthApproach } from "./natural-birth-approach";
 import { NaturalBirthPreferences } from "./natural-birth-preferences";
@@ -40,6 +41,7 @@ export function NaturalBirthLandingPage() {
       <NaturalBirthJourney />
       <NaturalBirthClinician />
       <NaturalBirthPracticalInformation />
+      <ServiceVideosSection slug="natural-birth" />
       <NaturalBirthFaq />
       <NaturalBirthEnquiry />
       <NaturalBirthRelatedCare />

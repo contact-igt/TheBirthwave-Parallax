@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/lucide";
+import { isDoctorProfileHref } from "@/content/doctors-content";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 
 type CareTeamMember = {
@@ -34,6 +35,9 @@ export function CareTeamCard({
   const pathwayWords = (doctor.pathwayLabel ?? "").split(" ");
   const pathwayLastWord = pathwayWords.pop();
   const pathwayLeadingText = pathwayWords.join(" ");
+
+  const showProfileLink = isDoctorProfileHref(doctor.profileHref);
+  const showPathwayLink = Boolean(doctor.pathwayHref && doctor.pathwayLabel);
 
   return (
     <article
@@ -76,30 +80,34 @@ export function CareTeamCard({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3 border-t border-[var(--color-border)] pt-4 sm:justify-between">
-        <Link
-          href={doctor.profileHref}
-          aria-label={`View profile for ${doctor.name}`}
-          className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-3.5 py-2 text-center font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:min-h-9 sm:w-auto"
-        >
-          <span>View profile</span>
-          <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
-        </Link>
-        {doctor.pathwayHref && doctor.pathwayLabel && (
-          <Link
-            href={doctor.pathwayHref}
-            className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-sky/30 bg-[color-mix(in_srgb,var(--color-sky)_8%,var(--color-paper))] px-3 py-2 text-center font-body text-[0.6875rem] leading-snug font-semibold text-sky-deep transition-colors hover:border-sky/55 hover:bg-[color-mix(in_srgb,var(--color-sky)_14%,var(--color-paper))] sm:min-h-9 sm:w-auto sm:px-3.5 sm:text-xs"
-          >
-            <span className="min-w-0 text-balance">
-              {pathwayLeadingText ? `${pathwayLeadingText} ` : ""}
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <span>{pathwayLastWord}</span>
-                <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+      {(showProfileLink || showPathwayLink) ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 border-t border-[var(--color-border)] pt-4 sm:justify-between">
+          {showProfileLink ? (
+            <Link
+              href={doctor.profileHref}
+              aria-label={`View profile for ${doctor.name}`}
+              className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-paper-dim px-3.5 py-2 text-center font-body text-xs font-semibold text-terracotta-deep transition-colors hover:bg-terracotta/20 sm:min-h-9 sm:w-auto"
+            >
+              <span>View profile</span>
+              <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
+            </Link>
+          ) : null}
+          {doctor.pathwayHref && doctor.pathwayLabel && (
+            <Link
+              href={doctor.pathwayHref}
+              className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-sky/30 bg-[color-mix(in_srgb,var(--color-sky)_8%,var(--color-paper))] px-3 py-2 text-center font-body text-[0.6875rem] leading-snug font-semibold text-sky-deep transition-colors hover:border-sky/55 hover:bg-[color-mix(in_srgb,var(--color-sky)_14%,var(--color-paper))] sm:min-h-9 sm:w-auto sm:px-3.5 sm:text-xs"
+            >
+              <span className="min-w-0 text-balance">
+                {pathwayLeadingText ? `${pathwayLeadingText} ` : ""}
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span>{pathwayLastWord}</span>
+                  <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+                </span>
               </span>
-            </span>
-          </Link>
-        )}
-      </div>
+            </Link>
+          )}
+        </div>
+      ) : null}
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import styles from "./pregnancy-backgrounds.module.css";
 import { PregnancyPageMotion } from "./pregnancy-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { PregnancyAntenatalHero } from "./pregnancy-antenatal-hero";
 import { PregnancyAntenatalIntro } from "./pregnancy-antenatal-intro";
 import { PregnancyAntenatalCareIncludes, PregnancyAntenatalFirstConsultation } from "./pregnancy-antenatal-care-includes";
@@ -46,6 +47,7 @@ export function PregnancyAntenatalLandingPage() {
       <PregnancyAntenatalFirstConsultation />
       <PregnancyAntenatalClinician />
       <PregnancyAntenatalApproach />
+      <ServiceVideosSection slug="pregnancy-antenatal-care" />
       <PregnancyAntenatalFaq />
       <PregnancyAntenatalVisit />
       <PregnancyAntenatalAppointment />

@@ -4,7 +4,8 @@ import { PageShell } from "@/components/layout/page-shell";
 import { ServicePageTemplate } from "@/features/services/service-page-template";
 import { services, getServiceBySlug } from "@/content/services-content";
 import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { getServiceVideos } from "@/content/service-videos";
 import { isIndexableServiceSlug } from "@/lib/service-indexing-policy";
 import { PregnancyAntenatalLandingPage } from "@/components/sections/services/pregnancy-antenatal/pregnancy-antenatal-landing-page";
 import { BirthPreparationLandingPage } from "@/components/sections/services/birth-preparation/birth-preparation-landing-page";
@@ -24,6 +25,7 @@ import {
   breadcrumbStructuredData,
   faqStructuredData,
   serviceStructuredData,
+  videoObjectStructuredData,
 } from "@/lib/structured-data";
 import { fertilityFaq } from "@/content/pages/fertility-preconception";
 import { gynaecologyFaq } from "@/content/pages/gynaecology";
@@ -159,6 +161,8 @@ export default async function ServiceDetailPage({
   const faqItems = isIndexableServiceSlug(slug)
     ? (SERVICE_FAQ_ITEMS[slug] ?? service.faq?.items)
     : service.faq?.items;
+  const serviceVideos = getServiceVideos(slug).filter((video) => Boolean(video.uploadDate));
+  const pageUrl = absoluteUrl(`/services/${slug}`);
 
   return (
     <PageShell>
@@ -179,6 +183,9 @@ export default async function ServiceDetailPage({
           )}
         />
       ) : null}
+      {serviceVideos.map((video) => (
+        <JsonLd key={video.id} data={videoObjectStructuredData(video, pageUrl)} />
+      ))}
       {slug === "pregnancy-antenatal-care" ? (
         <PregnancyAntenatalLandingPage />
       ) : slug === "birth-preparation" ? (

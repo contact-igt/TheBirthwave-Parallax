@@ -1,5 +1,6 @@
 import styles from "./postpartum-page.module.css";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { PostpartumHero } from "./postpartum-care-hero";
 import { PostpartumIntro } from "./postpartum-care-intro";
 import { PostpartumCovers } from "./postpartum-care-covers";
@@ -59,6 +60,7 @@ export function PostpartumLandingPage() {
       <PostpartumClinician />
 
       {/* Section 12 — Frequently Asked Questions */}
+      <ServiceVideosSection slug="postpartum-care" />
       <PostpartumFaq />
 
       {/* Section 13 — Final Consultation CTA */}

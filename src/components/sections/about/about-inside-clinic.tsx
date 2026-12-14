@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { aboutInsideClinic } from "@/content/about-clinic-content";
 import { CtaLink } from "@/components/ui/cta-link";
 import { useReducedMotion } from "@/motion/reduced-motion";
-import { ensureScrollTriggerRegistered, gsap, SIGNATURE_EASE } from "@/motion/gsap-scroll";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 
 /**
  * "Inside The BirthWave" — A large, responsive clinic video showcase.
@@ -101,50 +101,65 @@ export function AboutInsideClinic() {
     const frame = videoFrameRef.current;
     if (!section || !frame) return;
 
-    ensureScrollTriggerRegistered();
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    let cancelled = false;
+    let ctx: { revert: () => void } | undefined;
 
-      // Desktop: subtle scroll-expand (keeps video undistorted and controls stable)
-      mm.add("(min-width: 769px)", () => {
-        gsap.fromTo(
-          frame,
-          { scale: 0.94, opacity: 0.92 },
-          {
-            scale: 1,
-            opacity: 1,
-            ease: SIGNATURE_EASE,
-            scrollTrigger: {
-              trigger: section,
-              start: "top 85%",
-              end: "top 35%",
-              scrub: 0.5,
-            },
-          },
-        );
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, SIGNATURE_EASE }) => {
+        if (cancelled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        ensureScrollTriggerRegistered();
+        ctx = gsap.context(() => {
+          const mm = gsap.matchMedia();
+
+          // Desktop: subtle scroll-expand (keeps video undistorted and controls stable)
+          mm.add("(min-width: 769px)", () => {
+            gsap.fromTo(
+              frame,
+              { scale: 0.94, opacity: 0.92 },
+              {
+                scale: 1,
+                opacity: 1,
+                ease: SIGNATURE_EASE,
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 85%",
+                  end: "top 35%",
+                  scrub: 0.5,
+                },
+              },
+            );
+          });
+
+          // Mobile: simple short fade-in only if the frame is still below the trigger line
+          mm.add("(max-width: 768px)", () => {
+            if (frame.getBoundingClientRect().top <= window.innerHeight * 0.88) return;
+            gsap.fromTo(
+              frame,
+              { opacity: 0, y: 16 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                ease: "power2.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: frame,
+                  start: "top 88%",
+                  once: true,
+                },
+              },
+            );
+          });
+        }, section);
       });
+    });
 
-      // Mobile: simple short fade-in
-      mm.add("(max-width: 768px)", () => {
-        gsap.fromTo(
-          frame,
-          { opacity: 0, y: 16 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: frame,
-              start: "top 88%",
-              toggleActions: "play none none none",
-            },
-          },
-        );
-      });
-    }, section);
-
-    return () => ctx.revert();
+    return () => {
+      cancelled = true;
+      cancelSchedule();
+      ctx?.revert();
+    };
   }, [reducedMotion]);
 
   const handlePause = () => {

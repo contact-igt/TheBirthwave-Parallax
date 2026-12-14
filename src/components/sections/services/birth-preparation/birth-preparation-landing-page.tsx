@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { BirthPrepHero } from "./birth-preparation-hero";
 import { BirthPrepIntro } from "./birth-preparation-intro";
 import { BirthPrepWho } from "./birth-preparation-who";
@@ -73,6 +74,7 @@ export function BirthPreparationLandingPage() {
       <BirthPrepProgramme />
 
       {/* SECTION 10 — FREQUENTLY ASKED QUESTIONS */}
+      <ServiceVideosSection slug="birth-preparation" />
       <BirthPrepFaq />
 
       {/* SECTION 11 — CONNECTED CARE */}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/lucide";
+import { hasDoctorProfilePage } from "@/content/doctors-content";
 import type { ServiceContent } from "@/content/services-content";
 import { CareServiceHero } from "@/components/sections/services/care-service-hero";
 import { ServiceFaqSection } from "@/components/sections/services/shared/service-faq-section";
@@ -104,17 +105,19 @@ export function ServicePageTemplate({ service }: { service: ServiceContent }) {
                   <p className="mt-4 text-base leading-[var(--leading-relaxed)] text-ink-soft">
                     {service.clinician.summary}
                   </p>
-                  <div className="mt-5">
-                    <Link
-                      href={`/doctors/${service.clinician.slug}`}
-                      className="group inline-flex items-center gap-1.5 font-body text-sm font-semibold text-terracotta-deep hover:text-ink"
-                    >
-                      <span className="border-b border-current/40 pb-0.5 group-hover:border-current">
-                        View clinician profile
-                      </span>
-                      <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </Link>
-                  </div>
+                  {hasDoctorProfilePage(service.clinician.slug) ? (
+                    <div className="mt-5">
+                      <Link
+                        href={`/doctors/${service.clinician.slug}`}
+                        className="group inline-flex items-center gap-1.5 font-body text-sm font-semibold text-terracotta-deep hover:text-ink"
+                      >
+                        <span className="border-b border-current/40 pb-0.5 group-hover:border-current">
+                          View clinician profile
+                        </span>
+                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                      </Link>
+                    </div>
+                  ) : null}
                 </section>
               ) : null}
 
@@ -160,7 +163,7 @@ export function ServicePageTemplate({ service }: { service: ServiceContent }) {
       {service.bookingCta ? (
         <section
           aria-labelledby={`${service.slug}-cta-heading`}
-          className="border-t border-[var(--color-border)] bg-paper [padding-block:var(--space-section-sm)]"
+          className="relative border-t border-[var(--color-border)] bg-paper [padding-block:var(--space-section-sm)]"
         >
           <div className="container-birthwave flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">

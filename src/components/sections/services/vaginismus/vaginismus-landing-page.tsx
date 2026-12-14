@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import styles from "./vaginismus-page.module.css";
 import { VaginismusPageMotion } from "./vaginismus-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { VaginismusHero } from "./vaginismus-hero";
 import { VaginismusWhatIs } from "./vaginismus-what-is";
 import { VaginismusWho } from "./vaginismus-who";
@@ -69,6 +70,7 @@ export function VaginismusLandingPage() {
       <VaginismusPractical />
 
       {/* Section 10 — Good to Know (20 FAQs) */}
+      <ServiceVideosSection slug="vaginismus" />
       <VaginismusFaq />
 
       {/* Section 11 — Connected Women's Health Support */}

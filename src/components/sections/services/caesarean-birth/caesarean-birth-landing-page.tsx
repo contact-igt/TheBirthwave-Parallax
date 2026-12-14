@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { CaesareanBirthHero } from "./caesarean-birth-hero";
 import { CaesareanBirthEnquiry, CaesareanBirthMobileEnquiryBar } from "./caesarean-birth-enquiry";
 import {
@@ -29,6 +30,7 @@ export function CaesareanBirthLandingPage() {
       <CaesareanBirthRecovery />
       <CaesareanBirthConsultation />
       <CaesareanBirthClinician />
+      <ServiceVideosSection slug="caesarean-birth" />
       <CaesareanBirthFaq />
       <CaesareanBirthEnquiry />
       <CaesareanBirthRelatedCare />
