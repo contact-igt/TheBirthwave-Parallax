@@ -38,17 +38,17 @@ export const nutritionImagery = {
       "linear-gradient(145deg, color-mix(in srgb, var(--color-coral) 18%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper-dim)))",
   },
   nutrition: {
-    src: "/images/clinic/consultation2.webp",
-    alt: "A visitor speaks with a care professional during a consultation at The Birthwave.",
-    objectPosition: "center 54%",
+    src: "/images/clinic/education.webp",
+    alt: "A clinician writes notes during a pregnancy care consultation at The Birthwave.",
+    objectPosition: "center 50%",
     placeholderLabel: "Everyday pregnancy nutrition — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
   },
   firstStep: {
-    src: "/images/web-ready/exp07705.jpg",
-    alt: "A clinician and a visitor sit across a desk during a consultation at The Birthwave.",
-    objectPosition: "50% 50%",
+    src: "/images/clinic/consultation3.webp",
+    alt: "A woman and her partner discuss pregnancy care with a Birthwave clinician.",
+    objectPosition: "center 50%",
     placeholderLabel: "First consultation — placeholder",
     gradient:
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",

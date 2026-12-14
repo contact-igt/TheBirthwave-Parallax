@@ -29,10 +29,10 @@ export function NewbornEverydayCare() {
             <Button href="#newborn-everyday-topics" className="mt-6 rounded-full">Explore Our Care</Button>
           </div>
           <figure className="overflow-hidden rounded-tl-panel rounded-tr-md rounded-br-panel rounded-bl-md bg-paper-dim p-2 sm:p-3">
-            <div className="relative aspect-[5/3] overflow-hidden rounded-[inherit]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[inherit]">
               <Image
-                src="/images/services/newborn-everyday-care-v1.webp"
-                alt="Illustration of a father holding his newborn beside a window at home."
+                src="/images/doctors/dr-deepika.PNG"
+                alt="Dr. Deepika Sivathanu, paediatrician."
                 fill
                 sizes="(max-width: 1023px) 92vw, 46vw"
                 className="object-cover object-center"

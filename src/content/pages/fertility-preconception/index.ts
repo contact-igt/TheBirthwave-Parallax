@@ -19,9 +19,9 @@ export const fertilityImagery = {
     objectPosition: "50% 45%",
   },
   covers: {
-    src: "/images/web-ready/fertility2.jpg",
-    alt: "A woman and a clinician in pink scrubs sit close together at a wooden table, writing in an open notebook.",
-    objectPosition: "50% 40%",
+    src: "/images/clinic/observation.webp",
+    alt: "A clinician speaking with a couple during a clinic consultation.",
+    objectPosition: "50% 72%",
   },
 } as const;
 

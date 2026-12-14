@@ -39,7 +39,7 @@ export function NormalBirthPreparation() {
 
           <figure className="relative isolate mx-3 before:absolute before:inset-0 before:-z-10 before:-rotate-6 before:rounded-[44%_30%_45%_25%] before:bg-terracotta/15 after:pointer-events-none after:absolute after:inset-0 after:rotate-6 after:rounded-[43%_24%_46%_26%] after:border after:border-terracotta/45">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[42%_25%_44%_26%]">
-              <Image src="/images/services/normal-birth-preparation-portrait.webp" alt="Illustration of an expectant mother seated with her hands resting on her belly." fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />
+              <Image src="/images/clinic/consultation.webp" alt="A patient speaks with a clinician during a BirthWave consultation." fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover object-center" />
             </div>
             <span className="absolute -start-3 top-[18%] z-10 grid size-14 place-items-center rounded-full border-4 border-paper bg-[#f7dfd6] text-terracotta-deep sm:size-20">
               <Baby aria-hidden="true" className="size-7 sm:size-10" />

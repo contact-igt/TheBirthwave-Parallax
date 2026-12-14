@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CalendarDays, Phone } from "@/components/ui/lucide";
+import { ArrowRight, CalendarDays, Phone } from "@/components/ui/lucide";
 import { InstagramIcon, YouTubeIcon } from "@/components/layout/site-footer";
 import { contactDirectDetails } from "@/content/contact-content";
 import { footer } from "@/content/site-content";
@@ -45,9 +45,17 @@ export function SiteActionRail() {
           return (
             <li key={id}>
               {action.internal ? (
-                <Link className={className} href={action.href} aria-label={action.label} title={action.title}>{action.icon}</Link>
+                <Link className={className} href={action.href} aria-label={action.label} title={action.title}>
+                  <span className={styles.iconWrap}>{action.icon}</span>
+                  <span className={styles.label}>{action.title}</span>
+                  <ArrowRight aria-hidden="true" className={styles.arrow} />
+                </Link>
               ) : (
-                <a className={className} href={action.href} aria-label={action.label} title={action.title} target={action.external ? "_blank" : undefined} rel={action.external ? "noopener noreferrer" : undefined}>{action.icon}</a>
+                <a className={className} href={action.href} aria-label={action.label} title={action.title} target={action.external ? "_blank" : undefined} rel={action.external ? "noopener noreferrer" : undefined}>
+                  <span className={styles.iconWrap}>{action.icon}</span>
+                  <span className={styles.label}>{action.title}</span>
+                  <ArrowRight aria-hidden="true" className={styles.arrow} />
+                </a>
               )}
             </li>
           );

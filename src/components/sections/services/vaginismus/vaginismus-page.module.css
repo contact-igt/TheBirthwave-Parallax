@@ -196,17 +196,17 @@ h3.paceStepTitle {
   .consultationStepCard:hover {
     transform: translateY(-5px);
     border-color: color-mix(in srgb, var(--color-terracotta) 70%, var(--color-ink));
-    background: linear-gradient(145deg, color-mix(in srgb, var(--color-ink) 88%, var(--color-terracotta-deep)), color-mix(in srgb, var(--color-ink) 96%, black));
-    box-shadow: 0 22px 40px -24px rgba(34, 23, 19, 0.48), 0 8px 20px -14px rgba(140, 75, 53, 0.32);
+    background: linear-gradient(145deg, #fffdfa, color-mix(in srgb, var(--vaginismus-rose-wash) 46%, white));
+    box-shadow: 0 18px 34px -25px rgba(74, 45, 36, 0.3), 0 7px 18px -14px rgba(140, 75, 53, 0.22);
   }
   .consultationStepCard:hover .consultationStepNumber {
     transform: scale(1.08) rotate(-3deg);
-    background: var(--color-terracotta-deep);
-    color: var(--color-paper);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-terracotta-deep) 14%, transparent);
+    background: color-mix(in srgb, var(--color-terracotta) 24%, white);
+    color: var(--color-terracotta-deep);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-terracotta) 12%, transparent);
   }
-  .consultationStepCard:hover h3,
-  .consultationStepCard:hover p { color: var(--color-paper); }
+  .consultationStepCard:hover h3 { color: var(--color-ink); }
+  .consultationStepCard:hover p { color: var(--color-ink-soft); }
 }
 @media (prefers-reduced-motion: reduce) {
   .consultationStepCard, .consultationStepNumber { transition: none; }
@@ -355,19 +355,19 @@ h3.comparisonTableHeading {
   .pillar:hover {
     transform: translateY(-6px);
     border-color: color-mix(in srgb, var(--color-terracotta) 72%, var(--color-ink));
-    background: linear-gradient(145deg, color-mix(in srgb, var(--color-ink) 88%, var(--color-terracotta-deep)), color-mix(in srgb, var(--color-ink) 96%, black));
-    color: var(--color-paper);
-    box-shadow: 0 26px 48px -26px rgba(34, 23, 19, 0.54), 0 10px 22px -15px rgba(140, 75, 53, 0.34);
+    background: linear-gradient(145deg, #fffdfa, color-mix(in srgb, var(--vaginismus-rose-wash) 46%, white));
+    color: var(--color-ink);
+    box-shadow: 0 20px 38px -26px rgba(74, 45, 36, 0.3), 0 8px 18px -14px rgba(140, 75, 53, 0.22);
   }
   .pillar:hover .pillarNumber {
     transform: scale(1.08) rotate(-3deg);
-    background: var(--color-terracotta-deep);
-    color: var(--color-paper);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-terracotta-deep) 14%, transparent);
+    background: color-mix(in srgb, var(--color-terracotta) 24%, white);
+    color: var(--color-terracotta-deep);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-terracotta) 12%, transparent);
   }
-  .pillar:hover .pillarTitle,
-  .pillar:hover p { color: var(--color-paper); }
-  .pillar:hover > div > div { border-top-color: rgba(255, 255, 255, 0.22); }
+  .pillar:hover .pillarTitle { color: var(--color-ink); }
+  .pillar:hover p { color: var(--color-ink-soft); }
+  .pillar:hover > div > div { border-top-color: var(--color-border); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pillar,

@@ -45,4 +45,11 @@ next-env.d.ts
 /docs/blog-qa/
 /.next-*/
 
+# Local acceptance-test scratch files and browser profile data
+/phase-10-final-acceptance/tmp/
+/phase-10-final-acceptance/evidence/FRESH_CAPTURE_ATTEMPT.md
+
+# Local audit and remediation working artifacts (reports, exports, drafts, and checksums)
+/phase-*/
+
 .superpowers/

@@ -151,17 +151,17 @@
   }
 }
 
-/* Preserve heading contrast on the consultation rows' dark hover surface. */
-.stepTitleOnDarkHover {
+/* Keep the consultation row heading aligned with the light hover surface. */
+.stepTitleOnHover {
   transition: color 300ms ease-out;
 }
 
-:global(.group:hover) .stepTitleOnDarkHover {
-  color: var(--color-paper);
+:global(.group:hover) .stepTitleOnHover {
+  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stepTitleOnDarkHover {
+  .stepTitleOnHover {
     transition: none;
   }
 }

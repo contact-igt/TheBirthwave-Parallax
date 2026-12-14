@@ -55,14 +55,14 @@ function NumberedRows({ items }: { items: readonly Item[] }) {
       {items.map((item, index) => (
         <article
           key={item.title}
-          className="group relative grid gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white/75 p-5 shadow-[0_8px_24px_-22px_rgba(65,40,30,0.35)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-ink hover:bg-ink hover:shadow-[0_18px_34px_-20px_rgba(36,26,23,0.55)] focus-within:border-ink focus-within:bg-ink motion-reduce:transform-none motion-reduce:transition-none sm:grid-cols-[3.25rem_1fr] sm:gap-5 sm:p-6"
+          className="group relative grid gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white/75 p-5 shadow-[0_8px_24px_-22px_rgba(65,40,30,0.35)] transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta/55 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_14%,var(--color-paper))] focus-within:border-terracotta/55 focus-within:bg-[color-mix(in_srgb,var(--color-terracotta)_14%,var(--color-paper))] motion-reduce:transform-none motion-reduce:transition-none sm:grid-cols-[3.25rem_1fr] sm:gap-5 sm:p-6"
         >
           <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_12%,white)] font-display text-sm font-semibold tabular-nums tracking-[0.12em] text-terracotta-deep transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-paper group-hover:text-terracotta-deep group-focus-within:bg-paper group-focus-within:text-terracotta-deep motion-reduce:transform-none motion-reduce:transition-none">
             {String(index + 1).padStart(2, "0")}
           </span>
           <div className="min-w-0">
-            <h3 className="text-xl font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] group-focus-within:!text-[var(--color-paper)] motion-reduce:transition-none">{item.title}</h3>
-            <p className="mt-2 max-w-2xl text-base leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] group-focus-within:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{item.body}</p>
+            <h3 className="text-xl font-semibold leading-snug text-ink transition-colors duration-300 motion-reduce:transition-none">{item.title}</h3>
+            <p className="mt-2 max-w-2xl text-base leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 motion-reduce:transition-none">{item.body}</p>
           </div>
         </article>
       ))}
