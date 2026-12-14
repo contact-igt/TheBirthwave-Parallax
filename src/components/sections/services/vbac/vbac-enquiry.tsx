@@ -6,7 +6,6 @@ import {
   useEnquirySubmission,
 } from "@/lib/use-enquiry-submission";
 
-import conversion from "../shared/service-conversion.module.css";
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -18,8 +17,7 @@ import { cx } from "@/lib/cx";
 const labelClass = "font-body text-sm font-semibold text-ink-soft";
 const inputClass =
   "w-full rounded-xs border border-[var(--color-border-strong)] bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-soft/50 transition-colors duration-[var(--duration-fast)] focus:border-terracotta-deep focus-visible:outline-none";
-const submitButtonClass =
-  "group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xs bg-terracotta px-6 py-3.5 font-body text-sm font-semibold tracking-[0.08em] text-[var(--color-on-brand)] uppercase transition-colors duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:bg-coral focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
+const submitButtonClass = "group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-terracotta-deep px-7 py-4 font-body text-sm font-semibold tracking-[0.08em] text-paper uppercase shadow-[0_10px_24px_-12px_rgba(74,45,36,0.55)] transition-[background-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_14px_28px_-14px_rgba(36,26,23,0.55)] focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * Section 12 — FINAL CTA:
@@ -63,9 +61,9 @@ export function VbacEnquiry() {
   }
 
   return (
-    <section id="vbac-enquiry" aria-labelledby="vbac-enquiry-heading" data-service-enquiry className={`${conversion.enquiry} relative isolate scroll-mt-[var(--header-height)] bg-[#e8cec2] section-pad`}>
-      <VbacReveal className="container-birthwave grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
-        <div className="max-w-md">
+    <section id="vbac-enquiry" aria-labelledby="vbac-enquiry-heading" data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}>
+      <VbacReveal className="container-birthwave grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+        <div className="min-w-0">
           <p className="eyebrow">{vbacEnquiry.eyebrow}</p>
           <h2 id="vbac-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
             {vbacEnquiry.heading}
@@ -103,7 +101,7 @@ export function VbacEnquiry() {
           </div>
         </div>
 
-        <div id="vbac-form" className="w-full max-w-md rounded-sm bg-paper p-7 sm:p-8">
+        <div id="vbac-form" className="w-full rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_30%,var(--color-border))] bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_58%,color-mix(in_srgb,var(--color-paper-dim)_72%,white)_100%)] p-6 shadow-[0_22px_48px_-30px_rgba(74,45,36,0.32)] sm:p-8">
           <h3 className="mb-6 text-xl font-semibold text-ink">Enquiry Form</h3>
 
           {status === "submitted" ? (

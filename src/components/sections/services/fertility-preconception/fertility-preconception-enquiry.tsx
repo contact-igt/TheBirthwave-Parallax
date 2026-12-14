@@ -8,7 +8,6 @@ import {
   ENQUIRY_SUCCESS_MESSAGE,
 } from "@/lib/use-enquiry-submission";
 
-import conversion from "../shared/service-conversion.module.css";
 
 import { contactPlaceholders } from "@/content/contact-content";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -26,7 +25,7 @@ const inputClass =
 const contactLinkClass =
   "inline-flex min-h-11 items-center rounded-xs !text-terracotta-deep underline underline-offset-4 hover:!text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-deep font-semibold";
 const submitButtonClass =
-  "group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xs bg-terracotta px-6 py-3.5 font-body text-sm font-semibold tracking-[0.08em] text-[var(--color-on-brand)] uppercase transition-colors duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:bg-coral focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
+  "group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-terracotta-deep px-7 py-4 font-body text-sm font-semibold tracking-[0.08em] text-paper uppercase shadow-[0_10px_24px_-12px_rgba(74,45,36,0.55)] transition-[background-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_14px_28px_-14px_rgba(36,26,23,0.55)] focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * Section 11 — Plan Your Next Step.
@@ -72,9 +71,9 @@ export function FertilityEnquiry() {
   }
 
   return (
-    <section id="fertility-enquiry" aria-labelledby="fertility-enquiry-heading" data-service-enquiry className={`${conversion.enquiry} relative isolate scroll-mt-[var(--header-height)] bg-[#e8cec2] section-pad`}>
-      <div className="container-birthwave grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
-        <div className="max-w-md">
+    <section id="fertility-enquiry" aria-labelledby="fertility-enquiry-heading" data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}>
+      <div className="container-birthwave grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="flex min-w-0 flex-col justify-between bg-[linear-gradient(150deg,#fff_0%,color-mix(in_srgb,var(--color-paper)_88%,white)_58%,color-mix(in_srgb,var(--color-paper-dim)_55%,white)_100%)] p-6 sm:p-8 lg:p-10">
           <p className="eyebrow">{fertilityEnquiry.eyebrow}</p>
           <h2 id="fertility-enquiry-heading" className={cx(styles.display, styles.h2, "mt-4")}>
             {fertilityEnquiry.heading}
@@ -104,7 +103,8 @@ export function FertilityEnquiry() {
           </p>
         </div>
 
-        <div className="w-full max-w-md rounded-sm bg-paper p-7 sm:p-8">
+        <div className="w-full border-t border-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-5 sm:p-7 lg:border-t-0 lg:border-l lg:border-l-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] lg:p-8">
+          <div className="rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_62%,color-mix(in_srgb,var(--color-paper-dim)_70%,white)_100%)] p-5 shadow-[0_24px_56px_-30px_rgba(36,26,23,0.5)] sm:p-7 lg:p-8">
           <p className="mb-5 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
             {ENQUIRY_FORM_LABEL}
           </p>
@@ -194,6 +194,7 @@ export function FertilityEnquiry() {
               </button>
             </form>
           )}
+          </div>
         </div>
       </div>
     </section>

@@ -234,7 +234,7 @@ export const doctors: DoctorContent[] = [
     careAreas: ["Vaginismus & Intimate Wellness", "Postpartum Recovery"],
     description: null,
     photo: {
-      src: "/images/doctors/Dr_Adithi_Nair.jpg",
+      src: "/images/doctors/dr-adithinair-new.jpg",
       alt: "Dr. Adithi Nair",
       placeholderLabel: "Dr. Adithi Nair",
     },

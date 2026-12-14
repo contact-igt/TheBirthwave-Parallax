@@ -11,11 +11,11 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const vaginismusImagery = {
   hero: {
-    src: "/images/services/v3.jpg",
-    alt: "A gynaecologist in scrubs leading a clinical session in a hospital.",
+    src: "/images/clinic/EXP07701%20copy.webp",
+    alt: "A clinician speaking with a patient during a private consultation.",
     focalPoint: {
-      mobile: "38% 44%",
-      desktop: "38% 44%",
+      mobile: "50% 64%",
+      desktop: "50% 64%",
     } satisfies HeroFocalPoint,
   },
   "who-this-is-for": {
@@ -29,9 +29,9 @@ export const vaginismusImagery = {
     objectPosition: "50% 40%",
   },
   "care-at-your-pace": {
-    src: "/images/clinic/education.webp",
-    alt: "Woman having a calm supportive consultation",
-    objectPosition: "50% 38%",
+    src: "/images/clinic/consultation3.webp",
+    alt: "A clinician listening as a woman discusses her care in a private consultation.",
+    objectPosition: "50% 54%",
   },
   "first-consultation": {
     src: "/images/services/service6.jpg",

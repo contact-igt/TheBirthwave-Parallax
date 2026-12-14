@@ -36,8 +36,8 @@ export const servicesImagery = {
   },
   "pregnancy-antenatal-faq-visual": {
     src: "/images/services/service6.jpg",
-    alt: "An expectant mother peacefully looking out a sunlit window beside soft linen curtains.",
-    objectPosition: "35% 25%",
+    alt: "A doctor seated in a warm indoor setting.",
+    objectPosition: "50% 48%",
   },
   "pregnancy-antenatal-appointment-bg": {
     src: "/images/services/pregnancy-form-vase.jpg",
@@ -49,11 +49,11 @@ export const servicesImagery = {
     alt: "Hands resting gently on a pregnant belly surrounded by flowing soft terracotta fabric.",
     objectPosition: "left center",
   },
-  // Real workshop and clinic photography for the Birth Preparation page.
+  // Dedicated hero asset used only on the Birth Preparation landing page.
   "birth-prep-landing-hero": {
-    src: "/images/web-ready/exp04711.jpg",
-    alt: "Expectant parents attending a childbirth preparation workshop.",
-    focalPoint: { mobile: "50% 35%", desktop: "50% 35%" },
+    src: "/images/birth-preparation-partner-workshop-hero.jpg",
+    alt: "A birth partner practises supportive touch with an expectant parent during a prenatal workshop.",
+    focalPoint: { mobile: "50% 54%", desktop: "50% 54%" },
   },
   "birth-prep-landing-consultation": {
     src: "/images/web-ready/exp04664.jpg",

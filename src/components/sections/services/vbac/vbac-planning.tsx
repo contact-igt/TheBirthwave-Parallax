@@ -28,14 +28,14 @@ export function VbacAssessmentFactors() {
             const Icon = factorIcons[idx];
             const placement = idx === 3 ? "lg:col-span-2 lg:col-start-2" : idx === 4 ? "lg:col-span-2 lg:col-start-4" : "lg:col-span-2";
             return (
-              <article key={factor.title} className={`group relative flex min-h-72 flex-col items-center rounded-[1.75rem] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,var(--color-border))] bg-white/90 px-6 pb-7 pt-16 text-center shadow-[0_18px_44px_-34px_rgba(65,40,30,0.42)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:border-terracotta-deep hover:bg-ink hover:shadow-[0_28px_54px_-34px_rgba(36,26,23,0.5)] motion-reduce:transform-none motion-reduce:transition-none ${placement}`}>
+              <article key={factor.title} className={`group relative flex min-h-72 flex-col items-center rounded-[1.75rem] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,var(--color-border))] bg-white/90 px-6 pb-7 pt-16 text-center shadow-[0_18px_44px_-34px_rgba(65,40,30,0.42)] transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-terracotta/55 hover:bg-[color-mix(in_srgb,var(--color-terracotta)_14%,var(--color-paper))] motion-reduce:transform-none motion-reduce:transition-none ${placement}`}>
                 <div className="vbac-assessment-icon absolute -top-10 left-1/2 grid size-[5.25rem] -translate-x-1/2 place-items-center rounded-full border-[6px] border-white bg-[linear-gradient(145deg,color-mix(in_srgb,var(--color-paper)_82%,white),color-mix(in_srgb,var(--color-terracotta)_16%,white))] text-terracotta-deep shadow-[0_12px_28px_-14px_rgba(65,40,30,0.46)] transition-colors duration-300" aria-hidden="true">
                   <Icon className="vbac-assessment-icon-svg" size={32} strokeWidth={1.8} />
                 </div>
                 <span className="absolute right-[calc(50%-3.75rem)] top-[-2.5rem] grid size-8 place-items-center rounded-full border-2 border-white bg-terracotta-deep font-body text-xs font-semibold tabular-nums text-paper shadow-sm" aria-hidden="true">0{idx + 1}</span>
-                <h3 style={{ fontSize: "1.125rem" }} className="font-semibold leading-snug text-ink transition-colors duration-300 group-hover:!text-[var(--color-paper)] motion-reduce:transition-none">{factor.title}</h3>
+                <h3 style={{ fontSize: "1.125rem" }} className="font-semibold leading-snug text-ink transition-colors duration-300 motion-reduce:transition-none">{factor.title}</h3>
                 <span className="my-4 h-1 w-12 rounded-full bg-terracotta-deep/80 transition-[width] duration-300 group-hover:w-20 motion-reduce:transition-none" aria-hidden="true" />
-                <p className="text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:!text-[var(--color-paper-dim)] motion-reduce:transition-none">{factor.body}</p>
+                <p className="text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 motion-reduce:transition-none">{factor.body}</p>
               </article>
             );
           })}

@@ -95,7 +95,7 @@ export function NutritionCovers() {
                         width={320}
                         height={320}
                         sizes="(min-width: 1024px) 128px, 112px"
-                        className={`size-28 object-contain mix-blend-multiply transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-110 lg:size-32 ${styles.coverArtwork}`}
+                        className={`size-28 object-contain transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-110 lg:size-32 ${styles.coverArtwork}`}
                       />
                     </div>
 

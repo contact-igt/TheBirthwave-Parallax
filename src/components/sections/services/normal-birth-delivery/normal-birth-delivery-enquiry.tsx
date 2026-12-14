@@ -8,7 +8,6 @@ import {
   ENQUIRY_SUCCESS_MESSAGE,
 } from "@/lib/use-enquiry-submission";
 
-import conversion from "../shared/service-conversion.module.css";
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -19,8 +18,7 @@ import { cx } from "@/lib/cx";
 const labelClass = "font-body text-sm font-semibold text-ink-soft";
 const inputClass =
   "w-full rounded-xs border border-[var(--color-border-strong)] bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-soft/50 transition-colors duration-[var(--duration-fast)] focus:border-terracotta-deep focus-visible:outline-none";
-const submitButtonClass =
-  "group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xs bg-terracotta px-6 py-3.5 font-body text-sm font-semibold tracking-[0.08em] text-[var(--color-on-brand)] uppercase transition-colors duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:bg-coral focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
+const submitButtonClass = "group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-terracotta-deep px-7 py-4 font-body text-sm font-semibold tracking-[0.08em] text-paper uppercase shadow-[0_10px_24px_-12px_rgba(74,45,36,0.55)] transition-[background-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_14px_28px_-14px_rgba(36,26,23,0.55)] focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * Final enquiry form connected to the shared server-side submission endpoint.
@@ -71,10 +69,10 @@ export function NormalBirthEnquiry() {
     <section
       id="nbd-enquiry"
       aria-labelledby="nbd-enquiry-heading"
-      data-service-enquiry className={`${conversion.enquiry} relative isolate scroll-mt-[var(--header-height)] bg-[#e8cec2] section-pad`}
+      data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}
     >
-      <NormalBirthReveal className="container-birthwave grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
-        <div className="max-w-md">
+      <NormalBirthReveal className="container-birthwave grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+        <div className="min-w-0">
           <p className="eyebrow">{normalBirthEnquiry.eyebrow}</p>
           <h2 id="nbd-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
             {normalBirthEnquiry.heading}
@@ -82,7 +80,7 @@ export function NormalBirthEnquiry() {
           <p className="mt-5 text-lg leading-[var(--leading-relaxed)] text-ink-soft">{normalBirthEnquiry.body}</p>
         </div>
 
-        <div className="w-full max-w-md rounded-sm bg-paper p-7 sm:p-8">
+        <div className="w-full rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_30%,var(--color-border))] bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_58%,color-mix(in_srgb,var(--color-paper-dim)_72%,white)_100%)] p-6 shadow-[0_22px_48px_-30px_rgba(74,45,36,0.32)] sm:p-8">
           <p className="mb-5 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
             {ENQUIRY_FORM_LABEL}
           </p>

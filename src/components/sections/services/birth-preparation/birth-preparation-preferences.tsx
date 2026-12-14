@@ -15,7 +15,9 @@ const preferencePrompts = [
 export function BirthPrepPreferences() {
   return (
     <section id="birth-prep-preferences" aria-labelledby="birth-prep-preferences-heading" className="relative isolate overflow-hidden bg-[#fffaf7] section-pad">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[url('/images/services/birth-prep-preferences-illustration-bg-v1.png')] bg-cover bg-center" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#fffaf7]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[54%] bg-[url('/images/birth-preparation-partner-workshop-hero.jpg')] bg-cover bg-[position:center_42%] xl:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[54%] bg-gradient-to-r from-[#fffaf7] via-[#fffaf7]/80 to-[#fffaf7]/15 xl:block" />
       <BirthPrepReveal className="container-birthwave grid gap-10 xl:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)] xl:items-start xl:gap-14">
         <div className="max-w-3xl">
           <p className="eyebrow">{birthPrepPreferences.eyebrow}</p>
@@ -32,7 +34,7 @@ export function BirthPrepPreferences() {
           {preferencePrompts.map(({ title, body, icon: Icon, tint }) => (
             <div key={title} className="grid min-h-28 grid-cols-[4.25rem_1fr_2.5rem] items-center gap-4 rounded-[1.6rem] border border-[#e8cfc4]/75 bg-[#fffaf5]/70 px-4 py-4 shadow-[0_14px_30px_-24px_rgba(111,72,54,0.28)] backdrop-blur-md sm:px-5">
               <span aria-hidden="true" className={`flex size-16 items-center justify-center rounded-full ${tint}`}><Icon className="size-8" strokeWidth={1.55} /></span>
-              <div><h3 className="font-display text-lg font-semibold tracking-[var(--tracking-tight)] text-ink sm:text-xl">{title}</h3><p className="mt-1 text-sm leading-snug text-ink-soft sm:text-base">{body}</p></div>
+              <div><h3 className="font-display !text-base font-semibold tracking-[var(--tracking-tight)] text-ink sm:!text-lg">{title}</h3><p className="mt-1 text-sm leading-snug text-ink-soft sm:text-base">{body}</p></div>
               <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full border border-[#efd8cf] text-terracotta-deep"><ArrowRight className="size-4" strokeWidth={1.8} /></span>
             </div>
           ))}

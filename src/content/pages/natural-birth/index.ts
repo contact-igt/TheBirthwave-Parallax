@@ -19,8 +19,8 @@ export const naturalBirthImagery = {
     } satisfies HeroFocalPoint,
   },
   "preference-not-promise": {
-    src: "/images/web-ready/planning.jpg",
-    alt: "Clinician speaking with patients during a consultation",
+    src: "/images/web-ready/exp04556.jpg",
+    alt: "A midwife supports an expectant parent as they practise a birth position in a class.",
     objectPosition: "50% 50%",
   },
   consultation: {
@@ -39,9 +39,9 @@ export const naturalBirthImagery = {
     objectPosition: "50% 50%",
   },
   flexibility: {
-    src: "/images/web-ready/service3.jpg",
-    alt: "Hands demonstrating reassuring support during a workshop",
-    objectPosition: "50% 50%",
+    src: "/images/web-ready/exp04556.jpg",
+    alt: "A midwife supports an expectant parent as they practise a birth position in a class.",
+    objectPosition: "52% 55%",
   },
   practical: {
     src: "/images/web-ready/space.jpg",

@@ -15,7 +15,7 @@ export function NormalBirthComfort() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full max-h-[38rem] bg-[url('/images/services/normal-birth-comfort-background-v1.webp')] bg-top-left bg-no-repeat bg-size-[auto_38rem] opacity-30 mask-[linear-gradient(to_bottom,black_45%,transparent)] lg:max-h-[64rem] lg:bg-size-[100%_auto] lg:opacity-60"
       />
       <div className="container-birthwave">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.8fr_1fr] lg:gap-12">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.65fr_1fr] lg:gap-10">
           <div className="relative z-10 mx-auto min-w-0 max-w-3xl text-center">
             <p className="eyebrow mx-auto w-fit text-center">{eyebrow}</p>
             <h2 id="nbd-comfort-heading" className="mt-4 text-balance text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">{heading}</h2>
@@ -23,9 +23,9 @@ export function NormalBirthComfort() {
               {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>
-          <figure className="relative mx-auto w-full max-w-lg isolate p-2 before:absolute before:inset-0 before:-z-10 before:-rotate-6 before:rounded-[46%_25%_38%_30%] before:bg-terracotta/20">
+          <figure className="relative mx-auto w-full max-w-lg justify-self-end isolate p-2 before:absolute before:inset-0 before:-z-10 before:-rotate-6 before:rounded-[46%_25%_38%_30%] before:bg-terracotta/20">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[44%_14%_35%_28%/45%_18%_35%_28%]">
-              <Image src="/images/clinic/birthwave-antenatal-movement-coaching.png" alt="Participants practise supported movement at a BirthWave antenatal workshop." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover object-center" />
+              <Image src="/images/clinic/birthwave-antenatal-movement-coaching.png" alt="Participants practise supported movement at a BirthWave antenatal workshop." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover" style={{ objectPosition: "7% 8%" }} />
             </div>
             <Heart aria-hidden="true" className="pointer-events-none absolute start-[12%] top-[25%] size-8 -rotate-12 text-terracotta-deep/70 sm:size-10" />
           </figure>

@@ -22,12 +22,12 @@ export const lactationImagery = {
     objectPosition: "50% 45%",
   },
   understanding: {
-    src: "/images/services/lactation-hospital-mother-newborn.jpg",
-    alt: "A mother holds her newborn while resting in a hospital bed.",
+    src: "/images/clinic/postpartum-consultation.webp",
+    alt: "A doctor discussing postpartum and feeding care with a family.",
     placeholderLabel: "Early feeding journey — placeholder",
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
-    objectPosition: "50% 50%",
+    objectPosition: "18% 68%",
   },
   latching: {
     src: "/images/web-ready/exp04665.jpg",

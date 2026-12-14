@@ -6,6 +6,8 @@ No image-generation tool was available while building this page (the same situat
 
 Already live: `/images/services/newborn-pediatric-care-ai-preview-v1.webp`. Depicts a fictional South Asian Indian father holding his newborn, seated beside the baby's mother, both in conversation with a female paediatrician in a white coat, in a calm, home-adjacent room with soft daylight. Portrait-oriented (~1122x1401); father and newborn occupy the left third, mother centre-left, paediatrician the right third.
 
+The everyday-care section uses Dr. Deepika Sivathanu's existing clinic portrait at `/images/doctors/dr-deepika.PNG`. The prior AI-generated `newborn-everyday-care-v1.webp` has been removed.
+
 ## introduction
 
 Use case: photorealistic-natural. Generate ONE landscape 4:3 editorial photograph-style illustration of a parent noticing and interacting with their baby in a warm everyday environment. Fictional South Asian Indian parent (mother or father) seated in a calm home setting — a nursery corner, living room armchair or sunlit window — gently interacting with their content, awake newborn (eye contact, a soft touch, quiet observation), natural unposed expression, not performing perfect happiness. Warm ivory interior, soft daylight, natural wood furniture, a folded muslin cloth nearby, authentic skin and fabric texture, restrained editorial realism, generous margins for responsive cropping. No second adult required, no medical setting, no visibly unwell baby, no text, logo or watermark. Anatomically correct parent and newborn. Fictional illustrative scene only.
