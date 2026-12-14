@@ -99,7 +99,7 @@ export function PregnancyAntenatalAppointment() {
     <section
       id="appointment"
       aria-labelledby="appointment-heading"
-      data-service-enquiry className={`${conversion.enquiry} ${conversion.pregnancy} relative isolate overflow-hidden scroll-mt-[calc(var(--header-height)+1rem)] pt-32 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 bg-[#FAF3EE]`}
+      data-service-enquiry className={`${conversion.pregnancy} relative isolate overflow-hidden scroll-mt-[calc(var(--header-height)+1rem)] pt-40 pb-16 sm:pt-40 sm:pb-20 lg:pt-40 lg:pb-24 bg-[#FAF3EE]`}
     >
       {/* Decorative organic background curves matching reference screenshot */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -228,8 +228,8 @@ export function PregnancyAntenatalAppointment() {
           </div>
 
           {/* Column 3: White Form Card (right) */}
-          <div className="w-full">
-            <div className="rounded-[28px] bg-white p-6 sm:p-7 md:p-8 shadow-[0_12px_44px_rgba(40,25,20,0.06)] border border-[#F2E8E1]">
+          <div className="w-full rounded-3xl bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-4 shadow-[0_22px_48px_-30px_rgba(36,26,23,0.42)] sm:p-5">
+            <div className="rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_62%,color-mix(in_srgb,var(--color-paper-dim)_70%,white)_100%)] p-5 shadow-[0_24px_56px_-30px_rgba(36,26,23,0.5)] sm:p-7 md:p-8">
               {status === "submitted" ? (
                 <div
                   role="status"
@@ -455,7 +455,7 @@ export function PregnancyAntenatalAppointment() {
                   {/* Row 5: Submit Button */}
                   <button
                     type="submit" disabled={status === "submitting"} aria-busy={status === "submitting"}
-                    className="w-full rounded-xl bg-[#E06D53] hover:bg-[#CF5D43] text-white py-3.5 sm:py-4 px-4 sm:px-6 font-bold text-xs sm:text-[13px] tracking-[0.045em] uppercase leading-snug transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                    className="w-full min-h-12 rounded-full bg-terracotta-deep hover:bg-ink text-paper py-4 px-7 font-body text-sm font-semibold tracking-[0.08em] uppercase leading-snug transition-[background-color,box-shadow,transform] shadow-[0_10px_24px_-12px_rgba(74,45,36,0.55)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(36,26,23,0.55)] flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <span>REQUEST A PREGNANCY CONSULTATION</span>
                     <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />

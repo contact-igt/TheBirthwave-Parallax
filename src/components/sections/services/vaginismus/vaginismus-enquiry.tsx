@@ -66,7 +66,8 @@ export function VaginismusEnquiry() {
 
   return (
     <section id="vaginismus-enquiry" aria-labelledby="vaginismus-enquiry-heading" data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}>
-      <VaginismusReveal className="container-birthwave grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
+      <VaginismusReveal className="container-birthwave">
+      <div className="grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
         <div className="flex min-w-0 flex-col justify-center bg-[linear-gradient(150deg,#fff_0%,color-mix(in_srgb,var(--color-paper)_88%,white)_58%,color-mix(in_srgb,var(--color-paper-dim)_55%,white)_100%)] p-6 sm:p-8 lg:p-10">
           <p className="eyebrow">{vaginismusEnquiry.eyebrow}</p>
           <h2 id="vaginismus-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
@@ -193,6 +194,7 @@ export function VaginismusEnquiry() {
           )}
           </div>
         </div>
+      </div>
       </VaginismusReveal>
     </section>
   );
