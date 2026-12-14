@@ -1,24 +1,24 @@
 "use client";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
-import { preload } from "react-dom";
 import { ArrowDown } from "@/components/ui/lucide";
 import { brand, hero, philosophy } from "@/content/site-content";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
 import { useReducedMotion } from "@/motion/reduced-motion";
-import {
-  ensureScrollTriggerRegistered,
-  gsap,
-  ScrollTrigger,
-  SIGNATURE_EASE,
-} from "@/motion/gsap-scroll";
 import { cx } from "@/lib/cx";
 import { createSceneDebug } from "@/motion/scene-debug";
-import { SceneDebugOverlay } from "@/motion/scene-debug-overlay";
 import { CareWaveBackground } from "@/components/ui/backgrounds/care-wave-background";
 import { getJourneyThreadEntryX, THREAD_MIN_WIDTH } from "./journey-thread";
+
+const SceneDebugOverlay = dynamic(
+  () => import("@/motion/scene-debug-overlay").then((m) => m.SceneDebugOverlay),
+  { ssr: false },
+);
+
+const SIGNATURE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 // ---------------------------------------------------------------------------
 // Frame sequence — public/images/hero-frames-v8 (173 WebP frames per set)
@@ -123,19 +123,19 @@ const getFrameSrc = (index: number, isMobile = false) =>
   `/images/hero-frames-v8/${isMobile ? "mobile" : "desktop"}/frame_${String(index + 1).padStart(6, "0")}.webp`;
 
 /** Native frame size per set; the canvas never renders at a higher resolution than this. */
-const FRAME_SIZE = { desktop: [2560, 1440], mobile: [1080, 1920] } as const;
+const FRAME_SIZE = { desktop: [1920, 1080], mobile: [720, 1280] } as const;
 
-/** Frames fetched/decoded at once. */
-const MAX_PARALLEL_LOADS = 6;
+/** Frames fetched/decoded at once once scrolling starts. */
+const MAX_PARALLEL_LOADS = 4;
 
 type FrameImage = ImageBitmap | HTMLImageElement;
 const frameWidth = (f: FrameImage) => ("naturalWidth" in f ? f.naturalWidth : f.width);
 const frameHeight = (f: FrameImage) => ("naturalHeight" in f ? f.naturalHeight : f.height);
 
 /**
- * Load order: the opening still, then the heart-drawing frames in sequence
- * (first thing a scroll plays), then the rest coarse-to-fine (every 16th,
- * 8th, 4th, 2nd, then all) so any scroll position has a close frame early.
+ * Load order once the visitor starts scrolling: coarse keyframes across the
+ * scroll range (every 16th, 8th, 4th frame) plus story anchors so total frame
+ * transfer stays compact while motion stays smooth.
  */
 function buildLoadOrder(): number[] {
   const order: number[] = [];
@@ -146,9 +146,11 @@ function buildLoadOrder(): number[] {
       order.push(i);
     }
   };
-  for (let i = FRAME_DRAWN; i <= FRAME_HEART; i++) push(i);
+  push(FRAME_DRAWN);
+  push(FRAME_HEART);
+  push(FRAME_MOTHER);
   push(FRAME_COUNT - 1);
-  for (const stride of [16, 8, 4, 2, 1]) {
+  for (const stride of [16, 8, 4]) {
     for (let i = FRAME_DRAWN; i < FRAME_COUNT; i += stride) push(i);
   }
   return order;
@@ -287,6 +289,7 @@ export function HeroPhilosophyScrollScene() {
 
 function AnimatedScene() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const frameLayerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneGroupRef = useRef<HTMLDivElement>(null);
@@ -295,28 +298,50 @@ function AnimatedScene() {
   const threadGradRef = useRef<SVGLinearGradientElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
 
-  // Preload the opening still (pregnant figure) for the visitor's screen size only.
-  preload(getFrameSrc(FRAME_DRAWN, false), { as: "image", fetchPriority: "high", media: "(min-width: 768px)" });
-  preload(getFrameSrc(FRAME_DRAWN, true), { as: "image", fetchPriority: "high", media: "(max-width: 767px)" });
+  const {
+    props: { srcSet: mobilePosterSrcSet },
+  } = getImageProps({
+    alt: "",
+    fill: true,
+    priority: true,
+    sizes: "100vw",
+    src: getFrameSrc(FRAME_DRAWN, true),
+  });
+  const {
+    props: desktopPosterProps,
+  } = getImageProps({
+    alt: "",
+    fill: true,
+    priority: true,
+    sizes: "100vw",
+    src: getFrameSrc(FRAME_DRAWN, false),
+  });
 
   useEffect(() => {
     const track = trackRef.current;
+    const frameLayer = frameLayerRef.current;
     const canvas = canvasRef.current;
     if (!track || !canvas) return;
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
 
-    const debug = createSceneDebug(DEBUG_LABEL);
-    debug.update({
-      mode: "frame scrub",
-      reducedMotion: window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    });
+    let cancelled = false;
+    let cleanupInner: (() => void) | undefined;
 
-    const ctx2d = canvas.getContext("2d");
-    if (!ctx2d) {
-      debug.warn("canvas.getContext('2d') returned null — showing CSS poster frame only.");
-    }
+    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
+      if (cancelled || !track || !canvas) return;
 
-    ensureScrollTriggerRegistered();
+      const debug = createSceneDebug(DEBUG_LABEL);
+      debug.update({
+        mode: "frame scrub",
+        reducedMotion: window.matchMedia(REDUCED_MOTION_QUERY).matches,
+      });
+
+      const ctx2d = canvas.getContext("2d");
+      if (!ctx2d) {
+        debug.warn("canvas.getContext('2d') returned null — showing CSS poster frame only.");
+      }
+
+      ensureScrollTriggerRegistered();
 
     const q = (selector: string) => track.querySelector<HTMLElement>(selector);
     const heroEyebrow = q("[data-hero-eyebrow]");
@@ -397,8 +422,10 @@ function AnimatedScene() {
       return -1;
     }
 
+    let hasStartedLoading = false;
+
     function draw(index: number, force = false) {
-      if (!loaded[index] && !requested[index]) prioritize(index);
+      if (hasStartedLoading && !loaded[index] && !requested[index]) prioritize(index);
       const i = nearestLoaded(index);
       if (i < 0 || (i === drawnIndex && !force)) return;
       const img = cache[i];
@@ -470,12 +497,19 @@ function AnimatedScene() {
       }
     }
 
-    /** The scroll wants a frame that isn't requested yet: fetch it (and the next few) first. */
+    function snapKeyframe(index: number): number {
+      if (index === FRAME_DRAWN || index === FRAME_HEART || index === FRAME_MOTHER || index >= FRAME_COUNT - 1) {
+        return index;
+      }
+      const offset = index - FRAME_DRAWN;
+      return Math.min(FRAME_COUNT - 1, FRAME_DRAWN + Math.round(offset / 4) * 4);
+    }
+
+    /** The scroll wants a frame that isn't requested yet: fetch its nearest keyframe first. */
     function prioritize(index: number) {
-      const near = [index, index + 1, index - 1, index + 2, index + 3, index - 2];
-      const urgent = near.filter((i) => i >= FRAME_DRAWN && i < FRAME_COUNT && !requested[i]);
-      if (urgent.length === 0) return;
-      queue = [...urgent, ...queue];
+      const target = snapKeyframe(index);
+      if (target < FRAME_DRAWN || target >= FRAME_COUNT || requested[target]) return;
+      queue = [target, ...queue];
       pump();
     }
 
@@ -483,6 +517,12 @@ function AnimatedScene() {
       queue = buildLoadOrder();
       prioritize(wantedIndex);
       pump();
+    }
+
+    function ensureFramesLoading() {
+      if (hasStartedLoading || disposed) return;
+      hasStartedLoading = true;
+      startLoading();
     }
 
     /** Switching frame sets (phone ↔ larger screens): drop everything and start over. */
@@ -628,20 +668,20 @@ function AnimatedScene() {
     // grows to full screen while the logo rises. Uses the CSS `scale` property so the
     // canvas keeps its full-size backing store (no re-layout, GPU only).
     function renderCard() {
-      if (!canvas) return;
+      if (!frameLayer) return;
       if (bucket !== "mobile") {
-        canvas.style.scale = "";
-        canvas.style.borderRadius = "";
+        frameLayer.style.scale = "";
+        frameLayer.style.borderRadius = "";
         return;
       }
       const [g0, g1] = MOBILE_CARD.grow;
       const t = easeInOutCubic(Math.min(1, Math.max(0, (currentProgress - g0) / (g1 - g0))));
       const sc = MOBILE_CARD.scale + (1 - MOBILE_CARD.scale) * t;
-      const top = (canvas.clientWidth / 2) * (1 - t); // semicircular arch top
+      const top = (frameLayer.clientWidth / 2) * (1 - t); // semicircular arch top
       const bottom = (MOBILE_CARD.bottomRadius / sc) * (1 - t);
-      canvas.style.transformOrigin = `50% ${MOBILE_CARD.originY * 100}%`;
-      canvas.style.scale = t >= 1 ? "1" : sc.toFixed(4);
-      canvas.style.borderRadius = t >= 1 ? "0" : `${top}px ${top}px ${bottom}px ${bottom}px`;
+      frameLayer.style.transformOrigin = `50% ${MOBILE_CARD.originY * 100}%`;
+      frameLayer.style.scale = t >= 1 ? "1" : sc.toFixed(4);
+      frameLayer.style.borderRadius = t >= 1 ? "0" : `${top}px ${top}px ${bottom}px ${bottom}px`;
     }
 
     const overlayObserver = header ? new MutationObserver(() => renderLogo()) : null;
@@ -769,6 +809,7 @@ function AnimatedScene() {
       start: "top top",
       end: "bottom bottom",
       onUpdate: (self) => {
+        if (self.progress > 0.002) ensureFramesLoading();
         if (heldProgress !== null) return;
         targetProgress = toStory(self.progress);
         kick();
@@ -800,7 +841,34 @@ function AnimatedScene() {
       progress: currentProgress.toFixed(3),
     });
 
-    startLoading();
+    // Defer loading the WebP frame sequence until the user scrolls or interacts so initial LCP stays small.
+    const onFirstScrollOrInteraction = () => {
+      detachInteractionListeners();
+      ensureFramesLoading();
+    };
+    const onScrollCheck = () => {
+      if (window.scrollY > 2) onFirstScrollOrInteraction();
+    };
+    const onKeyScroll = (e: KeyboardEvent) => {
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === "End" || e.key === " ") {
+        onFirstScrollOrInteraction();
+      }
+    };
+    function detachInteractionListeners() {
+      window.removeEventListener("wheel", onFirstScrollOrInteraction);
+      window.removeEventListener("touchmove", onFirstScrollOrInteraction);
+      window.removeEventListener("scroll", onScrollCheck);
+      window.removeEventListener("keydown", onKeyScroll);
+    }
+
+    if (window.scrollY > 4 || st.progress > 0.002) {
+      ensureFramesLoading();
+    } else {
+      window.addEventListener("wheel", onFirstScrollOrInteraction, { passive: true, once: true });
+      window.addEventListener("touchmove", onFirstScrollOrInteraction, { passive: true, once: true });
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      window.addEventListener("keydown", onKeyScroll);
+    }
 
     // ── Resize / orientation ─────────────────────────────────────────────────
     let resizeTimer = 0;
@@ -813,6 +881,7 @@ function AnimatedScene() {
         if (newIsMobile !== isMobile) {
           isMobile = newIsMobile;
           resetFrames();
+          if (hasStartedLoading) startLoading();
         }
         sizeCanvas();
         buildTimeline();
@@ -831,6 +900,7 @@ function AnimatedScene() {
         if (newIsMobile !== isMobile) {
           isMobile = newIsMobile;
           resetFrames();
+          if (hasStartedLoading) startLoading();
         }
         sizeCanvas();
         ScrollTrigger.refresh();
@@ -848,8 +918,9 @@ function AnimatedScene() {
     window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", onOrientation);
 
-    return () => {
+    cleanupInner = () => {
       disposed = true;
+      detachInteractionListeners();
       if (rafId) cancelAnimationFrame(rafId);
       window.clearTimeout(resizeTimer);
       window.clearTimeout(orientationTimer);
@@ -871,6 +942,12 @@ function AnimatedScene() {
       cache.length = 0;
       debug.destroy();
     };
+    });
+
+    return () => {
+      cancelled = true;
+      cleanupInner?.();
+    };
   }, []);
 
   return (
@@ -884,13 +961,22 @@ function AnimatedScene() {
           ref={stageRef}
           className="sticky top-0 h-screen w-full overflow-hidden bg-paper supports-[height:100dvh]:h-dvh"
         >
-          {/* Frame layer: CSS background is frame 1 so the stage never blanks before canvas paints */}
-          {/* Opening still is painted by CSS before any JS runs (keep paths in sync with getFrameSrc(FRAME_DRAWN)). */}
-          <canvas
-            ref={canvasRef}
+          {/* Frame layer: prioritized next/image poster paints immediately before canvas draws */}
+          <div
+            ref={frameLayerRef}
             aria-hidden="true"
-            className="absolute inset-0 z-0 h-full w-full bg-cover bg-center motion-safe:max-md:origin-[50%_86%] motion-safe:max-md:scale-[0.62] motion-safe:max-md:rounded-t-[50vw] motion-safe:max-md:rounded-b-[39px] bg-[url('/images/hero-frames-v8/mobile/frame_000056.webp')] md:bg-[url('/images/hero-frames-v8/desktop/frame_000056.webp')] md:bg-[position:80%_50%] lg:bg-center"
-          />
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden motion-safe:max-md:origin-[50%_86%] motion-safe:max-md:scale-[0.62] motion-safe:max-md:rounded-t-[50vw] motion-safe:max-md:rounded-b-[39px]"
+          >
+            <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+              <source media="(max-width: 767px)" srcSet={mobilePosterSrcSet} sizes="100vw" />
+              <img
+                {...desktopPosterProps}
+                alt=""
+                className="h-full w-full object-cover md:object-[80%_50%] lg:object-center"
+              />
+            </picture>
+            <canvas ref={canvasRef} className="relative z-[1] h-full w-full" />
+          </div>
 
           <HeroContent animated />
 
@@ -910,9 +996,8 @@ function AnimatedScene() {
             <Image
               src={brand.logo.wordmarkShade}
               alt=""
-              width={2327}
-              height={1139}
-              priority
+              width={900}
+              height={440}
               sizes="(min-width: 1024px) 440px, (min-width: 768px) 400px, 240px"
               className="h-auto w-full"
             />
@@ -1122,81 +1207,93 @@ function ReducedMotionScene() {
     const root = rootRef.current;
     if (!root) return;
 
-    const debug = createSceneDebug(DEBUG_LABEL);
-    debug.info(
-      "prefers-reduced-motion: reduce is ON → frame scrub disabled; short opacity-only crossfade instead.",
-      { matchMedia: window.matchMedia(REDUCED_MOTION_QUERY).matches },
-    );
-    debug.update({
-      mode: "reduced-motion transition",
-      reason: "prefers-reduced-motion: reduce",
-      reducedMotion: true,
+    let cancelled = false;
+    let cleanupInner: (() => void) | undefined;
+
+    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap }) => {
+      if (cancelled) return;
+
+      const debug = createSceneDebug(DEBUG_LABEL);
+      debug.info(
+        "prefers-reduced-motion: reduce is ON → frame scrub disabled; short opacity-only crossfade instead.",
+        { matchMedia: window.matchMedia(REDUCED_MOTION_QUERY).matches },
+      );
+      debug.update({
+        mode: "reduced-motion transition",
+        reason: "prefers-reduced-motion: reduce",
+        reducedMotion: true,
+      });
+
+      const q = (selector: string) => root.querySelector<HTMLElement>(selector);
+      const heroImage = q("[data-reduced-hero-image]");
+      const philBlock = q("[data-reduced-phil-block]");
+      const philImage = q("[data-reduced-phil-image]");
+      const philScrim = q("[data-philosophy-scrim]");
+      const heroText = root.querySelectorAll<HTMLElement>(
+        "[data-hero-eyebrow], [data-hero-heading], [data-hero-body], [data-hero-cta], [data-hero-scrim]",
+      );
+      const philText = root.querySelectorAll<HTMLElement>(
+        "[data-philosophy-eyebrow], [data-philosophy-statement-1], [data-philosophy-statement-2], [data-philosophy-statement-3], [data-philosophy-closing]",
+      );
+
+      if (!heroImage || !philBlock || !philImage || !philScrim) {
+        debug.destroy();
+        return;
+      }
+
+      ensureScrollTriggerRegistered();
+      const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia();
+        const philIn = [philImage, philScrim];
+
+        mm.add("(min-width: 768px)", () => {
+          gsap.set(philIn, { autoAlpha: 0 });
+          gsap.set(philText, { autoAlpha: 0 });
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: root,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+              onUpdate: (self) =>
+                debug.verbose && debug.update({ progress: self.progress.toFixed(3) }, true),
+            },
+          });
+          tl.to(heroText, { autoAlpha: 0, duration: 0.2 }, 0.35)
+            .to(heroImage, { autoAlpha: 0, duration: 0.25 }, 0.4)
+            .to(philIn, { autoAlpha: 1, duration: 0.25 }, 0.45)
+            .to(philText, { autoAlpha: 1, duration: 0.2 }, 0.65)
+            .set({}, {}, 1);
+          debug.update({ layout: "short sticky crossfade" });
+        });
+
+        mm.add("(max-width: 767px)", () => {
+          gsap.set(philIn, { autoAlpha: 0 });
+          gsap.set(philText, { autoAlpha: 0 });
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: philBlock,
+                start: "top 65%",
+                toggleActions: "play none none reverse",
+              },
+            })
+            .to(philIn, { autoAlpha: 1, duration: 0.6, ease: "power1.out" })
+            .to(philText, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, "-=0.15");
+          debug.update({ layout: "normal flow fade-in" });
+        });
+      }, root);
+
+      cleanupInner = () => {
+        ctx.revert();
+        debug.destroy();
+      };
     });
 
-    const q = (selector: string) => root.querySelector<HTMLElement>(selector);
-    const heroImage = q("[data-reduced-hero-image]");
-    const philBlock = q("[data-reduced-phil-block]");
-    const philImage = q("[data-reduced-phil-image]");
-    const philScrim = q("[data-philosophy-scrim]");
-    const heroText = root.querySelectorAll<HTMLElement>(
-      "[data-hero-eyebrow], [data-hero-heading], [data-hero-body], [data-hero-cta], [data-hero-scrim]",
-    );
-    const philText = root.querySelectorAll<HTMLElement>(
-      "[data-philosophy-eyebrow], [data-philosophy-statement-1], [data-philosophy-statement-2], [data-philosophy-statement-3], [data-philosophy-closing]",
-    );
-
-    if (!heroImage || !philBlock || !philImage || !philScrim) {
-      debug.destroy();
-      return;
-    }
-
-    ensureScrollTriggerRegistered();
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      const philIn = [philImage, philScrim];
-
-      mm.add("(min-width: 768px)", () => {
-        gsap.set(philIn, { autoAlpha: 0 });
-        gsap.set(philText, { autoAlpha: 0 });
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-            onUpdate: (self) =>
-              debug.verbose && debug.update({ progress: self.progress.toFixed(3) }, true),
-          },
-        });
-        tl.to(heroText, { autoAlpha: 0, duration: 0.2 }, 0.35)
-          .to(heroImage, { autoAlpha: 0, duration: 0.25 }, 0.4)
-          .to(philIn, { autoAlpha: 1, duration: 0.25 }, 0.45)
-          .to(philText, { autoAlpha: 1, duration: 0.2 }, 0.65)
-          .set({}, {}, 1);
-        debug.update({ layout: "short sticky crossfade" });
-      });
-
-      mm.add("(max-width: 767px)", () => {
-        gsap.set(philIn, { autoAlpha: 0 });
-        gsap.set(philText, { autoAlpha: 0 });
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: philBlock,
-              start: "top 65%",
-              toggleActions: "play none none reverse",
-            },
-          })
-          .to(philIn, { autoAlpha: 1, duration: 0.6, ease: "power1.out" })
-          .to(philText, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, "-=0.15");
-        debug.update({ layout: "normal flow fade-in" });
-      });
-    }, root);
-
     return () => {
-      ctx.revert();
-      debug.destroy();
+      cancelled = true;
+      cleanupInner?.();
     };
   }, []);
 
@@ -1214,7 +1311,7 @@ function ReducedMotionScene() {
               src={getFrameSrc(POSTER_FRAME, false)}
               alt=""
               fill
-              loading="eager"
+              priority
               sizes="100vw"
               className="object-cover object-[80%_50%] lg:object-center"
             />
@@ -1231,7 +1328,6 @@ function ReducedMotionScene() {
               src={getFrameSrc(FRAME_COUNT - 1, false)}
               alt=""
               fill
-              loading="eager"
               sizes="100vw"
               className="object-cover object-[25%_50%] lg:object-center"
             />

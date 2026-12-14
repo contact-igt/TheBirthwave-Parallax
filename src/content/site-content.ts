@@ -21,8 +21,8 @@ export const brand = {
     wordmarkMauve: "/brand/wordmark-mauve.png",
     // Brand-guideline shade one step darker than #CA9585 (#9E6D62): hero + header,
     // so the logo reads clearly on the light photo hero.
-    wordmarkShade: "/brand/wordmark-shade.png",
-    wordmarkCream: "/brand/wordmark-cream.png",
+    wordmarkShade: "/brand/wordmark-shade.webp",
+    wordmarkCream: "/brand/wordmark-cream.webp",
     iconMauve: "/brand/icon-mauve.png",
     iconCream: "/brand/icon-cream.png",
     alt: "The Birthwave",
@@ -60,7 +60,7 @@ export const hero = {
   // from this file's frame 0 if the video is ever swapped again.
   media: {
     videoSrc: "/brand/clean_herovideo.mp4",
-    posterSrc: "/brand/hero-video-poster.jpg",
+    posterSrc: "/brand/hero-video-poster.webp",
   },
 } as const;
 
@@ -100,7 +100,7 @@ export const philosophy = {
   // cropped atmosphere layer behind the typography, never the section's
   // means of conveying meaning), so alt stays empty.
   media: {
-    src: "/images/philosophy/birthwave-philosophy-background.png",
+    src: "/images/philosophy/birthwave-philosophy-background.webp",
     alt: "",
   },
 } as const;
@@ -148,7 +148,7 @@ export const journey = {
       supporting:
         "Understand your reproductive health, fertility and preconception needs through individual consultations, medical assessment and guidance to help you make informed decisions about family planning.",
       cta: { label: "Explore Preconception Care", href: "/services/fertility-preconception" },
-      image: "/images/web-ready/planning2.jpg",
+      image: "/images/web-ready/planning2.webp",
       objectPosition: "50% 38%",
       alt: "A couple discussing preconception care with their doctor during a consultation.",
     },
@@ -159,7 +159,7 @@ export const journey = {
       supporting:
         "Pregnancy involves physical, emotional and lifestyle changes. From regular antenatal check-ups and monitoring your newborn's development before birth to nutrition, emotional well-being and pregnancy-related guidance, your care is planned around your individual needs.\nExplore conscious pregnancy and Garbh Sanskar as complementary approaches to mindfulness, relaxation and well-being during pregnancy.",
       cta: { label: "Explore Pregnancy Care", href: "/services/pregnancy-antenatal-care" },
-      image: "/images/web-ready/care.jpg",
+      image: "/images/web-ready/care.webp",
       objectPosition: "45% 28%",
       alt: "A pregnant woman resting a hand on her belly by a sunlit window.",
     },
@@ -170,7 +170,7 @@ export const journey = {
       supporting:
         "Understand labour, birth options, breathing techniques, comfort measures and what to expect during childbirth.\nChildbirth education also includes conversations about your birth plan, partner involvement, support during labour and making informed decisions as your pregnancy progresses",
       cta: { label: "Explore Birth Preparation", href: "/services/birth-preparation" },
-      image: "/images/journey/birthpreparation.JPG",
+      image: "/images/journey/birthpreparation.webp",
       objectPosition: "50% 50%",
       alt: "A pregnant woman preparing for birth with support during movement practice.",
     },
@@ -181,7 +181,7 @@ export const journey = {
       supporting:
         "Every birth experience is different. Discuss your preferences for natural birth, vaginal delivery, water birth and Vaginal Birth After Caesarean (VBAC), along with the medical considerations involved.\nYour obstetrician can explain which approaches may be appropriate for your pregnancy and what delivery arrangements are available.",
       cta: { label: "Explore Birth Care", href: "/services/natural-birth" },
-      image: "/images/web-ready/birth.jpg",
+      image: "/images/web-ready/birth.webp",
       objectPosition: "50% 55%",
       alt: "Two hands held together, a quiet moment of human connection during labour.",
     },
@@ -192,7 +192,7 @@ export const journey = {
       supporting:
         "The postpartum period involves physical recovery, hormonal changes and adjustments to everyday life.\nExplore support for postpartum recovery, breastfeeding, pelvic health and mental health concerns, including emotional changes, anxiety and postpartum depression.",
       cta: { label: "Explore Postpartum Care", href: "/services#postpartum-care" },
-      image: "/images/web-ready/afterbirth.jpg",
+      image: "/images/web-ready/afterbirth.webp",
       objectPosition: "40% 22%",
       alt: "A mother resting in bed, her newborn asleep against her chest.",
     },
@@ -203,7 +203,7 @@ export const journey = {
       supporting:
         "From newborn health assessments and vaccinations to feeding, growth, development and childhood health concerns, paediatric consultations support your child's changing needs.\nExplore guidance on early parenting, conscious parenting and understanding your child's physical and emotional development.",
       cta: { label: "Explore Newborn Care", href: "/services#newborn-care" },
-      image: "/images/journey/care.jpg",
+      image: "/images/journey/care.webp",
       objectPosition: "50% 35%",
       alt: "A mother holding her swaddled newborn while a doctor checks in with a stethoscope.",
     },
@@ -236,7 +236,7 @@ export const immersive = {
   // fabric folds no visitor needs read aloud; the scene's meaning is
   // already carried by the copy.
   media: {
-    src: "/images/generated/maternal-fabric-espresso-16x9.png",
+    src: "/images/generated/maternal-fabric-espresso-16x9.webp",
     alt: "",
   },
   // Approved (docs/implementation-brief.md §37): a manually-added video
@@ -254,7 +254,7 @@ export const immersive = {
   // by a video `alt` attribute (which doesn't exist).
   secondaryMedia: {
     videoSrc: "/brand/dark.mp4",
-    posterSrc: "/brand/dark-video-poster.jpg",
+    posterSrc: "/brand/dark-video-poster.webp",
   },
 } as const;
 
@@ -343,7 +343,7 @@ export const finalCta = {
   // photo stays a low-opacity wash with a dark overlay over it, never a
   // normal visible photograph. Decorative, so alt stays empty.
   media: {
-    src: "/images/lower-sections/final-cta-atmosphere.jpg",
+    src: "/images/lower-sections/final-cta-atmosphere.webp",
     alt: "",
   },
 } as const;

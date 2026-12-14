@@ -49,7 +49,7 @@ export const naturalBirthImagery = {
     objectPosition: "50% 50%",
   },
   faq: {
-    src: "/images/web-ready/faq.jpg",
+    src: "/images/web-ready/faq.webp",
     alt: "Questions and answers about Natural Birth",
     objectPosition: "50% 50%",
   },

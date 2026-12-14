@@ -14,7 +14,7 @@
  */
 export const fertilityImagery = {
   hero: {
-    src: "/images/web-ready/planning2.jpg",
+    src: "/images/web-ready/planning2.webp",
     alt: "A woman speaking with a clinician about health before pregnancy.",
     objectPosition: "50% 45%",
   },

@@ -45,7 +45,7 @@ export function VisitClinicSection() {
             <video
               controls
               playsInline
-              preload="metadata"
+              preload="none"
               poster={video.poster}
               className="h-full w-full object-cover"
               aria-label={video.title}

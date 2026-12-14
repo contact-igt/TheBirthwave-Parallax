@@ -202,7 +202,7 @@ export function AboutInsideClinic() {
               controls
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               onPause={handlePause}
               onPlay={handlePlay}
               className="h-full w-full object-contain"

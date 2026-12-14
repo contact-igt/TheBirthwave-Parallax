@@ -45,7 +45,7 @@ export const servicesImagery = {
     objectPosition: "left center",
   },
   "pregnancy-antenatal-final-cta": {
-    src: "/images/lower-sections/final-cta-atmosphere.jpg",
+    src: "/images/lower-sections/final-cta-atmosphere.webp",
     alt: "Hands resting gently on a pregnant belly surrounded by flowing soft terracotta fabric.",
     objectPosition: "left center",
   },

@@ -158,7 +158,6 @@ export function CareDiscoverySection() {
           fill
           sizes="100vw"
           className="object-cover object-[50%_75%] sm:object-[50%_60%] lg:object-center"
-          priority
         />
       </div>
 
@@ -180,6 +179,7 @@ export function CareDiscoverySection() {
           <div className="shrink-0 pt-2 lg:pt-0">
             <Link
               href={careDiscovery.viewAllCta.href}
+              prefetch={false}
               className="group/cta inline-flex items-center gap-2 rounded-xs border border-[#D6C5B8] bg-[#F7EFE9]/80 px-6 py-3.5 font-body text-xs font-bold tracking-[0.08em] uppercase text-[#B86B5A] transition-all duration-200 hover:border-ink hover:bg-paper hover:text-ink"
             >
               <span>{careDiscovery.viewAllCta.label}</span>
@@ -227,6 +227,7 @@ export function CareDiscoverySection() {
                 <div className="mt-6 pt-2">
                   <Link
                     href={service.cta.href}
+                    prefetch={false}
                     className="group/link inline-flex items-center gap-1.5 font-body text-xs sm:text-[13px] font-semibold text-[#B86B5A] transition-colors duration-200 group-hover/link:text-ink"
                   >
                     <span className="border-b border-transparent group-hover/link:border-current pb-0.5 transition-colors">

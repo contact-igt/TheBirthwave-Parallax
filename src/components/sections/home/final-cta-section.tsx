@@ -150,6 +150,7 @@ export function FinalCtaSection() {
             {/* Secondary CTA Outline Button — linking to verified contact details */}
             <Link
               href={finalCta.secondaryCta.href}
+              prefetch={false}
               className="group inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xs border border-white/30 bg-white/[0.06] px-7 py-3.5 font-body text-sm font-semibold tracking-[0.08em] uppercase !text-[#FAF6F2] transition-all duration-200 hover:border-coral hover:bg-white/10 hover:!text-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-paper focus-visible:outline-offset-2"
               style={{ color: "#FAF6F2" }}
             >

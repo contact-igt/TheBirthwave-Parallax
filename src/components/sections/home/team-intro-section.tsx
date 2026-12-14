@@ -75,12 +75,11 @@ export function TeamIntroSection() {
         className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
       >
         <Image
-          src="/images/doctors/team-section-bg.png"
+          src="/images/doctors/team-section-bg.webp"
           alt=""
           fill
           sizes="100vw"
           className="object-cover object-bottom"
-          priority
         />
       </div>
 
@@ -105,6 +104,7 @@ export function TeamIntroSection() {
           <div className="shrink-0 pt-2 lg:pt-0">
             <Link
               href="/doctors"
+              prefetch={false}
               className="group inline-flex items-center gap-2 rounded-xs border border-[#D6C5B8] bg-[#F7EFE9]/70 px-5 py-3 font-body text-xs font-bold tracking-[0.08em] uppercase text-ink transition-all duration-200 hover:border-ink hover:bg-paper"
             >
               <span>Explore Our Care Team</span>
@@ -187,6 +187,7 @@ export function TeamIntroSection() {
                   <div className="mt-6 pt-4 border-t border-[#EADBCE]/70">
                     <Link
                       href={`/doctors/${item.doctor.slug}`}
+                      prefetch={false}
                       className="group/cta inline-flex items-center gap-1.5 font-body text-xs font-bold tracking-wider uppercase text-ink hover:text-terracotta-deep transition-colors"
                     >
                       <span>View Profile</span>

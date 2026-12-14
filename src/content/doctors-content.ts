@@ -160,7 +160,7 @@ export const doctors: DoctorContent[] = [
     careAreas: ["Newborn & Pediatric Care"],
     description: null,
     photo: {
-      src: "/images/doctors/dr-deepika.PNG",
+      src: "/images/doctors/dr-deepika.webp",
       alt: "Dr. Deepika Sivathanu",
       placeholderLabel: "Dr. Deepika Sivathanu",
     },
@@ -326,7 +326,7 @@ export const doctorsHero = {
     href: "#team-directory",
   },
   media: {
-    src: "/images/web-ready/birth.jpg",
+    src: "/images/web-ready/birth.webp",
     alt: "Doctor consultation with patient at The Birthwave",
   },
 } as const;

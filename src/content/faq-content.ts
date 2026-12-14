@@ -70,7 +70,7 @@ export const faq = {
   // see `FaqVisual` in faq-section.tsx for exactly how that swap would
   // slot in; no video asset exists yet, so none is added.
   media: {
-    src: "/images/web-ready/faq.jpg",
+    src: "/images/web-ready/faq.webp",
     alt: "A mother holding her newborn in a warm, sunlit room.",
   },
 } as const;

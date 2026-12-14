@@ -312,7 +312,7 @@ export function RegistrationFlow({ kiosk = false }: { kiosk?: boolean; checkin?:
   return (
     <div className={s.shell}>
       <aside className={s.brand} aria-label="The Birthwave">
-        <Image className={s.logoCream} src="/brand/wordmark-cream.png" alt="" width={2327} height={1139} />
+        <Image className={s.logoCream} src="/brand/wordmark-cream.webp" alt="" width={900} height={440} />
         <Image
           className={s.brandPhoto}
           src="/images/clinic/consultation2.webp"

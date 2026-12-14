@@ -254,6 +254,7 @@ export function SiteHeader() {
           {/* Logo — the Home link, on every page and breakpoint. */}
           <Link
             href="/"
+            prefetch={false}
             aria-label={`${brand.name} — home`}
             data-header-wordmark=""
             className={cx(
@@ -268,7 +269,7 @@ export function SiteHeader() {
               alt={brand.logo.alt}
               width={320}
               height={157}
-              priority
+              sizes="(min-width: 1024px) 104px, (min-width: 640px) 96px, 88px"
               // min(): only bites below ~220 CSS px (e.g. a phone at 200% zoom),
               // so the bar never overflows or squeezes the menu button.
               className="h-auto w-[min(88px,38vw)] sm:w-[96px] lg:w-[104px]"
@@ -366,6 +367,7 @@ export function SiteHeader() {
                                   <li key={service.slug}>
                                     <Link
                                       href={`/services/${service.slug}`}
+                                      prefetch={false}
                                       onClick={() => setDesktopCareOpen(false)}
                                       className="-mx-2 flex min-h-10 items-center rounded-lg px-2 py-1.5 font-body text-[0.9375rem] leading-[1.4] font-medium text-pretty text-ink transition-colors duration-[var(--duration-fast)] hover:bg-paper-dim hover:text-terracotta-deep"
                                     >
@@ -385,6 +387,7 @@ export function SiteHeader() {
                           </p>
                           <Link
                             href="/services"
+                            prefetch={false}
                             onClick={() => setDesktopCareOpen(false)}
                             className="group -mx-2 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-2 font-body text-xs font-semibold tracking-[0.06em] text-terracotta-deep uppercase transition-colors duration-[var(--duration-fast)] hover:text-ink"
                           >
@@ -411,7 +414,7 @@ export function SiteHeader() {
                   {link.label}
                 </a>
               ) : (
-                <Link key={link.href} href={link.href} className={linkClassName}>
+                <Link key={link.href} href={link.href} prefetch={false} className={linkClassName}>
                   {link.label}
                 </Link>
               );
@@ -499,6 +502,7 @@ export function SiteHeader() {
                               <Link
                                 key={service.slug}
                                 href={`/services/${service.slug}`}
+                                prefetch={false}
                                 onClick={() => setOpen(false)}
                                 className="flex min-h-[44px] items-center rounded-xs py-2 pr-2 font-body text-sm font-medium text-ink transition-colors hover:text-terracotta-deep"
                               >
@@ -512,6 +516,7 @@ export function SiteHeader() {
                       {/* View All Care mobile link */}
                       <Link
                         href="/services"
+                        prefetch={false}
                         onClick={() => setOpen(false)}
                         className="flex min-h-[44px] items-center gap-1 border-t border-[var(--color-border)] pt-3 font-body text-sm font-semibold tracking-[0.04em] text-terracotta-deep uppercase"
                       >

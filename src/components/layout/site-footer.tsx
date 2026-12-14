@@ -132,7 +132,7 @@ export function SiteFooter() {
                       <ul className="space-y-2">
                         {group.services.map((service) => (
                           <li key={service.slug}>
-                            <Link href={`/services/${service.slug}`} className={LINK_CLASS}>
+                            <Link href={`/services/${service.slug}`} prefetch={false} className={LINK_CLASS}>
                               {service.name}
                             </Link>
                           </li>
@@ -150,7 +150,7 @@ export function SiteFooter() {
                   <ul className="flex flex-col gap-2.5">
                     {footer.exploreLinks.map((link) => (
                       <li key={link.href}>
-                        <Link href={link.href} className={LINK_CLASS}>
+                        <Link href={link.href} prefetch={false} className={LINK_CLASS}>
                           {link.label}
                         </Link>
                       </li>
@@ -236,6 +236,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
                   >
                     {link.label}

@@ -20,7 +20,7 @@ export const aboutInsideClinic = {
   },
   video: {
     src: "/brand/about/birthwave-hospital-experience.mp4",
-    poster: "/brand/about/birthwave-hospital-experience-poster.jpg",
+    poster: "/brand/about/birthwave-hospital-experience-poster.webp",
     title: "Inside The Birthwave Clinic",
     caption: "A walkthrough of our calm, private consultation spaces in Nungambakkam, Chennai.",
     width: 1138,
