@@ -9,6 +9,7 @@ export function FertilityHero() {
       id="fertility-hero"
       eyebrow={fertilityHero.eyebrow}
       heading={fertilityHero.heading}
+      seoH1={fertilityHero.seoH1}
       supporting={fertilityHero.supportingLine}
       body={fertilityHero.body}
       primaryCta={fertilityHero.primaryCta}

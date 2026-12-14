@@ -1,13 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { decideCheckinRoute, isCheckinApp } from "@/lib/app-mode";
 
+const PRODUCTION_MARKETING_HOST = "www.thebirthwave.in";
+
 /**
- * Active only on the check-in deployment (CLINIC_APP=checkin). It makes `/`
- * open the registration experience in place (an internal rewrite, never a
- * redirect) and hides every marketing route behind a plain 404.
+ * In marketing mode, mark non-production hosts (`localhost`, `*.vercel.app`,
+ * apex/preview domains) with `X-Robots-Tag: noindex, nofollow`. In check-in mode
+ * (`CLINIC_APP=checkin`), `/` opens the registration experience in place and
+ * hides every marketing route behind a plain 404.
  */
 export function proxy(request: NextRequest) {
-  if (!isCheckinApp()) return NextResponse.next();
+  if (!isCheckinApp()) {
+    const response = NextResponse.next();
+    if (request.headers.get("host") !== PRODUCTION_MARKETING_HOST) {
+      response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    return response;
+  }
 
   const decision = decideCheckinRoute(request.nextUrl.pathname);
   if (decision.action === "rewrite") {

@@ -6,6 +6,7 @@
 export const birthPrepHero = {
   eyebrow: "The Birthwave ALL-IN-ONE PRENATAL WORKSHOP",
   heading: ["Prepare for birth.", "Understand", "what comes next."] as const,
+  seoH1: "Childbirth Preparation Classes in Chennai",
   supportingHeadline:
     "Childbirth education, prenatal yoga, breastfeeding preparation, birth-partner involvement and newborn care — brought together in one prenatal workshop.",
   body: [

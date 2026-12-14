@@ -62,6 +62,7 @@ export type NaturalBirthImageKey = keyof typeof naturalBirthImagery;
 export const naturalBirthHero = {
   eyebrow: "YOUR BIRTH, YOUR PREFERENCES",
   heading: ["Natural", "Birth"] as const,
+  seoH1: "Natural (Low-Intervention) Birth in Chennai",
   supportingHeadline:
     "Prepare for the birth you hope for, with informed choices and individualised care.",
   body: [
@@ -69,6 +70,12 @@ export const naturalBirthHero = {
     "From understanding labour and preparing your birth plan to exploring movement, comfort and pain-relief options, we help you prepare for birth with clarity.",
     "Every pregnancy is different. Your preferences matter, and your care plan may adapt as labour progresses.",
   ],
+  noteLink: {
+    prefix: "If you would like to compare low-intervention physiological labour with hospital delivery options, see our ",
+    linkLabel: "normal delivery and vaginal birth care",
+    href: "/services/normal-birth-delivery",
+    suffix: ".",
+  },
   primaryCta: { label: "DISCUSS YOUR BIRTH PREFERENCES ↗", href: "#enquiry" },
   secondaryCta: {
     label: "EXPLORE OUR NATURAL BIRTH APPROACH ↓",

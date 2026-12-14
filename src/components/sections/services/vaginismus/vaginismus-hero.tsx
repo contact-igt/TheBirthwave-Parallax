@@ -9,6 +9,7 @@ export function VaginismusHero() {
       id="vaginismus-hero"
       eyebrow={vaginismusHero.eyebrow}
       heading={vaginismusHero.heading}
+      seoH1={vaginismusHero.seoH1}
       supporting={vaginismusHero.supportingHeadline}
       body={vaginismusHero.body}
       primaryCta={vaginismusHero.primaryCta}

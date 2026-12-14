@@ -52,6 +52,7 @@ export type VaginismusImageKey = keyof typeof vaginismusImagery;
 export const vaginismusHero = {
   eyebrow: "VAGINISMUS & INTIMATE WELLNESS",
   heading: ["When penetration feels", "painful, difficult or impossible,", "you can talk about it."] as const,
+  seoH1: "Vaginismus Treatment in Chennai",
   supportingHeadline:
     "Vaginismus can involve involuntary tightening of the pelvic-floor muscles around the vaginal opening, making penetration, intimacy or vaginal examinations difficult or painful.",
   body:

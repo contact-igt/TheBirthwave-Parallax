@@ -16,8 +16,11 @@ export const siteStructuredData = {
       name: "The Birthwave",
       url: siteOrigin,
       logo: absoluteUrl("/brand/wordmark-mauve.png"),
-      image: absoluteUrl("/images/clinic/birthwave.JPG"),
+      image: absoluteUrl("/images/clinic/birthwave-web.jpg"),
       description: homeDescription,
+      medicalSpecialty: ["Obstetric", "Gynecologic", "Pediatric"],
+      hasMap: "https://maps.app.goo.gl/7bLsmm87HDyki1DJA",
+      areaServed: { "@type": "City", name: "Chennai" },
       telephone: "+91 79042 51378",
       email: "thebirthwave@gmail.com",
       address: {
@@ -28,9 +31,16 @@ export const siteStructuredData = {
         postalCode: "600034",
         addressCountry: "IN",
       },
+      // TODO(clinic): add openingHoursSpecification once the clinic confirms its hours.
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 13.0553612,
+        longitude: 80.2345252,
+      },
       sameAs: [
         "https://www.instagram.com/thebirthwave",
         "https://www.youtube.com/@thebirthwaveclinic",
+        "https://maps.google.com/?cid=3292042099785029889",
       ],
     },
     {
@@ -104,15 +114,30 @@ export function serviceStructuredData(
   };
 }
 
+function medicalSpecialtyFor(doctor: DoctorContent): string | string[] | undefined {
+  if (!doctor.name.startsWith("Dr.")) return undefined;
+  const role = doctor.role.toLowerCase();
+  if (role.includes("obstetric") || role.includes("gynaecolog")) {
+    return ["Obstetric", "Gynecologic"];
+  }
+  if (role.includes("paediatric")) return "Pediatric";
+  if (role.includes("anaesthesiol")) return "Anesthesia";
+  if (role.includes("pelvic floor")) return "Physiotherapy";
+  return undefined;
+}
+
 export function personStructuredData(doctor: DoctorContent) {
   const path = `/doctors/${doctor.slug}`;
+  const isPhysician = doctor.name.startsWith("Dr.");
+  const medicalSpecialty = medicalSpecialtyFor(doctor);
   return {
     "@context": schemaContext,
-    "@type": "Person",
+    "@type": isPhysician ? "Physician" : "Person",
     "@id": `${absoluteUrl(path)}#person`,
     url: absoluteUrl(path),
     name: doctor.name,
     jobTitle: doctor.role,
+    ...(medicalSpecialty ? { medicalSpecialty } : {}),
     ...(doctor.photo.src ? { image: absoluteUrl(doctor.photo.src) } : {}),
     worksFor: { "@id": clinicId },
   };

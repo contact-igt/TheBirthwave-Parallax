@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
 import { DoctorProfileTemplate } from "@/features/doctors/doctor-profile-template";
-import { doctors, getDoctorBySlug } from "@/content/doctors-content";
+import { doctors, getDoctorBySlug, type DoctorContent } from "@/content/doctors-content";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -14,6 +14,27 @@ export function generateStaticParams() {
   return doctors.map((doctor) => ({ slug: doctor.slug }));
 }
 
+const SHORT_DOCTOR_TITLES: Record<string, string> = {
+  "dr-santoshi-nandigam": "Dr. Santoshi Nandigam, Obstetrician, Chennai | The Birthwave",
+  "dr-deepika-sivathanu": "Dr. Deepika Sivathanu, Paediatrician, Chennai | The Birthwave",
+  "dr-amudha-varshini": "Dr. Amudha Varshini, Prenatal Yoga, Chennai | The Birthwave",
+  "dr-adithi-nair": "Dr. Adithi Nair, Pelvic Floor Therapy, Chennai | The Birthwave",
+  "dr-sarvesh-sattanathan": "Dr. Sarvesh Sattanathan, Anaesthesiologist | The Birthwave",
+  "sheethal-sathya": "Sheethal Sathya, Birth Doula & Lactation | The Birthwave",
+  deepa: "Deepa, Mental Health Expert in Chennai | The Birthwave",
+  rakshitha: "Rakshitha, School Psychology in Chennai | The Birthwave",
+  "coach-tilak": "Coach Tilak, Strength & Conditioning, Chennai | The Birthwave",
+};
+
+function doctorPageTitle(doctor: DoctorContent): string {
+  const full = `${doctor.name}, ${doctor.role} in Nungambakkam, Chennai | The Birthwave`;
+  if (full.length <= 65) return full;
+  if (SHORT_DOCTOR_TITLES[doctor.slug]) return SHORT_DOCTOR_TITLES[doctor.slug];
+  const shortRole = doctor.role.split(/[·,]/)[0].trim();
+  const withCity = `${doctor.name}, ${shortRole}, Chennai | The Birthwave`;
+  return withCity.length <= 65 ? withCity : `${doctor.name}, ${shortRole} | The Birthwave`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,7 +44,7 @@ export async function generateMetadata({
   const doctor = getDoctorBySlug(slug);
   if (!doctor) return { title: "Our Team: The Birthwave" };
   return pageMetadata(
-    `${doctor.name} | The Birthwave Chennai`,
+    doctorPageTitle(doctor),
     `Meet ${doctor.name}, ${doctor.role}, at The Birthwave.`,
     `/doctors/${slug}`,
   );

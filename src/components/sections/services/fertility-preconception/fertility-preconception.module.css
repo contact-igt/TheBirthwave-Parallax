@@ -54,6 +54,21 @@
   line-height: 1.06;
 }
 
+.leadH1 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  .leadH1 {
+    font-size: 1.125rem;
+  }
+}
+
 .h2 {
   font-size: clamp(2rem, 1.55rem + 1.9vw, 3.1rem);
 }

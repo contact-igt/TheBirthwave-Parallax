@@ -30,7 +30,7 @@ export const brand = {
 } as const;
 
 export const hero = {
-  eyebrow: "Care Through Every Stage",
+  eyebrow: "Gynaecologist & Maternity Clinic in Nungambakkam, Chennai",
   headlineLead: "Care that moves",
   headlineEmphasis: "with you.",
   subhead:

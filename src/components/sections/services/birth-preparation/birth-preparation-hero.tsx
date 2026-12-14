@@ -9,6 +9,7 @@ export function BirthPrepHero() {
       id="birth-prep-hero"
       eyebrow={birthPrepHero.eyebrow}
       heading={birthPrepHero.heading}
+      seoH1={birthPrepHero.seoH1}
       supporting={birthPrepHero.supportingHeadline}
       body={birthPrepHero.body.join("\n\n")}
       primaryCta={birthPrepHero.primaryCta}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/motion/reduced-motion";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 
 /**
  * The footer's only motion: a short, one-time entrance as it scrolls into
@@ -26,30 +27,33 @@ export function SiteFooterReveal({ children }: { children: ReactNode }) {
     let cancelled = false;
     let ctx: { revert: () => void } | undefined;
 
-    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, SIGNATURE_EASE }) => {
-      if (cancelled) return;
-      ensureScrollTriggerRegistered();
-      ctx = gsap.context(() => {
-        // Logo first (16px), then description + columns (20px), in DOM order.
-        const rise = root.querySelectorAll<HTMLElement>(
-          '[data-footer-reveal="logo"], [data-footer-reveal="rise"]',
-        );
-        const fade = root.querySelectorAll('[data-footer-reveal="fade"]');
-        gsap.set(rise, {
-          autoAlpha: 0,
-          y: (_: number, el: HTMLElement) => (el.dataset.footerReveal === "logo" ? 16 : 20),
-        });
-        gsap.set(fade, { autoAlpha: 0 });
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, SIGNATURE_EASE }) => {
+        if (cancelled) return;
+        ensureScrollTriggerRegistered();
+        ctx = gsap.context(() => {
+          // Logo first (16px), then description + columns (20px), in DOM order.
+          const rise = root.querySelectorAll<HTMLElement>(
+            '[data-footer-reveal="logo"], [data-footer-reveal="rise"]',
+          );
+          const fade = root.querySelectorAll('[data-footer-reveal="fade"]');
+          gsap.set(rise, {
+            autoAlpha: 0,
+            y: (_: number, el: HTMLElement) => (el.dataset.footerReveal === "logo" ? 16 : 20),
+          });
+          gsap.set(fade, { autoAlpha: 0 });
 
-        gsap
-          .timeline({ scrollTrigger: { trigger: root, start: "top 88%", once: true } })
-          .to(rise, { autoAlpha: 1, y: 0, duration: 0.7, ease: SIGNATURE_EASE, stagger: 0.08 })
-          .to(fade, { autoAlpha: 1, duration: 0.6, ease: "power1.out" }, "-=0.35");
-      }, root);
+          gsap
+            .timeline({ scrollTrigger: { trigger: root, start: "top 88%", once: true } })
+            .to(rise, { autoAlpha: 1, y: 0, duration: 0.7, ease: SIGNATURE_EASE, stagger: 0.08 })
+            .to(fade, { autoAlpha: 1, duration: 0.6, ease: "power1.out" }, "-=0.35");
+        }, root);
+      });
     });
 
     return () => {
       cancelled = true;
+      cancelSchedule();
       ctx?.revert();
     };
   }, [reducedMotion]);

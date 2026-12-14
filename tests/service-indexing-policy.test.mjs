@@ -23,10 +23,13 @@ test("only approved service pages are indexable", async () => {
     "pregnancy-antenatal-care",
     "birth-preparation",
     "natural-birth",
+    "normal-birth-delivery",
     "caesarean-birth",
     "vbac",
   ]);
   assert.equal(isIndexableServiceSlug("vaginismus"), true);
+  assert.equal(isIndexableServiceSlug("normal-birth-delivery"), true);
+  assert.equal(isIndexableServiceSlug("natural-birth"), true);
   assert.equal(isIndexableServiceSlug("pcos-menstrual-health"), false);
 
   const sitemapSource = readFileSync(sitemapUrl, "utf8");

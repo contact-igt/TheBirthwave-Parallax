@@ -33,40 +33,38 @@ import { postpartumFaq } from "@/content/pages/postpartum-care";
 import { vaginismusFaq } from "@/content/pages/vaginismus";
 import { pregnancyLandingFaq } from "@/content/pregnancy-antenatal-landing-content";
 import { birthPrepFaq } from "@/content/birth-preparation-landing-content";
+import { normalBirthFaq as normalBirthDeliveryFaq } from "@/content/normal-birth-delivery-landing-content";
 import { naturalBirthFaq } from "@/content/pages/natural-birth";
 import { caesareanBirthFaq } from "@/content/pages/caesarean-birth";
 import { vbacFaq } from "@/content/pages/vbac";
 
-/** The slugs with their own dedicated landing page — every other slug
- * keeps rendering through the unmodified, shared `ServicePageTemplate`.
- * Route generation, metadata and the shared `services-content.ts` record
- * are unchanged for all registered services; only these routes' own BODY swaps. */
-const DEDICATED_LANDING_SLUGS = new Set([
-  "pregnancy-antenatal-care",
-  "birth-preparation",
-  "normal-birth-delivery",
-  "vbac",
-  "fertility-preconception",
-  "vaginismus",
-  "gynaecology",
-  "lactation",
-  "postpartum-care",
-  "nutrition-emotional-wellbeing",
-  "newborn-pediatric-care",
-  "natural-birth",
-  "caesarean-birth",
-]);
+const DEDICATED_LANDING_TITLES: Record<string, string> = {
+  "normal-birth-delivery": "Normal Delivery in Chennai | The Birthwave",
+  "natural-birth": "Natural (Low-Intervention) Birth in Chennai | The Birthwave",
+  vbac: "VBAC in Chennai: Birth After Caesarean | The Birthwave",
+  gynaecology: "Gynaecologist in Nungambakkam, Chennai | The Birthwave",
+  "pregnancy-antenatal-care": "Antenatal Care in Chennai | The Birthwave",
+  "birth-preparation": "Childbirth Preparation Classes in Chennai | The Birthwave",
+  "fertility-preconception": "Fertility Care in Nungambakkam, Chennai | The Birthwave",
+  "caesarean-birth": "C-Section Delivery in Chennai | The Birthwave",
+  vaginismus: "Vaginismus Treatment in Chennai | The Birthwave",
+  "prenatal-yoga-chennai": "Prenatal Yoga Classes in Chennai | The Birthwave",
+};
+
+function getServiceTitle(service: (typeof services)[number]): string {
+  return DEDICATED_LANDING_TITLES[service.slug] ?? `${service.name} | The Birthwave Chennai`;
+}
 
 /** Fuller, ad-relevant meta descriptions for dedicated landing pages,
  * consistent with each page's own confirmed content — not the shared
  * template's generic fallback. Every other slug's metadata is unchanged. */
 const DEDICATED_LANDING_DESCRIPTIONS: Record<string, string> = {
   "pregnancy-antenatal-care":
-    "Explore pregnancy and antenatal care at The Birthwave in Nungambakkam, Chennai. Obstetric consultations, pregnancy monitoring, nutrition, emotional well-being and birth preparation.",
+    "Antenatal care at The Birthwave in Nungambakkam, Chennai. Obstetric consultations, pregnancy scans, nutrition, wellbeing support and birth preparation.",
   "birth-preparation":
     "Explore childbirth education and birth-planning conversations at The Birthwave. Learn what to expect and enquire about available preparation sessions.",
   "normal-birth-delivery":
-    "Explore The Birthwave's labour support and delivery care. Discuss vaginal birth preferences, understand care arrangements and enquire about a consultation.",
+    "Explore normal delivery care at The Birthwave in Nungambakkam, Chennai. Discuss vaginal birth, labour support, pain relief and delivery planning.",
   vbac: "Explore questions to discuss when considering a vaginal birth after a previous caesarean. Enquire about a VBAC consultation at The Birthwave.",
   "fertility-preconception":
     "Planning pregnancy or looking for fertility guidance? Explore The Birthwave's Fertility & Preconception consultation pathway and discuss your health, questions and next steps.",
@@ -87,12 +85,12 @@ const DEDICATED_LANDING_DESCRIPTIONS: Record<string, string> = {
     "Explore The Birthwave's Natural Birth support. Discuss birth preferences, preparation and care options while planning for flexibility if circumstances change.",
   "caesarean-birth":
     "Explore The Birthwave's Caesarean Birth and delivery care. Understand the procedure, preparation, birth preferences, recovery and postpartum support.",
+  "prenatal-yoga-chennai":
+    "Guided prenatal yoga classes in Chennai with Dr. Amudha Varshini at The Birthwave. Trimester-safe movement, breathing and birth preparation.",
 };
 
 function getServiceDescription(service: (typeof services)[number]): string {
-  return DEDICATED_LANDING_SLUGS.has(service.slug)
-    ? (DEDICATED_LANDING_DESCRIPTIONS[service.slug] ?? service.shortDescription)
-    : service.shortDescription;
+  return DEDICATED_LANDING_DESCRIPTIONS[service.slug] ?? service.shortDescription;
 }
 
 const SERVICE_FAQ_ITEMS: Record<string, ReadonlyArray<{ question: string; answer: string }>> = {
@@ -104,6 +102,7 @@ const SERVICE_FAQ_ITEMS: Record<string, ReadonlyArray<{ question: string; answer
   vaginismus: vaginismusFaq.items,
   "pregnancy-antenatal-care": pregnancyLandingFaq.items,
   "birth-preparation": birthPrepFaq.items,
+  "normal-birth-delivery": normalBirthDeliveryFaq.items,
   "natural-birth": naturalBirthFaq.items,
   "caesarean-birth": caesareanBirthFaq.items,
   vbac: vbacFaq.items,
@@ -128,7 +127,7 @@ export async function generateMetadata({
   if (!service) return { title: "Service: The Birthwave" };
 
   const metadata = pageMetadata(
-    `${service.name} | The Birthwave Chennai`,
+    getServiceTitle(service),
     getServiceDescription(service),
     `/services/${slug}`,
   );
@@ -157,7 +156,9 @@ export default async function ServiceDetailPage({
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
-  const faqItems = isIndexableServiceSlug(slug) ? SERVICE_FAQ_ITEMS[slug] : undefined;
+  const faqItems = isIndexableServiceSlug(slug)
+    ? (SERVICE_FAQ_ITEMS[slug] ?? service.faq?.items)
+    : service.faq?.items;
 
   return (
     <PageShell>

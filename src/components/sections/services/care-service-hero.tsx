@@ -1,6 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 import { MapPin } from "@/components/ui/lucide";
@@ -26,9 +27,16 @@ export interface CareServiceHeroProps {
   id?: string;
   eyebrow: string;
   heading: string | readonly [lead: string, emphasis: string, tail?: string];
-  supporting: string;
+  seoH1?: string;
+  supporting?: string;
   body?: string | readonly string[];
   closingStatement?: string;
+  noteLink?: {
+    prefix: string;
+    linkLabel: string;
+    href: string;
+    suffix?: string;
+  };
   primaryCta?: HeroLink;
   secondaryCta?: HeroLink;
   image?: HeroImage;
@@ -51,9 +59,11 @@ export function CareServiceHero({
   id,
   eyebrow,
   heading,
+  seoH1,
   supporting,
   body,
   closingStatement,
+  noteLink,
   primaryCta,
   secondaryCta,
   image,
@@ -90,16 +100,43 @@ export function CareServiceHero({
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="max-w-xl" data-hero-copy>
             <p className="eyebrow">{eyebrow}</p>
-            <h1 id={headingId} className={`${styles.display} ${styles.h1} mt-5`}>
-              {typeof heading === "string" ? heading : (
-                <>
-                  {heading[0]}{" "}
-                  <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
-                  {heading[2] ? ` ${heading[2]}` : null}
-                </>
-              )}
-            </h1>
-            <p className="mt-6 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink">{supporting}</p>
+            {seoH1 ? (
+              <>
+                <p className={`${styles.display} ${styles.h1} mt-5`}>
+                  {typeof heading === "string" ? heading : (
+                    <>
+                      {heading[0]}{" "}
+                      <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
+                      {heading[2] ? ` ${heading[2]}` : null}
+                    </>
+                  )}
+                </p>
+                <h1 id={headingId} className={`mt-4 ${styles.leadH1}`}>
+                  {seoH1}
+                </h1>
+              </>
+            ) : (
+              <h1 id={headingId} className={`${styles.display} ${styles.h1} mt-5`}>
+                {typeof heading === "string" ? heading : (
+                  <>
+                    {heading[0]}{" "}
+                    <span className="serif-emphasis text-terracotta-deep">{heading[1]}</span>
+                    {heading[2] ? ` ${heading[2]}` : null}
+                  </>
+                )}
+              </h1>
+            )}
+            {supporting ? (
+              <p
+                className={
+                  seoH1
+                    ? "mt-3 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink"
+                    : "mt-6 max-w-[44ch] text-xl leading-[var(--leading-relaxed)] font-medium text-ink"
+                }
+              >
+                {supporting}
+              </p>
+            ) : null}
 
             {paragraphs.length > 0 ? (
               <div className="mt-4 max-w-[48ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
@@ -112,6 +149,19 @@ export function CareServiceHero({
             {closingStatement ? (
               <p className="mt-4 max-w-[48ch] text-base leading-[var(--leading-relaxed)] text-ink">
                 <strong>{closingStatement}</strong>
+              </p>
+            ) : null}
+
+            {noteLink ? (
+              <p className="mt-4 max-w-[48ch] text-base leading-[var(--leading-relaxed)] text-ink-soft">
+                {noteLink.prefix}
+                <Link
+                  href={noteLink.href}
+                  className="font-semibold text-terracotta-deep underline decoration-current/40 underline-offset-4 hover:text-ink"
+                >
+                  {noteLink.linkLabel}
+                </Link>
+                {noteLink.suffix ?? ""}
               </p>
             ) : null}
 

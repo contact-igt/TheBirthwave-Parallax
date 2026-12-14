@@ -38,6 +38,7 @@ export const caesareanBirthImagery = {
 export const caesareanBirthHero = {
   eyebrow: "CAESAREAN BIRTH & DELIVERY CARE",
   heading: ["Caesarean", "Birth"] as const,
+  seoH1: "Caesarean Delivery (C-Section) in Chennai",
   supportingHeadline:
     "A different way to give birth. The same need for care, understanding and support.",
   body: [

@@ -9,7 +9,7 @@ import { FaqSection } from "@/components/sections/home/faq-section";
 import { FinalCtaSection } from "@/components/sections/home/final-cta-section";
 
 export const metadata: Metadata = pageMetadata(
-  "The Birthwave | Women's Health & Maternity Care Chennai",
+  "The Birthwave | Maternity & Gynaecology Clinic, Nungambakkam",
   homeDescription,
   "/",
 );

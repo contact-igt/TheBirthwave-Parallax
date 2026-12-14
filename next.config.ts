@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       { source: "/vaginismus", destination: "/services/vaginismus", permanent: true },
       { source: "/vbac", destination: "/services/vbac", permanent: true },
       { source: "/pregnancy-antenatal-care", destination: "/services/pregnancy-antenatal-care", permanent: true },
-      { source: "/normal-birth-delivery", destination: "/services/natural-birth", permanent: true },
+      { source: "/normal-birth-delivery", destination: "/services/normal-birth-delivery", permanent: true },
     ];
   },
 

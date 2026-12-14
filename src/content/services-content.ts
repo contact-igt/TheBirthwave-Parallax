@@ -19,12 +19,46 @@ export interface ServiceContent {
   slug: string;
   eyebrow: string;
   name: string;
+  h1?: string;
   /** One line, used in listings/overview/showcase. */
   shortDescription: string;
   /** Short statement for the service's own page header. */
   heroStatement: string;
   overview: string;
   highlights: string[];
+  sections?: ReadonlyArray<{
+    id: string;
+    eyebrow: string;
+    heading: string;
+    body: readonly string[];
+  }>;
+  clinician?: {
+    eyebrow: string;
+    slug: string;
+    name: string;
+    role: string;
+    credentials?: string;
+    summary: string;
+  };
+  logistics?: {
+    eyebrow: string;
+    heading: string;
+    timings: string;
+    fee: string;
+    note?: string;
+  };
+  faq?: {
+    eyebrow: string;
+    heading: string;
+    items: ReadonlyArray<{ question: string; answer: string }>;
+  };
+  bookingCta?: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    label: string;
+    href: string;
+  };
   media: {
     alt: string;
   };
@@ -265,6 +299,93 @@ export const services: ServiceContent[] = [
       "Work together with your obstetrician and midwives to articulate your preferences, pain-relief choices, and birth wishes.",
     highlights: ["Informed choice exploration", "Birth preference drafting", "Flexibility & safety planning"],
     media: { alt: "Birth planning conversation — approved photography pending" },
+    group: "preparing-for-birth",
+  },
+  {
+    slug: "prenatal-yoga-chennai",
+    eyebrow: "Preparing for Birth",
+    name: "Prenatal Yoga Classes",
+    h1: "Prenatal Yoga Classes in Chennai",
+    shortDescription:
+      "Guided prenatal yoga sessions at The Birthwave in Nungambakkam, Chennai, focusing on pregnancy-appropriate movement, breathing and body awareness.",
+    heroStatement:
+      "Pregnancy-appropriate gentle movement, breathing practices and relaxation guided by Dr. Amudha Varshini.",
+    overview:
+      "Prenatal yoga at The Birthwave brings pregnancy-appropriate movement, guided breathing and relaxation together alongside your routine antenatal medical care.",
+    highlights: [
+      "Guided prenatal movement & gentle postures",
+      "Breathing practices & relaxation for pregnancy",
+      "Body awareness & practical preparation for childbirth",
+    ],
+    sections: [
+      {
+        id: "class-format",
+        eyebrow: "Class Format",
+        heading: "How the prenatal yoga sessions are structured.",
+        body: [
+          "Sessions focus on pregnancy-appropriate postures, gentle movement, breathing practices, guided relaxation and body awareness as part of preparing for pregnancy and childbirth.",
+          "Practices are adapted to individual comfort levels and complement routine obstetric consultations rather than replacing medical antenatal care.",
+        ],
+      },
+      {
+        id: "trimester-safety",
+        eyebrow: "Trimester Safety",
+        heading: "Guided around your stage of pregnancy and medical suitability.",
+        body: [
+          "Physical comfort, balance and exercise tolerance shift across the first, second and third trimesters. Movements and postures are paced and modified to match where you are in pregnancy.",
+          "Before starting or continuing movement sessions, your obstetrician should confirm clinical suitability if you have medical conditions such as placenta praevia, cervical concerns, hypertension or pregnancy complications.",
+        ],
+      },
+    ],
+    clinician: {
+      eyebrow: "Who Leads It",
+      slug: "dr-amudha-varshini",
+      name: "Dr. Amudha Varshini",
+      role: "Naturopathy & Yoga · Prenatal & Postpartum Yoga Specialist",
+      credentials: "BNYS",
+      summary:
+        "Dr. Amudha Varshini brings prenatal yoga and movement into pregnancy preparation at The Birthwave, with a focus on pregnancy-appropriate practices, gentle movement, breathing and body awareness.",
+    },
+    // TODO(clinic): add logistics ({ eyebrow, heading, timings, fee, note }) once timings and fee are confirmed.
+    faq: {
+      eyebrow: "Good to Know",
+      heading: "Questions about prenatal yoga at The Birthwave.",
+      items: [
+        {
+          question: "When during pregnancy can I join prenatal yoga classes?",
+          answer:
+            "Timing depends on your stage of pregnancy, symptoms and your obstetrician's advice. Please mention your current trimester and any pregnancy conditions when enquiring so suitability can be reviewed beforehand.",
+        },
+        {
+          question: "What does a prenatal yoga session include?",
+          answer:
+            "Sessions include gentle, pregnancy-appropriate movement, posture adaptation, guided breathing practices, relaxation and body awareness suited to pregnancy and birth preparation.",
+        },
+        {
+          question: "Do I need prior yoga experience before joining?",
+          answer:
+            "No prior yoga experience is assumed. Guidance is paced to individual comfort and pregnancy stage.",
+        },
+        {
+          question: "Is prenatal yoga safe if I have pregnancy complications?",
+          answer:
+            "If you have placenta praevia, cervical concerns, high blood pressure, preterm labour risk or other medical conditions, seek medical clearance from your obstetrician before participating in physical activity or yoga.",
+        },
+        {
+          question: "Does prenatal yoga replace regular antenatal check-ups?",
+          answer:
+            "No. Prenatal yoga supports general physical and emotional well-being alongside, never instead of, medical antenatal monitoring and obstetric consultations.",
+        },
+      ],
+    },
+    bookingCta: {
+      eyebrow: "Enquire About Sessions",
+      heading: "Ask us for current timings and fees.",
+      body: "Reach out to our team in Nungambakkam, Chennai for current session timings, fees, batch availability and medical suitability.",
+      label: "Ask us for current timings and fees",
+      href: "/contact?service=prenatal-yoga-chennai#contact-form",
+    },
+    media: { alt: "Prenatal yoga classes at The Birthwave — approved photography pending" },
     group: "preparing-for-birth",
   },
   {

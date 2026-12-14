@@ -19,20 +19,20 @@ export function GynaecologyHero() {
           <div className={`max-w-xl ${styles.heroCopy}`}>
             <p className="eyebrow">{gynaecologyHero.eyebrow}</p>
 
-            <h1
-              id="gynaecology-hero-heading"
-              className="mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink"
-            >
+            <p className="mt-3.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink">
               {gynaecologyHero.headingLead}{" "}
               <span className="serif-emphasis font-medium text-terracotta-deep">
                 {gynaecologyHero.headingEmphasis}
               </span>{" "}
               {gynaecologyHero.headingTail}
-            </h1>
-
-            <p className="mt-4 font-body text-base leading-snug font-semibold text-ink sm:text-lg">
-              {gynaecologyHero.subheadline}
             </p>
+
+            <h1
+              id="gynaecology-hero-heading"
+              className={`mt-4 ${styles.heroLeadH1}`}
+            >
+              {gynaecologyHero.heading}
+            </h1>
 
             <div className="mt-3 space-y-2.5 text-[0.9375rem] leading-[1.65] text-ink-soft">
               {gynaecologyHero.body.map((paragraph) => (

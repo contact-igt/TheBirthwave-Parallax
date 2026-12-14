@@ -10,6 +10,7 @@ export function PregnancyAntenatalHero() {
       id="pregnancy-hero"
       eyebrow={pregnancyLandingHero.eyebrow}
       heading={pregnancyLandingHero.headingLines}
+      seoH1={pregnancyLandingHero.seoH1}
       supporting={pregnancyLandingHero.supportingLine}
       body={pregnancyLandingHero.body}
       primaryCta={pregnancyLandingHero.primaryCta}

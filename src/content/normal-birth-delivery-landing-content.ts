@@ -37,6 +37,7 @@
 export const normalBirthHero = {
   eyebrow: "Vaginal Birth | Normal Birth & Delivery Care",
   heading: ["Hoping for a vaginal birth?", "Let's prepare", "for the possibilities."] as const,
+  seoH1: "Normal Delivery in Chennai: Prepare for a Vaginal Birth",
   supportingHeadline: "Normal delivery consultations and birth planning in Nungambakkam, Chennai.",
   body: [
     "Every pregnancy brings its own questions about childbirth.",

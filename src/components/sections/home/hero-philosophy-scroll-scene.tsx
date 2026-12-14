@@ -8,6 +8,7 @@ import { brand, hero, philosophy } from "@/content/site-content";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
 import { useReducedMotion } from "@/motion/reduced-motion";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 import { cx } from "@/lib/cx";
 import { createSceneDebug } from "@/motion/scene-debug";
 import { CareWaveBackground } from "@/components/ui/backgrounds/care-wave-background";
@@ -327,7 +328,8 @@ function AnimatedScene() {
     let cancelled = false;
     let cleanupInner: (() => void) | undefined;
 
-    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
       if (cancelled || !track || !canvas) return;
 
       const debug = createSceneDebug(DEBUG_LABEL);
@@ -943,9 +945,11 @@ function AnimatedScene() {
       debug.destroy();
     };
     });
+    });
 
     return () => {
       cancelled = true;
+      cancelSchedule();
       cleanupInner?.();
     };
   }, []);
@@ -1082,14 +1086,14 @@ function HeroContent({ animated, className }: { animated?: boolean; className?: 
       {/* On screens <640px, place hero copy in lower part of the screen */}
       <div className="container-birthwave relative z-20 flex h-full items-center max-sm:items-end max-sm:pb-[max(2rem,calc(env(safe-area-inset-bottom)+2rem))] [padding-block:var(--header-height)]">
         <div className="motion-rise-in max-w-lg">
-          <p data-hero-eyebrow style={hidden} className="eyebrow mt-6 max-sm:mt-0 max-sm:text-[#734F48]">
+          <h1 data-hero-eyebrow style={hidden} className="eyebrow mt-6 max-sm:mt-0 max-sm:text-[#734F48]">
             {hero.eyebrow}
-          </p>
+          </h1>
 
-          <h1
+          <p
             data-hero-heading
             style={hidden}
-            className="mt-3 text-balance text-display font-semibold"
+            className="mt-3 text-balance font-display text-display leading-[var(--leading-tight)] font-semibold tracking-[var(--tracking-tight)] text-ink"
           >
             <span className="block font-medium text-ink-soft">
               {hero.headlineLead}
@@ -1097,7 +1101,7 @@ function HeroContent({ animated, className }: { animated?: boolean; className?: 
             <span className="block serif-emphasis text-ink">
               {hero.headlineEmphasis}
             </span>
-          </h1>
+          </p>
 
           <p
             data-hero-body
@@ -1201,111 +1205,14 @@ function PhilosophyContent({
 // ---------------------------------------------------------------------------
 
 function ReducedMotionScene() {
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    let cancelled = false;
-    let cleanupInner: (() => void) | undefined;
-
-    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap }) => {
-      if (cancelled) return;
-
-      const debug = createSceneDebug(DEBUG_LABEL);
-      debug.info(
-        "prefers-reduced-motion: reduce is ON → frame scrub disabled; short opacity-only crossfade instead.",
-        { matchMedia: window.matchMedia(REDUCED_MOTION_QUERY).matches },
-      );
-      debug.update({
-        mode: "reduced-motion transition",
-        reason: "prefers-reduced-motion: reduce",
-        reducedMotion: true,
-      });
-
-      const q = (selector: string) => root.querySelector<HTMLElement>(selector);
-      const heroImage = q("[data-reduced-hero-image]");
-      const philBlock = q("[data-reduced-phil-block]");
-      const philImage = q("[data-reduced-phil-image]");
-      const philScrim = q("[data-philosophy-scrim]");
-      const heroText = root.querySelectorAll<HTMLElement>(
-        "[data-hero-eyebrow], [data-hero-heading], [data-hero-body], [data-hero-cta], [data-hero-scrim]",
-      );
-      const philText = root.querySelectorAll<HTMLElement>(
-        "[data-philosophy-eyebrow], [data-philosophy-statement-1], [data-philosophy-statement-2], [data-philosophy-statement-3], [data-philosophy-closing]",
-      );
-
-      if (!heroImage || !philBlock || !philImage || !philScrim) {
-        debug.destroy();
-        return;
-      }
-
-      ensureScrollTriggerRegistered();
-      const ctx = gsap.context(() => {
-        const mm = gsap.matchMedia();
-        const philIn = [philImage, philScrim];
-
-        mm.add("(min-width: 768px)", () => {
-          gsap.set(philIn, { autoAlpha: 0 });
-          gsap.set(philText, { autoAlpha: 0 });
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: root,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: true,
-              onUpdate: (self) =>
-                debug.verbose && debug.update({ progress: self.progress.toFixed(3) }, true),
-            },
-          });
-          tl.to(heroText, { autoAlpha: 0, duration: 0.2 }, 0.35)
-            .to(heroImage, { autoAlpha: 0, duration: 0.25 }, 0.4)
-            .to(philIn, { autoAlpha: 1, duration: 0.25 }, 0.45)
-            .to(philText, { autoAlpha: 1, duration: 0.2 }, 0.65)
-            .set({}, {}, 1);
-          debug.update({ layout: "short sticky crossfade" });
-        });
-
-        mm.add("(max-width: 767px)", () => {
-          gsap.set(philIn, { autoAlpha: 0 });
-          gsap.set(philText, { autoAlpha: 0 });
-          gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: philBlock,
-                start: "top 65%",
-                toggleActions: "play none none reverse",
-              },
-            })
-            .to(philIn, { autoAlpha: 1, duration: 0.6, ease: "power1.out" })
-            .to(philText, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, "-=0.15");
-          debug.update({ layout: "normal flow fade-in" });
-        });
-      }, root);
-
-      cleanupInner = () => {
-        ctx.revert();
-        debug.destroy();
-      };
-    });
-
-    return () => {
-      cancelled = true;
-      cleanupInner?.();
-    };
-  }, []);
-
   return (
     <div
-      ref={rootRef}
       data-home-scene="hero-philosophy-reduced"
       data-scene-reason="prefers-reduced-motion"
-      className="relative isolate bg-paper md:h-[170svh] lg:h-[190svh]"
+      className="relative isolate bg-paper"
     >
-      <div className="relative md:sticky md:top-0 md:h-screen md:overflow-hidden md:supports-[height:100dvh]:h-dvh">
-        <div className="relative min-h-svh overflow-hidden md:absolute md:inset-0 md:min-h-0">
+      <div className="relative">
+        <div className="relative min-h-svh overflow-hidden">
           <div data-reduced-hero-image className="absolute inset-0">
             <Image
               src={getFrameSrc(POSTER_FRAME, false)}
@@ -1321,9 +1228,9 @@ function ReducedMotionScene() {
         </div>
         <div
           data-reduced-phil-block
-          className="relative min-h-svh overflow-hidden md:pointer-events-none md:absolute md:inset-0 md:min-h-0"
+          className="relative min-h-svh overflow-hidden"
         >
-          <div data-reduced-phil-image className="absolute inset-0" style={{ opacity: 0 }}>
+          <div data-reduced-phil-image className="absolute inset-0">
             <Image
               src={getFrameSrc(FRAME_COUNT - 1, false)}
               alt=""
@@ -1332,7 +1239,7 @@ function ReducedMotionScene() {
               className="object-cover object-[25%_50%] lg:object-center"
             />
           </div>
-          <PhilosophyContent animated />
+          <PhilosophyContent />
         </div>
       </div>
     </div>

@@ -62,6 +62,7 @@ export const gynaecologyImagery: Record<
 
 export const gynaecologyHero = {
   eyebrow: "GYNAECOLOGY & WOMEN'S WELLNESS",
+  heading: "Gynaecologist in Nungambakkam, Chennai",
   headingLead: "Your health deserves",
   headingEmphasis: "answers, care and",
   headingTail: "attention.",

@@ -60,9 +60,11 @@ test("only check-in routes and assets are reachable on the subdomain", () => {
   }
 });
 
-test("proxy only acts in check-in mode", () => {
+test("proxy only rewrites/blocks in check-in mode and sets noindex on non-production marketing hosts", () => {
   const proxy = read("src/proxy.ts");
-  assert.match(proxy, /if \(!isCheckinApp\(\)\) return NextResponse\.next\(\)/);
+  assert.match(proxy, /if \(!isCheckinApp\(\)\)/);
+  assert.match(proxy, /www\.thebirthwave\.in/);
+  assert.match(proxy, /X-Robots-Tag.*noindex, nofollow/);
   assert.match(proxy, /decideCheckinRoute/);
   assert.match(proxy, /nextUrl\.clone\(\)/, "the rewrite must keep the query string (?kiosk=1)");
 });

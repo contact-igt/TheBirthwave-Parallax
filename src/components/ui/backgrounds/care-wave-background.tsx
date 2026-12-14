@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/motion/reduced-motion";
-
-import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 
 export type CareWavePreset =
   | "team"
@@ -84,48 +83,60 @@ function TeamCareBackground({ className = "" }: { className?: string }) {
     const container = containerRef.current;
     if (!leftEl || !rightEl || !container || reducedMotion) return;
 
-    ensureScrollTriggerRegistered();
+    let cancelled = false;
+    let revert: (() => void) | undefined;
 
-    const mm = gsap.matchMedia();
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap }) => {
+        if (cancelled) return;
+        ensureScrollTriggerRegistered();
 
-    mm.add("(min-width: 768px)", () => {
-      const section = container.closest("section") ?? container;
+        const mm = gsap.matchMedia();
 
-      // Left terracotta wave: subtle scroll-linked vertical movement (~20px total)
-      gsap.fromTo(
-        leftEl,
-        { y: 10 },
-        {
-          y: -10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5,
-          },
-        }
-      );
+        mm.add("(min-width: 768px)", () => {
+          const section = container.closest("section") ?? container;
 
-      // Right sky-blue wave: slightly smaller movement (~15px total) for natural depth
-      gsap.fromTo(
-        rightEl,
-        { y: 7.5 },
-        {
-          y: -7.5,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5,
-          },
-        }
-      );
+          // Left terracotta wave: subtle scroll-linked vertical movement (~20px total)
+          gsap.fromTo(
+            leftEl,
+            { y: 10 },
+            {
+              y: -10,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5,
+              },
+            }
+          );
+
+          // Right sky-blue wave: slightly smaller movement (~15px total) for natural depth
+          gsap.fromTo(
+            rightEl,
+            { y: 7.5 },
+            {
+              y: -7.5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5,
+              },
+            }
+          );
+        });
+
+        revert = () => mm.revert();
+      });
     });
 
     return () => {
-      mm.revert();
+      cancelled = true;
+      cancelSchedule();
+      revert?.();
     };
   }, [reducedMotion]);
 

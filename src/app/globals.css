@@ -262,6 +262,7 @@ svg {
   font-weight: 600;
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
+  line-height: var(--leading-normal);
   text-transform: uppercase;
   color: var(--color-terracotta-deep);
 }

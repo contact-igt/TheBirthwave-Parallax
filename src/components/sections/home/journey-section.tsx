@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { journey } from "@/content/site-content";
 import { CtaLink } from "@/components/ui/cta-link";
 import { useReducedMotion } from "@/motion/reduced-motion";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 import { cx } from "@/lib/cx";
 import { getJourneyThreadEntryX } from "./journey-thread";
 
@@ -218,7 +219,8 @@ export function JourneySection() {
     let cancelled = false;
     let ctx: { revert: () => void } | undefined;
 
-    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger, DESKTOP_QUERY: GSAP_MQ }) => {
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger, DESKTOP_QUERY: GSAP_MQ }) => {
       if (cancelled) return;
       ensureScrollTriggerRegistered();
       refreshScrollTrigger = () => ScrollTrigger.refresh();
@@ -340,9 +342,11 @@ export function JourneySection() {
         mm.add("(max-width: 767px)", () => addReveals(REVEAL.mobile, false));
       }, wrapper);
     });
+    });
 
     return () => {
       cancelled = true;
+      cancelSchedule();
       ctx?.revert();
       cleanupGeometry();
     };

@@ -14,6 +14,7 @@ export function VbacHero() {
       id="vbac-hero"
       eyebrow={vbacHero.eyebrow}
       heading={vbacHero.heading}
+      seoH1={vbacHero.seoH1}
       supporting={vbacHero.supportingLine}
       body={vbacHero.body}
       primaryCta={vbacHero.primaryCta}

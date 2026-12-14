@@ -9,7 +9,7 @@ export function NormalBirthHero() {
       id="normal-birth-hero"
       eyebrow={normalBirthHero.eyebrow}
       heading={normalBirthHero.heading}
-      supporting={normalBirthHero.supportingHeadline}
+      seoH1={normalBirthHero.seoH1}
       body={normalBirthHero.body}
       closingStatement={normalBirthHero.closingStatement}
       primaryCta={normalBirthHero.primaryCta}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 
 /**
  * React Bits "Animated Content" (AnimatedContent-TS-TW,
@@ -93,56 +94,59 @@ export function AnimatedContent({
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
-    void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
-      if (cancelled) return;
-      ensureScrollTriggerRegistered();
-      const axis = direction === "horizontal" ? "x" : "y";
-      const travel =
-        mobileDistance !== undefined && window.matchMedia("(max-width: 639.98px)").matches
-          ? mobileDistance
-          : distance;
-      const offset = reverse ? -travel : travel;
-      gsap.set(el, { [axis]: offset, opacity: initialOpacity });
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
+        if (cancelled) return;
+        ensureScrollTriggerRegistered();
+        const axis = direction === "horizontal" ? "x" : "y";
+        const travel =
+          mobileDistance !== undefined && window.matchMedia("(max-width: 639.98px)").matches
+            ? mobileDistance
+            : distance;
+        const offset = reverse ? -travel : travel;
+        gsap.set(el, { [axis]: offset, opacity: initialOpacity });
 
-      const tween = gsap.to(el, {
-        [axis]: 0,
-        opacity: 1,
-        duration,
-        ease,
-        paused: true,
-        clearProps: "transform,opacity",
+        const tween = gsap.to(el, {
+          [axis]: 0,
+          opacity: 1,
+          duration,
+          ease,
+          paused: true,
+          clearProps: "transform,opacity",
+        });
+
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: `top ${startPct}%`,
+          end: "max",
+          once: true,
+          onEnter: () => {
+            const item = rowItem === "parent" ? el.parentElement : el;
+            const stagger = rowStagger && item ? rowPosition(item) * rowStagger : 0;
+            tween.delay(delay + stagger).restart(true);
+          },
+        });
+
+        const revealNow = () => {
+          st.kill();
+          tween.kill();
+          gsap.set(el, { clearProps: "transform,opacity" });
+          el.removeEventListener("focusin", revealNow);
+        };
+        el.addEventListener("focusin", revealNow);
+
+        cleanup = () => {
+          el.removeEventListener("focusin", revealNow);
+          st.kill();
+          tween.kill();
+          gsap.set(el, { clearProps: "transform,opacity" });
+        };
       });
-
-      const st = ScrollTrigger.create({
-        trigger: el,
-        start: `top ${startPct}%`,
-        end: "max",
-        once: true,
-        onEnter: () => {
-          const item = rowItem === "parent" ? el.parentElement : el;
-          const stagger = rowStagger && item ? rowPosition(item) * rowStagger : 0;
-          tween.delay(delay + stagger).restart(true);
-        },
-      });
-
-      const revealNow = () => {
-        st.kill();
-        tween.kill();
-        gsap.set(el, { clearProps: "transform,opacity" });
-        el.removeEventListener("focusin", revealNow);
-      };
-      el.addEventListener("focusin", revealNow);
-
-      cleanup = () => {
-        el.removeEventListener("focusin", revealNow);
-        st.kill();
-        tween.kill();
-        gsap.set(el, { clearProps: "transform,opacity" });
-      };
     });
 
     return () => {
       cancelled = true;
+      cancelSchedule();
       cleanup?.();
     };
   }, [distance, mobileDistance, direction, reverse, duration, ease, initialOpacity, threshold, delay, rowStagger, rowItem]);

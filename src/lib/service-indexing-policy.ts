@@ -9,6 +9,7 @@ export const INDEXABLE_SERVICE_SLUGS: ReadonlySet<string> = new Set([
   "pregnancy-antenatal-care",
   "birth-preparation",
   "natural-birth",
+  "normal-birth-delivery",
   "caesarean-birth",
   "vbac",
 ]);
