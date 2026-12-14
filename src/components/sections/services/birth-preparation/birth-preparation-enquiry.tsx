@@ -69,8 +69,9 @@ export function BirthPrepEnquiry() {
       aria-labelledby="birth-prep-enquiry-heading"
       data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}
     >
-      <BirthPrepReveal className="container-birthwave grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
-        <div className="min-w-0">
+      <BirthPrepReveal className="container-birthwave">
+      <div className="grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="flex min-w-0 flex-col justify-center bg-[linear-gradient(150deg,#fff_0%,color-mix(in_srgb,var(--color-paper)_88%,white)_58%,color-mix(in_srgb,var(--color-paper-dim)_55%,white)_100%)] p-6 sm:p-8 lg:p-10">
           <p className="eyebrow">{birthPrepEnquiry.eyebrow}</p>
           <h2 id="birth-prep-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
             {birthPrepEnquiry.heading}
@@ -107,7 +108,8 @@ export function BirthPrepEnquiry() {
           </div>
         </div>
 
-        <div id="workshop-form" className="w-full rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_30%,var(--color-border))] bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_58%,color-mix(in_srgb,var(--color-paper-dim)_72%,white)_100%)] p-6 shadow-[0_22px_48px_-30px_rgba(74,45,36,0.32)] sm:p-8">
+        <div className="flex w-full items-center border-t border-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-5 sm:p-7 lg:border-t-0 lg:border-l lg:border-l-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] lg:p-8">
+          <div id="workshop-form" className="w-full rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_62%,color-mix(in_srgb,var(--color-paper-dim)_70%,white)_100%)] p-5 shadow-[0_24px_56px_-30px_rgba(36,26,23,0.5)] sm:p-7 lg:p-8">
           <h3 className="mb-6 text-xl font-semibold text-ink">Workshop Enquiry Form</h3>
           {status === "submitted" ? (
             <div role="status" className="space-y-4">
@@ -212,7 +214,9 @@ export function BirthPrepEnquiry() {
               </button>
             </form>
           )}
+          </div>
         </div>
+      </div>
       </BirthPrepReveal>
     </section>
   );

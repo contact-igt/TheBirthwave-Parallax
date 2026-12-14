@@ -11,9 +11,7 @@ import {
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { CtaLink } from "@/components/ui/cta-link";
-import { contactHero, contactPlaceholders } from "@/content/contact-content";
+import { contactPlaceholders } from "@/content/contact-content";
 import { newbornEnquiry, newbornMobileCta } from "@/content/pages/newborn-pediatric-care";
 import { NewbornReveal } from "./newborn-pediatric-care-reveal";
 import { cx } from "@/lib/cx";
@@ -71,19 +69,15 @@ export function NewbornEnquiry() {
 
   return (
     <section id="enquiry" aria-labelledby="newborn-enquiry-heading" data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] section-pad`}>
-      <NewbornReveal className="container-birthwave grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
-        <div className="min-w-0">
+      <NewbornReveal className="container-birthwave">
+      <div className="grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="flex min-w-0 flex-col justify-center bg-[linear-gradient(150deg,#fff_0%,color-mix(in_srgb,var(--color-paper)_88%,white)_58%,color-mix(in_srgb,var(--color-paper-dim)_55%,white)_100%)] p-6 sm:p-8 lg:p-10">
           <p className="eyebrow">{newbornEnquiry.eyebrow}</p>
           <h2 id="newborn-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
             {newbornEnquiry.heading}
           </h2>
           <div className="mt-5 max-w-[60ch] space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
             {newbornEnquiry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button href={newbornEnquiry.primaryCta.href}>{newbornEnquiry.primaryCta.label}</Button>
-            <CtaLink href={contactHero.secondaryCta.href}>{newbornEnquiry.chatLabel}</CtaLink>
           </div>
 
           <address className="mt-8 border-t border-[var(--color-border)] pt-5 text-base leading-[var(--leading-relaxed)] text-ink-soft not-italic">
@@ -104,7 +98,8 @@ export function NewbornEnquiry() {
           </p>
         </div>
 
-        <div id="newborn-enquiry-form" tabIndex={-1} className="w-full scroll-mt-[calc(var(--header-height)+1rem)] rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_30%,var(--color-border))] bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_58%,color-mix(in_srgb,var(--color-paper-dim)_72%,white)_100%)] p-6 shadow-[0_22px_48px_-30px_rgba(74,45,36,0.32)] sm:p-8">
+        <div className="flex w-full items-center border-t border-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-5 transition-colors duration-300 sm:p-7 lg:border-t-0 lg:border-l lg:border-l-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] lg:p-8">
+          <div id="newborn-enquiry-form" tabIndex={-1} className="w-full scroll-mt-[calc(var(--header-height)+1rem)] rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_62%,color-mix(in_srgb,var(--color-paper-dim)_70%,white)_100%)] p-5 shadow-[0_24px_56px_-30px_rgba(36,26,23,0.5)] transition-[transform,box-shadow] duration-500 ease-[var(--ease-signature)] hover:-translate-y-1 hover:shadow-[0_28px_62px_-30px_rgba(36,26,23,0.58)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7 lg:p-8">
           <p className="mb-5 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">{ENQUIRY_FORM_LABEL}</p>
 
           {status === "submitted" ? (
@@ -182,7 +177,9 @@ export function NewbornEnquiry() {
               </button>
             </form>
           )}
+          </div>
         </div>
+      </div>
       </NewbornReveal>
     </section>
   );

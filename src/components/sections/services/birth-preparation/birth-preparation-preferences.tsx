@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, MessageCircle, Sprout, Star, UsersRound } from "@/components/ui/lucide";
+import { Heart, MessageCircle, Sprout, Star, UsersRound } from "@/components/ui/lucide";
 import { birthPrepPreferences } from "@/content/birth-preparation-landing-content";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
 import { Button } from "@/components/ui/button";
@@ -32,10 +32,9 @@ export function BirthPrepPreferences() {
 
         <div className="grid gap-3 xl:pt-12" aria-label="Birth preference prompts">
           {preferencePrompts.map(({ title, body, icon: Icon, tint }) => (
-            <div key={title} className="grid min-h-28 grid-cols-[4.25rem_1fr_2.5rem] items-center gap-4 rounded-[1.6rem] border border-[#e8cfc4]/75 bg-[#fffaf5]/70 px-4 py-4 shadow-[0_14px_30px_-24px_rgba(111,72,54,0.28)] backdrop-blur-md sm:px-5">
+            <div key={title} className="grid min-h-28 grid-cols-[4.25rem_1fr] items-center gap-4 rounded-[1.6rem] border border-[#e8cfc4]/75 bg-[#fffaf5]/70 px-4 py-4 shadow-[0_14px_30px_-24px_rgba(111,72,54,0.28)] backdrop-blur-md sm:px-5">
               <span aria-hidden="true" className={`flex size-16 items-center justify-center rounded-full ${tint}`}><Icon className="size-8" strokeWidth={1.55} /></span>
               <div><h3 className="font-display !text-base font-semibold tracking-[var(--tracking-tight)] text-ink sm:!text-lg">{title}</h3><p className="mt-1 text-sm leading-snug text-ink-soft sm:text-base">{body}</p></div>
-              <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full border border-[#efd8cf] text-terracotta-deep"><ArrowRight className="size-4" strokeWidth={1.8} /></span>
             </div>
           ))}
         </div>
