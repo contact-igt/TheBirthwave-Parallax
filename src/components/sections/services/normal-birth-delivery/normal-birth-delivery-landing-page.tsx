@@ -17,7 +17,7 @@ import { NormalBirthRelatedCare } from "./normal-birth-delivery-related-care";
 export function NormalBirthDeliveryLandingPage() {
   return (
     <div data-service-motion="normal-birth-delivery">
-      <ServicePageMotion page="normal-birth-delivery" hero="normal-birth-hero" />
+      <ServicePageMotion page="normal-birth-delivery" hero="nbd-hero" />
       <noscript>
         <style>{`.normal-birth-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>

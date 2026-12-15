@@ -44,6 +44,7 @@ export interface CareServiceHeroProps {
   fallbackGradient?: string;
   disclosure?: string;
   location?: string;
+  scrollMotion?: boolean;
 }
 
 const stripArrow = (label: string) => label.replace(/\s*[↗→↓]\s*$/, "");
@@ -71,6 +72,7 @@ export function CareServiceHero({
   fallbackGradient,
   disclosure,
   location,
+  scrollMotion = false,
 }: CareServiceHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const headingId = id ? `${id}-heading` : "care-service-hero-heading";
@@ -94,15 +96,29 @@ export function CareServiceHero({
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const copy = section.querySelector<HTMLElement>("[data-hero-copy]");
       const imageFrame = section.querySelector<HTMLElement>("[data-hero-image]");
-      if (!copy || !imageFrame) return;
+      const figure = section.querySelector<HTMLElement>("[data-hero-figure]");
+      if (!copy || !imageFrame || !figure) return;
+      const image = imageFrame.querySelector<HTMLElement>("img");
       const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
       timeline
-        .fromTo(copy.children, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1 })
-        .fromTo(imageFrame, { clipPath: "inset(8% 5% 0 5% round 2rem)", autoAlpha: 0.7 }, { clipPath: "inset(0% 0% 0 0% round 2rem)", autoAlpha: 1, duration: 1 }, "<0.12");
-      return () => { timeline.kill(); gsap.set([copy.children, imageFrame], { clearProps: "all" }); };
+        .fromTo(copy.children, { x: -18, y: 16, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.82, stagger: 0.11 })
+        .fromTo(figure, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 }, "<0.08");
+      if (image) timeline.fromTo(image, { scale: 1.045 }, { scale: 1, duration: 1.2, ease: "power2.out" }, "<0.02");
+      const desktop = gsap.matchMedia();
+      if (scrollMotion) {
+        desktop.add("(min-width: 900px)", () => {
+          const drift = gsap.fromTo(imageFrame, { y: -8 }, {
+            y: 8,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.8 },
+          });
+          return () => drift.kill();
+        });
+      }
+      return () => { desktop.revert(); timeline.kill(); gsap.set([copy.children, figure, image].filter(Boolean), { clearProps: "all" }); };
     });
     return () => mm.revert();
-  }, []);
+  }, [scrollMotion]);
 
   return (
     <section ref={sectionRef} id={id} aria-labelledby={headingId} className="relative isolate bg-paper">
@@ -178,7 +194,7 @@ export function CareServiceHero({
             ) : null}
           </div>
 
-          <figure className={image ? "order-first w-full lg:order-none" : "w-full"}>
+          <figure data-hero-figure className={image ? "order-first w-full lg:order-none" : "w-full"}>
             <div data-hero-image className={`relative overflow-hidden rounded-t-[var(--radius-panel)] rounded-b-[var(--radius-md)] bg-paper-dim ${image?.frameSizeClassName ?? "aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[clamp(28rem,calc(100dvh-14rem),38rem)]"}`}>
               {image ? (
                 <Image
@@ -188,8 +204,11 @@ export function CareServiceHero({
                   priority
                   fetchPriority="high"
                   sizes="(max-width: 1023px) 92vw, 540px"
-                  className={`object-cover ${image.focalPoint ? heroFocalPointClassName(image.focalPoint) : ""}`}
-                  style={image.focalPoint ? heroFocalPointStyle(image.focalPoint) : { objectPosition: image.objectPosition }}
+                  className={`h-full w-full object-cover ${image.focalPoint ? heroFocalPointClassName(image.focalPoint) : ""}`}
+                  style={{
+                    objectFit: "cover",
+                    ...(image.focalPoint ? heroFocalPointStyle(image.focalPoint) : { objectPosition: image.objectPosition }),
+                  }}
                 />
               ) : (
                 <div

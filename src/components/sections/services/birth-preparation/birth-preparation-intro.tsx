@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { birthPrepIntro } from "@/content/birth-preparation-landing-content";
 import { BirthPrepImage } from "./birth-preparation-image";
 import { BirthPrepReveal } from "./birth-preparation-reveal";
@@ -16,7 +17,7 @@ export function BirthPrepIntro() {
     <section id="birth-prep-understand" aria-labelledby="birth-prep-understand-heading" className="relative isolate overflow-hidden bg-paper section-pad">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-paper)_88%,transparent),color-mix(in_srgb,var(--color-paper)_80%,transparent)),url('/images/services/birth-prep-understand-background-v1.png')] bg-cover bg-center" />
 
-      <BirthPrepReveal className="relative z-10 container-birthwave">
+      <BirthPrepReveal mode="gentle" className="relative z-10 container-birthwave">
         <header className="mx-auto max-w-5xl text-center">
           <p className="eyebrow mx-auto w-fit text-center">{birthPrepIntro.eyebrow}</p>
           <h2 id="birth-prep-understand-heading" className="mx-auto mt-4 max-w-4xl text-[clamp(2.1rem,1.45rem+2.2vw,3.35rem)] leading-[1.06] font-semibold tracking-[var(--tracking-tight)] text-ink">
@@ -36,6 +37,9 @@ export function BirthPrepIntro() {
               return (
                 <li
                   key={point.title}
+                  data-birth-prep-item
+                  data-service-motion-card
+                  style={{ "--birth-prep-index": index } as CSSProperties}
                   className={`group relative grid min-h-48 grid-cols-[minmax(0,1fr)_6.25rem] items-center gap-3 overflow-hidden rounded-[1.75rem] border border-white/90 bg-white/95 p-4 shadow-[0_14px_35px_-26px_rgba(29,73,104,0.42)] transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--color-terracotta)_35%,white)] hover:bg-white hover:shadow-[0_22px_42px_-24px_rgba(29,73,104,0.4)] motion-reduce:transform-none motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-4 sm:p-5 lg:col-span-1 lg:min-h-[15rem] lg:grid-cols-[minmax(0,1fr)_7rem] lg:gap-3 lg:p-4 xl:grid-cols-[minmax(0,1fr)_8rem] xl:gap-4 xl:p-5 ${index === 0 ? "lg:col-start-1 lg:row-start-1" : ""} ${index === 1 ? "lg:col-start-3 lg:row-start-1" : ""} ${index === 2 ? "lg:col-start-1 lg:row-start-2" : ""} ${index === 3 ? "lg:col-start-3 lg:row-start-2" : ""}`}
                 >
                   <span aria-hidden="true" className="absolute -bottom-8 -left-7 size-20 rounded-full bg-[color-mix(in_srgb,var(--birth-prep-sky-wash)_75%,transparent)]" />

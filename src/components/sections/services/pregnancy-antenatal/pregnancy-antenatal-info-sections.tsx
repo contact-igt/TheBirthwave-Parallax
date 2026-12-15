@@ -1,4 +1,5 @@
 import { ServiceFaqSection } from "../shared/service-faq-section";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Compass, MapPin, MessageSquare, Phone } from "@/components/ui/lucide";
@@ -26,7 +27,7 @@ export function PregnancyAntenatalClinician() {
     >
       <PregnancyReveal className="container-birthwave">
         {/* Section Header */}
-        <div className="max-w-xl mb-10 sm:mb-14">
+        <div className="max-w-xl mb-10 sm:mb-14" data-pregnancy-motion-extra="left">
           <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-terracotta)_28%,transparent)] bg-[color-mix(in_srgb,var(--color-terracotta)_10%,var(--color-paper))] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta-deep mb-3.5">
             <span className="size-1.5 rounded-full bg-coral" aria-hidden="true" />
             {pregnancyLandingClinician.eyebrow}
@@ -40,7 +41,7 @@ export function PregnancyAntenatalClinician() {
         </div>
 
         {/* Featured Doctor Spotlight Card */}
-        <div className="bg-white rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] shadow-[0_20px_50px_-16px_rgba(53,43,41,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div data-pregnancy-reveal="left" className="bg-white rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] shadow-[0_20px_50px_-16px_rgba(53,43,41,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
           {/* Doctor Image Column */}
           <div className="lg:col-span-5 h-full min-h-[340px] sm:min-h-[420px] lg:min-h-[500px] relative bg-[#FAF6F2] overflow-hidden">
             <Image
@@ -120,7 +121,7 @@ export function PregnancyAntenatalApproach() {
     >
       <PregnancyReveal className="container-birthwave">
         {/* Section Header */}
-        <div className="max-w-2xl mb-12 sm:mb-16">
+        <div className="max-w-2xl mb-12 sm:mb-16" data-pregnancy-motion-extra="up">
           <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-terracotta)_28%,transparent)] bg-[color-mix(in_srgb,var(--color-terracotta)_10%,var(--color-paper))] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta-deep mb-3.5">
             <span className="size-1.5 rounded-full bg-coral" aria-hidden="true" />
             {pregnancyLandingApproach.eyebrow}
@@ -148,6 +149,10 @@ export function PregnancyAntenatalApproach() {
             return (
               <div
                 key={value.title}
+                data-pregnancy-motion-extra="up"
+                style={{ "--pregnancy-motion-delay": `${idx * 80}ms` } as CSSProperties}
+                data-pregnancy-reveal="up"
+                data-pregnancy-delay={idx * 0.08}
                 className="group p-7 sm:p-8 rounded-3xl bg-[#FAF6F2] border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between hover:bg-white hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md"
               >
                 <div>
@@ -191,7 +196,7 @@ export function PregnancyAntenatalVisit() {
     >
       <PregnancyReveal className="container-birthwave">
         {/* Section Header */}
-        <div className="max-w-2xl mb-12 sm:mb-16">
+        <div className="max-w-2xl mb-12 sm:mb-16" data-pregnancy-motion-extra="up">
           <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-terracotta)_28%,transparent)] bg-white/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta-deep mb-3.5 shadow-2xs">
             <span className="size-1.5 rounded-full bg-coral" aria-hidden="true" />
             {pregnancyLandingVisit.eyebrow}
@@ -210,7 +215,7 @@ export function PregnancyAntenatalVisit() {
         {/* 3 Structured Information Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {/* Card 1: Location */}
-          <div className="p-7 sm:p-8 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
+          <div data-pregnancy-reveal="up" data-pregnancy-delay={0} className="p-7 sm:p-8 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
             <div>
               <div className="size-10 rounded-full bg-[#FAF6F2] border border-terracotta/30 flex items-center justify-center text-terracotta-deep mb-5 shadow-2xs">
                 <MapPin className="size-5" />
@@ -233,7 +238,7 @@ export function PregnancyAntenatalVisit() {
           </div>
 
           {/* Card 2: Contact */}
-          <div className="p-7 sm:p-8 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
+          <div data-pregnancy-reveal="up" data-pregnancy-delay={0.08} className="p-7 sm:p-8 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
             <div>
               <div className="size-10 rounded-full bg-[#E5F3FA] border border-[#5DAEDB]/30 flex items-center justify-center text-[#4A8EB5] mb-5 shadow-2xs">
                 <Phone className="size-5" />
@@ -259,7 +264,7 @@ export function PregnancyAntenatalVisit() {
           </div>
 
           {/* Card 3: Directions */}
-          <div className="p-7 sm:p-8 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
+          <div data-pregnancy-reveal="up" data-pregnancy-delay={0.16} className="p-7 sm:p-8 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
             <div>
               <div className="size-10 rounded-full bg-[#FEEDEA] border border-coral/30 flex items-center justify-center text-coral mb-5 shadow-2xs">
                 <Compass className="size-5" />

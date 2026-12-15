@@ -27,7 +27,7 @@ export function PregnancyAntenatalCareIncludes() {
     >
       <PregnancyReveal className="container-birthwave">
         {/* Header Block */}
-        <div className="max-w-2xl">
+        <div className="max-w-2xl" data-pregnancy-motion-extra="up">
           <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-terracotta)_28%,transparent)] bg-[color-mix(in_srgb,var(--color-terracotta)_10%,var(--color-paper))] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta-deep mb-3.5">
             <span className="size-1.5 rounded-full bg-coral" aria-hidden="true" />
             {pregnancyLandingCareIncludes.eyebrow}
@@ -52,7 +52,7 @@ export function PregnancyAntenatalCareIncludes() {
           {/* Column 1: Keeping Track & Preparing for Childbirth */}
           <div className="flex flex-col gap-8">
             {/* Keeping Track of Your Pregnancy */}
-            <div data-pregnancy-motion-card className={`${styles.featureCard} bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)]`}>
+            <div data-pregnancy-motion-card data-pregnancy-reveal="up" data-pregnancy-delay={0} className={`${styles.featureCard} bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)]`}>
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
                 <span className="size-2.5 rounded-full bg-sky shrink-0" aria-hidden="true" />
                 <h3 className="font-body text-xs font-bold tracking-widest text-sky-deep uppercase">
@@ -75,7 +75,7 @@ export function PregnancyAntenatalCareIncludes() {
             </div>
 
             {/* Preparing for Childbirth */}
-            <div data-pregnancy-motion-card className={`${styles.featureCard} bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)]`}>
+            <div data-pregnancy-motion-card data-pregnancy-reveal="up" data-pregnancy-delay={0.1} className={`${styles.featureCard} bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)]`}>
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
                 <span className="size-2.5 rounded-full bg-terracotta shrink-0" aria-hidden="true" />
                 <h3 className="font-body text-xs font-bold tracking-widest text-terracotta-deep uppercase">
@@ -99,7 +99,7 @@ export function PregnancyAntenatalCareIncludes() {
           </div>
 
           {/* Column 2: Supporting Your Wellbeing */}
-          <div data-pregnancy-motion-card className={`${styles.featureCard} bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between`}>
+          <div data-pregnancy-motion-card data-pregnancy-reveal="up" data-pregnancy-delay={0.16} className={`${styles.featureCard} bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col justify-between`}>
             <div>
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
                 <span className="size-2.5 rounded-full bg-coral shrink-0" aria-hidden="true" />
@@ -125,7 +125,7 @@ export function PregnancyAntenatalCareIncludes() {
         </div>
 
         {/* Important Note Reassurance Banner */}
-        <div className="mt-10 sm:mt-12 bg-white/90 border border-[color-mix(in_srgb,var(--color-terracotta)_26%,transparent)] rounded-2xl p-5 sm:p-6 flex items-start gap-4 shadow-2xs">
+        <div data-pregnancy-motion-extra="up" className="mt-10 sm:mt-12 bg-white/90 border border-[color-mix(in_srgb,var(--color-terracotta)_26%,transparent)] rounded-2xl p-5 sm:p-6 flex items-start gap-4 shadow-2xs">
           <div
             aria-hidden="true"
             className="size-7 rounded-full bg-coral/15 text-coral flex items-center justify-center shrink-0 mt-0.5"
@@ -190,7 +190,7 @@ export function PregnancyAntenatalFirstConsultation() {
             </div>
 
             {/* Clinic Consultation Image */}
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-3xl border-2 border-white/90 shadow-[0_16px_36px_-10px_rgba(53,43,41,0.12)]">
+            <div data-pregnancy-reveal="left" className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-3xl border-2 border-white/90 shadow-[0_16px_36px_-10px_rgba(53,43,41,0.12)]">
               <Image
                 src={clinicImage.src}
                 alt={clinicImage.alt}
@@ -207,6 +207,8 @@ export function PregnancyAntenatalFirstConsultation() {
             {pregnancyLandingFirstConsultation.steps.map((step, idx) => (
               <div
                 key={step.tag}
+                data-pregnancy-reveal="right"
+                data-pregnancy-delay={idx * 0.09}
                 className={`${styles.stepCard} p-6 sm:p-7 rounded-3xl bg-white border border-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] flex flex-col sm:flex-row gap-5 items-start`}
               >
                 <div

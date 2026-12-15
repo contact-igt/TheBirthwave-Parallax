@@ -47,8 +47,14 @@ export function PregnancyAntenatalLandingPage() {
       <PregnancyAntenatalFirstConsultation />
       <PregnancyAntenatalClinician />
       <PregnancyAntenatalApproach />
+<<<<<<< Updated upstream
       <ServiceVideosSection slug="pregnancy-antenatal-care" />
       <PregnancyAntenatalFaq />
+=======
+      <div data-pregnancy-section="faq">
+        <PregnancyAntenatalFaq />
+      </div>
+>>>>>>> Stashed changes
       <PregnancyAntenatalVisit />
       <PregnancyAntenatalAppointment />
       <PregnancyAntenatalRelatedCare />

@@ -15,6 +15,7 @@ export function BirthPrepHero() {
       primaryCta={birthPrepHero.primaryCta}
       secondaryCta={birthPrepHero.secondaryCta}
       image={{ src: image.src, alt: image.alt, focalPoint: image.focalPoint }}
+      scrollMotion
     />
   );
 }

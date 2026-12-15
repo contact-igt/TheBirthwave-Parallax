@@ -31,7 +31,7 @@ export function ConsultationSteps({
         const Icon = STEP_ICONS[step.number];
 
         return (
-          <li key={step.number} className={`relative flex items-center gap-2 sm:gap-4 ${styles.firstConsultationStep}`}>
+          <li key={step.number} data-gynaecology-consultation-step={variant === "gynaecology" ? step.number : undefined} className={`relative flex items-center gap-2 sm:gap-4 ${styles.firstConsultationStep}`}>
             <span aria-hidden="true" className="relative grid size-8 shrink-0 place-items-center rounded-full bg-terracotta-deep text-xs font-semibold tabular-nums text-white">
               {step.number}
             </span>

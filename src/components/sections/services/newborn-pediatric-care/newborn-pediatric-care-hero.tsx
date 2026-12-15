@@ -20,6 +20,7 @@ export function NewbornHero() {
         focalPoint: image.focalPoint,
         frameSizeClassName: "aspect-[5/4] sm:aspect-[7/6] lg:aspect-auto lg:h-[clamp(31rem,calc(100dvh-10rem),42rem)]",
       }}
+      scrollMotion
       disclosure=""
     />
   );

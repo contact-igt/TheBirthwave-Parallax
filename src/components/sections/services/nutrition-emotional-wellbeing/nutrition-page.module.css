@@ -479,6 +479,23 @@
     background-color 220ms var(--ease-signature);
 }
 
+/* Motion-ready cards stay fully visible in SSR and settle softly when scrolled into view. */
+.emotionalCard,
+.coverCard,
+.careCard,
+.stageCard {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emotionalCard,
+  .coverCard,
+  .careCard,
+  .stageCard {
+    will-change: auto;
+  }
+}
+
 .coverCard:hover,
 .coverCard:focus-within {
   border-color: color-mix(in srgb, var(--color-terracotta-deep) 46%, white);

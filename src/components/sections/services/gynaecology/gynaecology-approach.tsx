@@ -41,7 +41,7 @@ export function GynaecologyApproach() {
           {gynaecologyApproach.steps.map((step) => {
             const Icon = STEP_ICONS[step.icon];
             return (
-              <li key={step.number} className={`${styles.approachItem} relative z-10 flex min-w-0 flex-col items-center text-center`}>
+              <li key={step.number} data-gynaecology-approach-step className={`${styles.approachItem} relative z-10 flex min-w-0 flex-col items-center text-center`}>
                 <div className={`${styles.approachIcon} relative z-10 grid size-16 shrink-0 place-items-center rounded-full border border-[var(--color-border)] bg-paper-dim text-terracotta-deep lg:size-20`}>
                   <Icon aria-hidden="true" className="size-8 lg:size-10" strokeWidth={1.75} />
                   <span aria-hidden="true" className={`${styles.approachNumber} absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-terracotta-deep text-[0.625rem] font-semibold tabular-nums text-white`}>

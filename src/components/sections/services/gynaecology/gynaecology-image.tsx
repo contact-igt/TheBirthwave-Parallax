@@ -65,8 +65,8 @@ export function GynaecologyImage({
         fetchPriority={priority ? "high" : undefined}
         sizes={sizes}
         loading={priority ? "eager" : "lazy"}
-        className="object-cover"
-        style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+        className="h-full w-full object-cover"
+        style={{ objectFit: "cover", ...(image.objectPosition ? { objectPosition: image.objectPosition } : {}) }}
       />
     </div>
   );

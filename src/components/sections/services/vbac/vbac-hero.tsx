@@ -22,6 +22,7 @@ export function VbacHero() {
       image={image.src ? { src: image.src, alt: image.alt, objectPosition: image.objectPosition } : undefined}
       fallbackLabel={image.alt}
       fallbackGradient={image.gradient}
+      scrollMotion
     />
   );
 }

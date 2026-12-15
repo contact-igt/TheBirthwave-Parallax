@@ -17,6 +17,7 @@ export function FertilityHero() {
       image={{ src: image.src, alt: image.alt, objectPosition: image.objectPosition }}
       disclosure=""
       location={`${fertilityHero.location} · ${fertilityHero.locationNote}`}
+      scrollMotion
     />
   );
 }

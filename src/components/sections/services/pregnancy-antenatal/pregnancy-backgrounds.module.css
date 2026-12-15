@@ -21,3 +21,22 @@
 .root > section[id="pregnancy-approach"] {
   --pregnancy-section-background: url('/images/about/backgrounds/birth-prep-preferences-illustration-bg-v1.png');
 }
+
+/* Keep transitions on the target in both states so observer reveals animate.
+   The individual translate property leaves card hover transforms untouched. */
+.root [data-pregnancy-motion-ready="true"] {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity var(--pregnancy-motion-duration, 540ms) cubic-bezier(0.22, 1, 0.36, 1), translate var(--pregnancy-motion-duration, 540ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.root [data-pregnancy-motion-ready="true"]:not([data-pregnancy-revealed="true"]) {
+  opacity: 0;
+  translate: 0 14px;
+  will-change: opacity, translate;
+}
+.root [data-pregnancy-motion-ready="true"][data-pregnancy-reveal="left"]:not([data-pregnancy-revealed="true"]) { translate: -18px 4px; }
+.root [data-pregnancy-motion-ready="true"][data-pregnancy-reveal="right"]:not([data-pregnancy-revealed="true"]) { translate: 18px 4px; }
+.root [data-pregnancy-motion-ready="true"] { transition-delay: var(--pregnancy-motion-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .root [data-pregnancy-motion-ready="true"] { opacity: 1 !important; translate: none !important; transition: none !important; }
+}

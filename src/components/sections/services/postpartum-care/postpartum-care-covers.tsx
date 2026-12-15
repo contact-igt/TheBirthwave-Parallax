@@ -58,8 +58,7 @@ export function PostpartumCovers() {
             return (
               <article
                 key={item.number}
-                className={`${styles.careCard} ${styles.careCardReveal}`}
-                style={{ "--card-index": Number(item.number) - 1 } as React.CSSProperties}
+                className={styles.careCard}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

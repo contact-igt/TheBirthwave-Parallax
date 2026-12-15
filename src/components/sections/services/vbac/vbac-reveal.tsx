@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useScrollReveal } from "@/motion/scroll-scenes";
 import { cx } from "@/lib/cx";
 
 /**
@@ -20,16 +19,9 @@ import { cx } from "@/lib/cx";
  * back to its settled, fully visible state when JS is unavailable.
  */
 export function VbacReveal({ className, children }: { className?: string; children: ReactNode }) {
-  const { ref, revealed } = useScrollReveal<HTMLDivElement>();
-
   return (
     <div
-      ref={ref}
-      className={cx(
-        "vbac-reveal transition-[opacity,transform] duration-[var(--duration-base)] ease-[var(--ease-signature)] motion-reduce:translate-y-0 motion-reduce:opacity-100",
-        revealed ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-        className,
-      )}
+      className={cx("vbac-reveal", className)}
     >
       {children}
     </div>

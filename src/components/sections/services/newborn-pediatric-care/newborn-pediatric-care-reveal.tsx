@@ -1,36 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useScrollReveal } from "@/motion/scroll-scenes";
 import { cx } from "@/lib/cx";
 
 /**
- * The one below-fold entrance every section on this page shares — same
- * one-shot reveal as `NutritionReveal`/`PostpartumReveal`. `useScrollReveal`
- * never flips back once revealed, so content remains visible on reverse
- * scroll, and already reports `revealed: true` immediately under reduced
- * motion.
- *
- * NO-JS SAFETY NET: `useScrollReveal`'s `revealed` state starts `false` and
- * only ever flips via an `IntersectionObserver` effect — every instance of
- * this component ships as `opacity-0` in the server-rendered HTML. Without
- * JS to ever run that effect, every section below the hero would stay
- * permanently invisible. The `newborn-reveal` class plus the single
- * `<noscript>` override in
- * `newborn-pediatric-care-landing-page.tsx` forces every instance back to
- * its settled, fully visible state when JS is unavailable.
+ * Compatibility wrapper for the section markup. Newborn sequences are owned
+ * by ServicePageMotion; this wrapper deliberately does not animate so an
+ * element can never be hidden by two motion systems.
  */
 export function NewbornReveal({ className, children }: { className?: string; children: ReactNode }) {
-  const { ref, revealed } = useScrollReveal<HTMLDivElement>();
-
   return (
     <div
-      ref={ref}
-      className={cx(
-        "newborn-reveal transition-[opacity,transform] duration-[var(--duration-base)] ease-[var(--ease-signature)] motion-reduce:translate-y-0 motion-reduce:opacity-100",
-        revealed ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-        className,
-      )}
+      className={cx("newborn-reveal", className)}
     >
       {children}
     </div>

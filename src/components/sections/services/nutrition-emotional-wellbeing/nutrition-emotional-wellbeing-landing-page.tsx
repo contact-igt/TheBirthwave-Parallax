@@ -21,10 +21,6 @@ export function NutritionLandingPage() {
   return (
     <div className={styles.page} data-nutrition-page>
       <NutritionPageMotion />
-      <noscript>
-        <style>{`.nutrition-reveal{opacity:1 !important;transform:none !important}`}</style>
-      </noscript>
-
       {/* Section 01 — Hero */}
       <NutritionHero />
 

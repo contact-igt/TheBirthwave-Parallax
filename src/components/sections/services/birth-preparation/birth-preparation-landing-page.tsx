@@ -1,6 +1,9 @@
 import type { CSSProperties } from "react";
+<<<<<<< Updated upstream
 import { ServicePageMotion } from "../service-page-motion";
 import { ServiceVideosSection } from "../shared/service-videos-section";
+=======
+>>>>>>> Stashed changes
 import { BirthPrepHero } from "./birth-preparation-hero";
 import { BirthPrepIntro } from "./birth-preparation-intro";
 import { BirthPrepWho } from "./birth-preparation-who";
@@ -41,9 +44,8 @@ export function BirthPreparationLandingPage() {
         } as CSSProperties
       }
     >
-      <ServicePageMotion page="birth-preparation" hero="birth-prep-hero" />
       <noscript>
-        <style>{`.birth-prep-reveal{opacity:1 !important;transform:none !important}`}</style>
+        <style>{`.birth-prep-reveal,.birth-prep-reveal *{opacity:1 !important;transform:none !important;transition:none !important}`}</style>
       </noscript>
 
       {/* SECTION 01 — HERO */}

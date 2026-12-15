@@ -1,4 +1,5 @@
 import { pregnancyLandingIntro } from "@/content/pregnancy-antenatal-landing-content";
+import type { CSSProperties } from "react";
 import { PregnancyReveal } from "./pregnancy-antenatal-reveal";
 import styles from "./pregnancy-antenatal-intro.module.css";
 
@@ -27,7 +28,7 @@ export function PregnancyAntenatalIntro() {
         className="pointer-events-none absolute top-12 left-1/3 -z-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(202,149,133,0.12)_0%,transparent_70%)] blur-3xl"
       />
 
-      <PregnancyReveal className="container-birthwave">
+      <PregnancyReveal className="container-birthwave" data-pregnancy-reveal="left">
         {/* Section Header: Heading + Editorial Side Quote */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[color-mix(in_srgb,var(--color-terracotta)_14%,transparent)]">
           <div>
@@ -65,6 +66,8 @@ export function PregnancyAntenatalIntro() {
           {pregnancyLandingIntro.points.map((point, idx) => (
             <div
               key={point.number}
+              data-pregnancy-motion-extra="up"
+              style={{ "--pregnancy-motion-delay": `${idx * 70}ms` } as CSSProperties}
               className={`group ${styles.card} p-7 sm:p-8 rounded-3xl bg-[#FAF6F2] border border-[color-mix(in_srgb,var(--color-terracotta)_22%,transparent)]`}
             >
               <div className="flex items-center justify-between mb-4">

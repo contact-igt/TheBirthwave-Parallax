@@ -162,7 +162,7 @@ export function PregnancyAntenatalAppointment() {
       <div className="container-birthwave max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
         <div className={conversion.enquiryGrid}>
           {/* Column 2: Editorial Text + 3 Pillars + Privacy Shield (middle) */}
-          <div className="flex flex-col justify-center min-w-0">
+          <div data-pregnancy-motion-extra="left" className="flex flex-col justify-center min-w-0">
             {/* Eyebrow Pill */}
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E5A896]/60 bg-[#FFF3EE] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#B85D45] uppercase mb-3 shadow-2xs">
@@ -228,7 +228,7 @@ export function PregnancyAntenatalAppointment() {
           </div>
 
           {/* Column 3: White Form Card (right) */}
-          <div className="w-full rounded-3xl bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-4 shadow-[0_22px_48px_-30px_rgba(36,26,23,0.42)] sm:p-5">
+          <div data-pregnancy-motion-extra="right" className="w-full rounded-3xl bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-4 shadow-[0_22px_48px_-30px_rgba(36,26,23,0.42)] sm:p-5">
             <div className="rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_62%,color-mix(in_srgb,var(--color-paper-dim)_70%,white)_100%)] p-5 shadow-[0_24px_56px_-30px_rgba(36,26,23,0.5)] sm:p-7 md:p-8">
               {status === "submitted" ? (
                 <div

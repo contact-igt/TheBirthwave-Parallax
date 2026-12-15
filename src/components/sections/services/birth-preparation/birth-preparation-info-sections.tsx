@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   BookOpen,
   CalendarDays,
@@ -65,11 +66,13 @@ export function BirthPrepProgramme() {
         className="pointer-events-none absolute -bottom-24 left-1/6 -z-10 h-80 w-80 rounded-full bg-[color-mix(in_srgb,var(--color-terracotta)_20%,transparent)] blur-3xl opacity-60"
       />
 
-      <BirthPrepReveal className="container-birthwave max-w-5xl">
+      <BirthPrepReveal mode="cards" className="container-birthwave max-w-5xl">
         <div className="max-w-2xl">
-          <p className="eyebrow">{birthPrepProgramme.eyebrow}</p>
+          <p className="eyebrow" data-birth-prep-item style={{ "--birth-prep-index": 0 } as CSSProperties}>{birthPrepProgramme.eyebrow}</p>
           <h2
             id="birth-prep-programme-heading"
+            data-birth-prep-item
+            style={{ "--birth-prep-index": 1 } as CSSProperties}
             className="mt-4 text-[clamp(2.1rem,1.5rem+2.4vw,3.25rem)] leading-[1.12] font-semibold tracking-[var(--tracking-tight)] text-ink"
           >
             {birthPrepProgramme.heading}
@@ -84,6 +87,9 @@ export function BirthPrepProgramme() {
             return (
               <div
                 key={item.label}
+                data-birth-prep-item
+                data-service-motion-card
+                style={{ "--birth-prep-index": index } as CSSProperties}
                 className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_18%,var(--color-border))] bg-white/85 p-6 backdrop-blur-sm shadow-[0_10px_25px_-20px_rgba(75,47,38,0.3)] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--color-terracotta)_48%,var(--color-border))] hover:bg-white hover:shadow-[0_20px_38px_-18px_rgba(75,47,38,0.28)] focus-within:-translate-y-1 focus-within:border-[color-mix(in_srgb,var(--color-terracotta)_48%,var(--color-border))] focus-within:shadow-[0_20px_38px_-18px_rgba(75,47,38,0.28)]"
               >
                 <div>
@@ -111,7 +117,7 @@ export function BirthPrepProgramme() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_18%,var(--color-border))] bg-white/70 p-6 backdrop-blur-sm sm:p-7">
+        <div data-birth-prep-item style={{ "--birth-prep-index": birthPrepProgramme.items.length } as CSSProperties} className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 rounded-2xl border border-[color-mix(in_srgb,var(--color-terracotta)_18%,var(--color-border))] bg-white/70 p-6 backdrop-blur-sm sm:p-7">
           <div>
             <h3 className="max-w-[24ch] font-body text-base leading-[1.2] font-semibold tracking-[-0.02em] text-ink sm:text-lg sm:leading-[1.25]">
               Have questions about upcoming dates or batch sizes?
@@ -136,6 +142,7 @@ export function BirthPrepProgramme() {
 export function BirthPrepFaq() {
   return (
     <DotFieldRegion>
+      <BirthPrepReveal mode="faq">
       <ServiceFaqSection
         id="birth-prep-faq"
         eyebrow={birthPrepFaq.eyebrow}
@@ -143,7 +150,10 @@ export function BirthPrepFaq() {
         description={"You don't need to have every question or preference figured out before joining."}
         items={birthPrepFaq.items}
         media={servicesImagery["birth-prep-landing-consultation"]}
+        itemMotionAttribute="data-birth-prep-item"
+        introMotionAttribute="data-birth-prep-item"
       />
+      </BirthPrepReveal>
     </DotFieldRegion>
   );
 }

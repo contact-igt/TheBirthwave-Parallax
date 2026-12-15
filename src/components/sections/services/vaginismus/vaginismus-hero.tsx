@@ -16,6 +16,7 @@ export function VaginismusHero() {
       secondaryCta={vaginismusHero.secondaryCta}
       image={{ src: image.src, alt: image.alt, focalPoint: image.focalPoint }}
       disclosure=""
+      scrollMotion
     />
   );
 }

@@ -13,7 +13,7 @@ import { NewbornEverydayCare } from "./newborn-pediatric-care-everyday";
 import { NewbornFirstConsultation } from "./newborn-pediatric-care-first-consultation";
 import { NewbornClinician } from "./newborn-pediatric-care-clinician";
 import { NewbornUrgentCare } from "./newborn-pediatric-care-urgent-care";
-import { NewbornFaq } from "./newborn-pediatric-care-info-sections";
+import { NewbornFaq, NewbornPractical } from "./newborn-pediatric-care-info-sections";
 import { NewbornEnquiry, NewbornMobileEnquiryBar } from "./newborn-pediatric-care-enquiry";
 
 /**
@@ -33,12 +33,8 @@ import { NewbornEnquiry, NewbornMobileEnquiryBar } from "./newborn-pediatric-car
  * properties on this page's own wrapper, not a new global token" approach
  * every other dedicated landing page already establishes.
  *
- * The `<noscript>` block is this page's own no-JS safety net for
- * `NewbornReveal` (see that component's own comment) — every reveal
- * instance ships `opacity-0` in the server-rendered HTML and only ever
- * becomes visible via a client-side `IntersectionObserver` effect, so
- * without JS every section below the hero would stay permanently
- * invisible. This forces them back to their settled, visible state.
+ * Motion is progressive enhancement: all content is visible in the server
+ * rendered HTML, including when JavaScript is unavailable.
  */
 export function NewbornLandingPage() {
   return (
@@ -51,10 +47,6 @@ export function NewbornLandingPage() {
       }
     >
       <ServicePageMotion page="newborn-pediatric-care" hero="newborn-hero" />
-      <noscript>
-        <style>{`.newborn-reveal{opacity:1 !important;transform:none !important}`}</style>
-      </noscript>
-
       <NewbornHero />
       <NewbornIntro />
       <NewbornCovers />
@@ -67,7 +59,11 @@ export function NewbornLandingPage() {
       <NewbornFirstConsultation />
       <NewbornClinician />
       <NewbornUrgentCare />
+<<<<<<< Updated upstream
       <ServiceVideosSection slug="newborn-pediatric-care" />
+=======
+      <NewbornPractical />
+>>>>>>> Stashed changes
       <NewbornFaq />
       <NewbornEnquiry />
       <NewbornMobileEnquiryBar />

@@ -69,7 +69,7 @@ export function BirthPrepEnquiry() {
       aria-labelledby="birth-prep-enquiry-heading"
       data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}
     >
-      <BirthPrepReveal className="container-birthwave">
+      <BirthPrepReveal mode="enquiry" className="container-birthwave">
       <div className="grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
         <div className="flex min-w-0 flex-col justify-center bg-[linear-gradient(150deg,#fff_0%,color-mix(in_srgb,var(--color-paper)_88%,white)_58%,color-mix(in_srgb,var(--color-paper-dim)_55%,white)_100%)] p-6 sm:p-8 lg:p-10">
           <p className="eyebrow">{birthPrepEnquiry.eyebrow}</p>
