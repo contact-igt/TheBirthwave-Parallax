@@ -1,28 +1,13 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
-<<<<<<< Updated upstream
-import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
-import styles from "./nutrition-page.module.css";
-=======
 import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
->>>>>>> Stashed changes
 
 /** Page-scoped scroll choreography. */
 export function NutritionPageMotion() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>("[data-nutrition-page]");
     if (!page) return;
-<<<<<<< Updated upstream
-    return observeDeferredScrollReveal({
-      root: page,
-      selector: `section:not(#nutrition-hero) :is(h2, article, figure, ol > li, [data-nutrition-image], .${styles.stageCard}, .${styles.careCard}, .${styles.emotionalCard})`,
-      fromY: 22,
-      duration: 0.76,
-      ease: "power2.out",
-      startPct: 78,
-    });
-=======
 
     ensureScrollTriggerRegistered();
     const mm = gsap.matchMedia();
@@ -104,7 +89,6 @@ export function NutritionPageMotion() {
     });
 
     return () => mm.revert();
->>>>>>> Stashed changes
   }, []);
 
   return null;

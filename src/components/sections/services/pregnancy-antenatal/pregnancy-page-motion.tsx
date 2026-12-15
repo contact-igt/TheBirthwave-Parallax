@@ -1,27 +1,12 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
-<<<<<<< Updated upstream
-import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
-=======
->>>>>>> Stashed changes
 
 /** Page-scoped, one-shot reveals. Targets are always visible in markup and
  * only gain their starting state after the observer has been attached. */
 export function PregnancyPageMotion() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>("[data-pregnancy-page]");
-<<<<<<< Updated upstream
-    if (!page) return;
-    return observeDeferredScrollReveal({
-      root: page,
-      selector: "section:not(#pregnancy-hero) :is(h2, article, figure, ol > li, [data-pregnancy-motion-card], [data-pregnancy-image])",
-      fromY: 20,
-      duration: 0.72,
-      ease: "power2.out",
-      startPct: 78,
-    });
-=======
     if (!page || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const targets = page.querySelectorAll<HTMLElement>("[data-pregnancy-reveal]");
@@ -79,7 +64,6 @@ export function PregnancyPageMotion() {
         }
       });
     };
->>>>>>> Stashed changes
   }, []);
   return null;
 }

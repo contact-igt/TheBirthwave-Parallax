@@ -1,23 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
 import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
+import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 
 /** One coordinated scroll motion layer for the gynaecology landing page. */
 export function GynaecologyPageMotion() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>("[data-gynaecology-page]");
     if (!page) return;
-<<<<<<< Updated upstream
-    return observeDeferredScrollReveal({
-      root: page,
-      selector: "section:not(#gynaecology-hero) :is(h2, article, ol > li, .gynaecology-card, [data-gynaecology-image])",
-      fromY: 24,
-      duration: 0.8,
-      ease: "power3.out",
-      startPct: 78,
-    });
-=======
 
     ensureScrollTriggerRegistered();
     const media = gsap.matchMedia();
@@ -207,7 +198,6 @@ export function GynaecologyPageMotion() {
     });
 
     return () => media.revert();
->>>>>>> Stashed changes
   }, []);
 
   return null;

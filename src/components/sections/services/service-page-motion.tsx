@@ -1,24 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
 import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
+import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 
 export function ServicePageMotion({ page, hero, enabled = true }: { page: string; hero: string; enabled?: boolean }) {
   useEffect(() => {
     if (!enabled) return;
     const root = document.querySelector<HTMLElement>(`[data-service-motion="${page}"]`);
     if (!root) return;
-<<<<<<< Updated upstream
-    return observeDeferredScrollReveal({
-      root,
-      selector: `section:not(#${hero}) :is(h2, article, figure, ol > li, [data-service-motion-image], [data-service-motion-card])`,
-      fromY: 20,
-      duration: 0.75,
-      ease: "power2.out",
-      startPct: 78,
-    });
-  }, [page, hero]);
-=======
     ensureScrollTriggerRegistered();
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -861,7 +851,7 @@ export function ServicePageMotion({ page, hero, enabled = true }: { page: string
         return () => {
           observers.forEach((observer) => observer.disconnect());
           animations.forEach((animation) => animation.cancel());
-          // React Strict Mode runs setup → cleanup → setup in development.
+          // React Strict Mode runs setup â†’ cleanup â†’ setup in development.
           // Reset unfinished targets so the fresh setup can observe and reveal them.
           pendingTargets.forEach((node) => {
             node.style.opacity = "";
@@ -933,6 +923,5 @@ export function ServicePageMotion({ page, hero, enabled = true }: { page: string
     });
     return () => mm.revert();
   }, [page, hero, enabled]);
->>>>>>> Stashed changes
   return null;
 }

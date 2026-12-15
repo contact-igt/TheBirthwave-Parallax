@@ -1,23 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
 import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
+import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 
 /** Adds a varied, page-specific scroll rhythm while keeping all content visible without JS. */
 export function FertilityPageMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-fertility-page]");
     if (!root) return;
-<<<<<<< Updated upstream
-    return observeDeferredScrollReveal({
-      root,
-      selector: ":scope > section:not(#fertility-hero) :is(h2, .eyebrow), #fertility-clinician .grid > :is(div, figure), #fertility-options > div > .grid > div, #fertility-faq figure, #fertility-related-care li, #fertility-enquiry form",
-      fromY: 20,
-      duration: 0.7,
-      ease: "power2.out",
-      startPct: 72,
-    });
-=======
 
     ensureScrollTriggerRegistered();
     const mm = gsap.matchMedia();
@@ -102,7 +93,6 @@ export function FertilityPageMotion() {
     });
 
     return () => mm.revert();
->>>>>>> Stashed changes
   }, []);
 
   return null;

@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
 import { observeDeferredScrollReveal } from "@/motion/deferred-scroll-reveal";
+import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 import styles from "./vaginismus-page.module.css";
 
 /** Section-aware motion for the Vaginismus & Intimate Wellness page. */
@@ -9,16 +10,6 @@ export function VaginismusPageMotion() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>("[data-vaginismus-page]");
     if (!page) return;
-<<<<<<< Updated upstream
-    return observeDeferredScrollReveal({
-      root: page,
-      selector: `section:not(#vaginismus-hero) :is(h2, article, figure, ol > li, [data-vaginismus-image], [data-vaginismus-motion-card], .${styles.pillar}, .${styles.appointmentStep}, .${styles.relevanceItem}, .${styles.domain})`,
-      fromY: 20,
-      duration: 0.72,
-      ease: "power2.out",
-      startPct: 78,
-    });
-=======
 
     ensureScrollTriggerRegistered();
     const media = gsap.matchMedia();
@@ -152,7 +143,6 @@ export function VaginismusPageMotion() {
     });
 
     return () => media.revert();
->>>>>>> Stashed changes
   }, []);
 
   return null;

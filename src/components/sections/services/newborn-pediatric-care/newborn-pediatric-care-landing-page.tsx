@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+﻿import type { CSSProperties } from "react";
 import { ServicePageMotion } from "../service-page-motion";
 import { ServiceVideosSection } from "../shared/service-videos-section";
 import { NewbornHero } from "./newborn-pediatric-care-hero";
@@ -17,19 +17,19 @@ import { NewbornFaq, NewbornPractical } from "./newborn-pediatric-care-info-sect
 import { NewbornEnquiry, NewbornMobileEnquiryBar } from "./newborn-pediatric-care-enquiry";
 
 /**
- * Newborn & Pediatric Care — dedicated landing page, following the exact
+ * Newborn & Pediatric Care â€” dedicated landing page, following the exact
  * same additive pattern the other ten dedicated landing pages establish:
  * rendered for exactly one slug (`newborn-pediatric-care`) by
  * `app/services/[slug]/page.tsx`, which still generates all 11 service
  * routes and still reads the same shared `services-content.ts` record for
- * this slug's metadata — only this one route's own body swaps; every other
+ * this slug's metadata â€” only this one route's own body swaps; every other
  * route (all ten other dedicated landing pages included) still renders
  * exactly as it did before this page existed. This is the last of the 11
  * confirmed services to receive its own dedicated landing page.
  *
  * `--newborn-sky-wash`: this page's own page-scoped
  * wash tokens, built from BirthWave's existing confirmed brand hues
- * (`--color-sky`, `--color-terracotta`) — the identical "local custom
+ * (`--color-sky`, `--color-terracotta`) â€” the identical "local custom
  * properties on this page's own wrapper, not a new global token" approach
  * every other dedicated landing page already establishes.
  *
@@ -59,11 +59,8 @@ export function NewbornLandingPage() {
       <NewbornFirstConsultation />
       <NewbornClinician />
       <NewbornUrgentCare />
-<<<<<<< Updated upstream
       <ServiceVideosSection slug="newborn-pediatric-care" />
-=======
       <NewbornPractical />
->>>>>>> Stashed changes
       <NewbornFaq />
       <NewbornEnquiry />
       <NewbornMobileEnquiryBar />
