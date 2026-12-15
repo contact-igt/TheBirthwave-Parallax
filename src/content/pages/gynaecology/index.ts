@@ -21,8 +21,8 @@ export const gynaecologyImagery: Record<
   GynaecologyPlaceholderMedia
 > = {
   hero: {
-    src: "/images/clinic/consultation.webp",
-    alt: "An expectant woman receives a fetal heartbeat check from a clinician.",
+    src: "/images/services/EXP04619-200kb.jpg",
+    alt: "A clinician speaking with patients during a group health consultation.",
     placeholderLabel: "Hero visual placeholder — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 78%, var(--color-terracotta) 22%), color-mix(in srgb, var(--color-terracotta) 55%, var(--color-paper) 45%))",
@@ -34,14 +34,16 @@ export const gynaecologyImagery: Record<
     gradient: portraitGradient(0),
   },
   conditions: {
-    src: "/images/clinic/observation2.webp",
-    alt: "A Birthwave doctor discussing care options with a visitor during a consultation",
+    src: "/images/services/EXP07540-200kb.jpeg",
+    alt: "A gynaecologist reviewing a patient's notes during a consultation.",
+    objectPosition: "50% 40%",
     placeholderLabel: "Consultation space — photography pending",
     gradient: portraitGradient(1),
   },
   firstConsultation: {
-    src: "/images/clinic/observation.webp",
-    alt: "A Birthwave clinician listening to a visitor during a consultation",
+    src: "/images/clinic/explaining.webp",
+    alt: "A gynaecologist explaining care information to a patient.",
+    objectPosition: "50% 48%",
     placeholderLabel: "First consultation — photography pending",
     gradient: portraitGradient(2),
   },

@@ -9,19 +9,8 @@
 
 import { portraitGradient } from "@/components/ui/portrait-gradient";
 
-/**
- * No image-generation tool was available while this page was built, so every
- * slot below is an honest "built visual placeholder" — the same
- * gradient-panel-plus-caption mechanism `MediaPlaceholder` already uses
- * site-wide for approved-photography-pending spots — rather than a real
- * photograph, a reused/relabeled image from another service's page, or a
- * fabricated file. `gradient` reuses `portraitGradient`'s existing three
- * confirmed brand hues (terracotta, sky, coral) cycled by index; no new
- * colour is invented for this page. Full generation briefs for all five
- * subjects live in `docs/vbac-ai-imagery.md` — swapping a real `src` in once
- * approved photography/illustration exists is the only change either
- * `VbacImage` or `VbacHero` will need.
- */
+/** Uses the page's own real maternity and consultation photography where
+ * available, with gradient placeholders for remaining image slots. */
 export const vbacImagery = {
   hero: {
     src: "/images/banner/image7.jpg.jpeg",
@@ -29,7 +18,7 @@ export const vbacImagery = {
     gradient: portraitGradient(0),
   },
   consultation: {
-    src: "/images/services/service5.jpg",
+    src: "/images/services/EXP04696-200kb.jpg",
     alt: "A calm one-to-one maternity-care consultation.",
     gradient: portraitGradient(1),
   },

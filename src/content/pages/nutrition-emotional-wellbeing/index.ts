@@ -15,9 +15,9 @@ export interface NutritionPlaceholderMedia {
 
 export const nutritionImagery = {
   hero: {
-    src: "/images/clinic/consultation2.webp",
-    alt: "An expectant mother discusses pregnancy nutrition and wellbeing with a clinician.",
-    objectPosition: "center 44%",
+    src: "/images/services/screen (4).png",
+    alt: "A balanced meal with vegetables and spices, illustrating pregnancy nutrition.",
+    objectPosition: "center",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
       "radial-gradient(circle at 24% 24%, color-mix(in srgb, var(--color-terracotta) 28%, var(--color-paper)), color-mix(in srgb, var(--color-sky) 16%, var(--color-paper-dim)) 72%, color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
@@ -30,9 +30,9 @@ export const nutritionImagery = {
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
   },
   emotional: {
-    src: "/images/clinic/EXP07701 copy.webp",
-    alt: "A Birthwave clinician reviews a document with a visitor during a consultation.",
-    objectPosition: "center 46%",
+    src: "/images/services/20260501_185044-200kb.jpg",
+    alt: "A woman offers support to a new mother holding her baby.",
+    objectPosition: "center 50%",
     placeholderLabel: "Emotional well-being space — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-coral) 18%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper-dim)))",
@@ -46,9 +46,9 @@ export const nutritionImagery = {
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
   },
   firstStep: {
-    src: "/images/clinic/consultation3.webp",
-    alt: "A woman and her partner discuss pregnancy care with a Birthwave clinician.",
-    objectPosition: "center 50%",
+    src: "/images/services/EXP01034-200kb.jpg",
+    alt: "A Birthwave clinician talks with a patient during a consultation.",
+    objectPosition: "center 42%",
     placeholderLabel: "First consultation — placeholder",
     gradient:
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",
@@ -491,9 +491,9 @@ export const nutritionFaq = {
   eyebrow: "FREQUENTLY ASKED QUESTIONS · GOOD TO KNOW",
   heading: "Questions you may already have.",
   media: {
-    src: "/images/services/faq.jpg",
-    alt: "A person holds a pen over an open notebook during a consultation.",
-    objectPosition: "50% 58%",
+    src: "/images/services/20260512_115939-200kb.jpg",
+    alt: "A mother and newborn receive care in a hospital after birth.",
+    objectPosition: "50% 48%",
   },
   items: [
     {

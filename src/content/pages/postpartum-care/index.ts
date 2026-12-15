@@ -35,8 +35,8 @@ export const postpartumImagery = {
     gradient: "var(--color-paper-dim)",
   },
   pelvicFloor: {
-    src: "/images/clinic/consultation2.webp",
-    alt: "A Birthwave clinician speaking with visitors across a consultation desk.",
+    src: "/images/services/EXP07538-200kb.jpeg",
+    alt: "A clinician reviewing a patient's file during a postpartum health assessment.",
     placeholderLabel: "Pelvic-floor care — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
@@ -56,8 +56,8 @@ export const postpartumImagery = {
     gradient: "var(--color-paper-dim)",
   },
   firstConsultation: {
-    src: "/images/clinic/consultation3.webp",
-    alt: "A clinician meeting with visitors in a Birthwave consultation room.",
+    src: "/images/services/EXP01034-200kb.jpg",
+    alt: "A clinician speaking with a patient during a hospital consultation.",
     placeholderLabel: "Postnatal consultation — placeholder",
     gradient:
       "linear-gradient(160deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",

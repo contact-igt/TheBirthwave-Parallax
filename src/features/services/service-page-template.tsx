@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/lucide";
 import { hasDoctorProfilePage } from "@/content/doctors-content";
 import type { ServiceContent } from "@/content/services-content";
+import { servicesImagery } from "@/content/services-imagery";
 import { CareServiceHero } from "@/components/sections/services/care-service-hero";
 import { ServiceFaqSection } from "@/components/sections/services/shared/service-faq-section";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,7 @@ import { Button } from "@/components/ui/button";
  * card grid or icon-box list.
  */
 export function ServicePageTemplate({ service }: { service: ServiceContent }) {
+  const serviceImage = servicesImagery[service.slug as keyof typeof servicesImagery];
   const words = service.name.split(" ");
   const leadLength = words[1] === "&" ? 2 : 1;
   const lead = words.slice(0, leadLength).join(" ");
@@ -66,9 +69,25 @@ export function ServicePageTemplate({ service }: { service: ServiceContent }) {
             </div>
 
             <div className="relative aspect-[4/5] overflow-hidden rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs bg-[linear-gradient(155deg,var(--color-paper-dim)_0%,var(--color-terracotta)_100%)]">
-              <p className="absolute right-4 bottom-4 rounded-xs bg-paper/90 px-2.5 py-1 font-body text-[0.6875rem] font-semibold tracking-[0.1em] text-ink-soft uppercase backdrop-blur-sm">
-                {service.media.alt}
-              </p>
+              {serviceImage ? (
+                <>
+                  <Image
+                    src={serviceImage.src}
+                    alt={serviceImage.alt}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
+                  <p className="absolute right-4 bottom-4 rounded-xs bg-paper/90 px-2.5 py-1 font-body text-[0.6875rem] font-semibold tracking-[0.1em] text-ink-soft uppercase backdrop-blur-sm">
+                    {serviceImage.alt}
+                  </p>
+                </>
+              ) : (
+                <p className="absolute right-4 bottom-4 rounded-xs bg-paper/90 px-2.5 py-1 font-body text-[0.6875rem] font-semibold tracking-[0.1em] text-ink-soft uppercase backdrop-blur-sm">
+                  {service.media.alt}
+                </p>
+              )}
             </div>
           </div>
 

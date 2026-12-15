@@ -30,16 +30,16 @@ export const lactationImagery = {
     objectPosition: "18% 68%",
   },
   latching: {
-    src: "/images/web-ready/exp04665.jpg",
-    alt: "Clinicians demonstrating newborn care and feeding positioning during a session at The Birthwave.",
+    src: "/images/services/Untitled Design-200kb.jpeg",
+    alt: "A clinician holding a newborn in a hospital after delivery.",
     placeholderLabel: "Latching & positioning — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
     objectPosition: "50% 35%",
   },
   pumping: {
-    src: "/images/services/service5.jpg",
-    alt: "A Birthwave clinician discussing feeding routines and practical questions with parents.",
+    src: "/images/services/Untitled Design2-200kb.jpeg",
+    alt: "A mother holds her newborn during a quiet feeding moment.",
     placeholderLabel: "Pumping & milk storage — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
@@ -62,8 +62,8 @@ export const lactationImagery = {
     objectPosition: "50% 35%",
   },
   faq: {
-    src: "/images/services/afterbirth.jpg",
-    alt: "A Birthwave clinician speaking across her desk with a parent cradling a newborn baby.",
+    src: "/images/services/lactation-hospital-mother-newborn.jpg",
+    alt: "A mother holding her newborn in a hospital bed after delivery.",
     placeholderLabel: "Lactation FAQ — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",

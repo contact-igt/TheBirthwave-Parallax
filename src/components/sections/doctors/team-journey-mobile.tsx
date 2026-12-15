@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/lucide";
 import { Button } from "@/components/ui/button";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
-import { doctors, hasDoctorProfilePage, type TeamCategory } from "@/content/doctors-content";
+import { doctorsDirectoryRoster as doctors, hasDoctorProfilePage, type TeamCategory } from "@/content/doctors-content";
 import { useReducedMotion } from "@/motion/reduced-motion";
 import styles from "./doctors-refinements.module.css";
 

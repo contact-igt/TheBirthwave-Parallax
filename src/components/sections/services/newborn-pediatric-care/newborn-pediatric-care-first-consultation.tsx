@@ -26,7 +26,7 @@ export function NewbornFirstConsultation() {
             <p className="mt-5 max-w-[60ch] text-base leading-[var(--leading-relaxed)] text-ink-soft">{visit.intro}</p>
           </div>
           <figure className="relative isolate aspect-[2/1] overflow-hidden rounded-tl-panel rounded-tr-md rounded-br-panel rounded-bl-panel bg-paper-dim">
-            <Image src="/images/services/service2.jpg" alt="A BirthWave clinician presenting newborn care guidance during a workshop." fill sizes="(max-width: 1023px) 92vw, 46vw" className="object-cover object-[50%_54%]" />
+            <Image src="/images/services/EXP01335-200kb.jpg" alt="A clinician gently supports a newborn during care." fill sizes="(max-width: 1023px) 92vw, 46vw" className="object-cover object-[50%_54%]" />
           </figure>
         </div>
 

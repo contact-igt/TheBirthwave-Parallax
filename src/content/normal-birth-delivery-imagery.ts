@@ -1,19 +1,19 @@
 /** Photographs and illustrations for the Normal Birth & Delivery page. */
 export const normalBirthImagery = {
   faq: {
-    src: "/images/clinic/consultation2.webp",
-    alt: "A BirthWave clinician speaking with two visitors across her desk.",
-    objectPosition: "50% 42%",
+    src: "/images/clinic/birthwave-web.jpg",
+    alt: "The BirthWave clinic entrance and reception area.",
+    objectPosition: "50% 50%",
   },
   hero: {
-    src: "/images/banner/image4.jpg.jpeg",
-    alt: "A newborn's hand rests gently in a parent's hand after birth.",
-    objectPosition: "50% 50%",
+    src: "/images/services/20260501_185044-200kb.jpg",
+    alt: "A mother holds her newborn with a family member beside them.",
+    objectPosition: "50% 48%",
   },
   consultation: {
-    src: "/images/clinic/observation.webp",
-    alt: "A BirthWave clinician listens to a visitor across her desk.",
-    objectPosition: "50% 50%",
+    src: "/images/services/EXP01034-200kb.jpg",
+    alt: "A clinician discusses care with a patient during a consultation.",
+    objectPosition: "50% 42%",
   },
   "labour-support": {
     src: "/images/services/normal-birth-delivery-labour-support-ai-preview-v1.webp",

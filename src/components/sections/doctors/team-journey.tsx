@@ -3,12 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
-import { doctors, type DoctorContent } from "@/content/doctors-content";
+import { doctorsDirectoryRoster, type DoctorContent } from "@/content/doctors-content";
 
 import { DoctorProfileContent } from "@/components/sections/doctors/doctor-profile-content";
 import { FounderSection } from "@/components/sections/doctors/founder-section";
 import { MedicalTeamDirectory } from "@/components/sections/doctors/medical-team-directory";
-import { AlliedTeamDirectory } from "@/components/sections/doctors/allied-team-directory";
 import { TeamJourneyMobile } from "@/components/sections/doctors/team-journey-mobile";
 import { useReducedMotion } from "@/motion/reduced-motion";
 import { ensureScrollTriggerRegistered, gsap, ScrollTrigger } from "@/motion/gsap-scroll";
@@ -213,7 +212,6 @@ function TeamJourneyVertical() {
     <>
       <FounderSection />
       <MedicalTeamDirectory />
-      <AlliedTeamDirectory />
     </>
   );
 }
@@ -226,7 +224,7 @@ function TeamJourneyDesktop({
   onFitChange: (fits: boolean) => void;
 }) {
   const reducedMotion = useReducedMotion();
-  const roster = doctors;
+  const roster = doctorsDirectoryRoster;
 
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);

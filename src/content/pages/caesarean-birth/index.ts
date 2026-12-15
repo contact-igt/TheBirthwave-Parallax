@@ -14,8 +14,8 @@ export const caesareanBirthImagery = {
     gradient: "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 82%, var(--color-sky) 18%), color-mix(in srgb, var(--color-terracotta) 68%, var(--color-paper) 32%))",
   },
   consultation: {
-    src: "/images/services/service5.jpg",
-    alt: "A calm maternity-care consultation about birth planning and recovery.",
+    src: "/images/services/20260512_115939-200kb.jpg",
+    alt: "A newborn is cared for by the maternity team after a Caesarean birth.",
     objectPosition: "50% 38%",
   },
   faq: {

@@ -346,6 +346,12 @@ export const doctors: DoctorContent[] = [
   },
 ];
 
+/** Profiles shown in the public doctors directory. Other clinicians remain
+ * available on their individual profile routes and relevant service pages. */
+export const doctorsDirectoryRoster: DoctorContent[] = doctors.filter((doctor) =>
+  ["dr-santoshi-nandigam", "dr-deepika-sivathanu"].includes(doctor.slug),
+);
+
 export const PUBLIC_DOCTOR_PROFILE_SLUG = "dr-santoshi-nandigam";
 
 export function hasDoctorProfilePage(slug: string): boolean {
@@ -518,8 +524,8 @@ export const whoCanSupportGroups: WhoCanSupportGroup[] = whoCanSupportYourCare.g
     if (!doctor) throw new Error(`doctors-content.ts: whoCanSupportYourCare references unknown slug "${slug}"`);
     return doctor;
   });
-  return { label: group.label, members };
-});
+  return { label: group.label, members: members.filter((doctor) => doctorsDirectoryRoster.includes(doctor)) };
+}).filter((group) => group.members.length > 0);
 
 /**
  * "Multidisciplinary care" — the same "one continuous journey of care"

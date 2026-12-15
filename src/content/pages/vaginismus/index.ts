@@ -11,11 +11,11 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const vaginismusImagery = {
   hero: {
-    src: "/images/clinic/EXP07701%20copy.webp",
-    alt: "A clinician speaking with a patient during a private consultation.",
+    src: "/images/services/EXP07540-200kb.jpeg",
+    alt: "A gynaecologist reviewing patient notes in a private clinical setting.",
     focalPoint: {
-      mobile: "50% 64%",
-      desktop: "50% 64%",
+      mobile: "50% 24%",
+      desktop: "50% 24%",
     } satisfies HeroFocalPoint,
   },
   "who-this-is-for": {
@@ -29,19 +29,19 @@ export const vaginismusImagery = {
     objectPosition: "50% 40%",
   },
   "care-at-your-pace": {
-    src: "/images/clinic/consultation3.webp",
-    alt: "A clinician listening as a woman discusses her care in a private consultation.",
-    objectPosition: "50% 54%",
+    src: "/images/services/EXP01035-200kb.jpg",
+    alt: "A clinician speaking with a patient during a care visit.",
+    objectPosition: "50% 28%",
   },
   "first-consultation": {
-    src: "/images/services/service6.jpg",
-    alt: "Woman preparing questions before an intimate wellness appointment",
-    objectPosition: "50% 40%",
+    src: "/images/services/EXP07538-200kb.jpeg",
+    alt: "A gynaecologist reviewing patient notes during a private consultation.",
+    objectPosition: "50% 24%",
   },
   practical: {
-    src: "/images/services/faq.jpg",
-    alt: "Woman preparing for an upcoming clinic visit",
-    objectPosition: "50% 35%",
+    src: "/images/services/EXP044901-200kb.jpeg",
+    alt: "Clinician guiding a patient through a pelvic-floor exercise",
+    objectPosition: "50% 38%",
   },
 } as const;
 
