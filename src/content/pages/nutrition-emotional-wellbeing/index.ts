@@ -15,8 +15,8 @@ export interface NutritionPlaceholderMedia {
 
 export const nutritionImagery = {
   hero: {
-    src: "/images/services/screen (4).png",
-    alt: "A balanced meal with vegetables and spices, illustrating pregnancy nutrition.",
+    src: "/images/about/care2.JPG",
+    alt: "A Birthwave clinician discussing care with a patient.",
     objectPosition: "center",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
@@ -38,15 +38,15 @@ export const nutritionImagery = {
       "linear-gradient(145deg, color-mix(in srgb, var(--color-coral) 18%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper-dim)))",
   },
   nutrition: {
-    src: "/images/clinic/education.webp",
-    alt: "A clinician writes notes during a pregnancy care consultation at The Birthwave.",
+    src: "/images/services/screen (3).png",
+    alt: "A clinician leading a pregnancy nutrition education session.",
     objectPosition: "center 50%",
     placeholderLabel: "Everyday pregnancy nutrition — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
   },
   firstStep: {
-    src: "/images/services/EXP01034-200kb.jpg",
+    src: "/images/clinic/consultation2.webp",
     alt: "A Birthwave clinician talks with a patient during a consultation.",
     objectPosition: "center 42%",
     placeholderLabel: "First consultation — placeholder",
@@ -277,7 +277,7 @@ export const nutritionTogether = {
     },
     {
       title: "Emotional well-being support",
-      image: "/images/clinic/EXP07701 copy.webp",
+      image: "/images/banner/image3.jpg.jpeg",
       body: "Focuses on discussing emotional concerns, coping with life changes, recognising possible mental health symptoms and identifying when further assessment or treatment is needed.",
     },
     {
@@ -491,8 +491,8 @@ export const nutritionFaq = {
   eyebrow: "FREQUENTLY ASKED QUESTIONS · GOOD TO KNOW",
   heading: "Questions you may already have.",
   media: {
-    src: "/images/services/20260512_115939-200kb.jpg",
-    alt: "A mother and newborn receive care in a hospital after birth.",
+    src: "/images/about/section1/frame_0030_2.90s.jpg",
+    alt: "A Birthwave clinician writing notes during a care consultation.",
     objectPosition: "50% 48%",
   },
   items: [
@@ -565,6 +565,21 @@ export const nutritionFaq = {
       question: "14. Where is The Birthwave located?",
       answer:
         "The Birthwave is located on Mahalingapuram Main Road, Nungambakkam, Chennai – 600034. Contact the team for appointment availability and consultation details.",
+    },
+    {
+      question: "15. Can I ask for nutrition and emotional well-being support together?",
+      answer:
+        "Yes. You can mention both concerns when you contact the team. They can explain the available appointments and help you understand whether one or more care professionals may be involved.",
+    },
+    {
+      question: "16. What should I bring to a nutrition consultation?",
+      answer:
+        "If available, bring relevant medical records or test results and a list of medicines and supplements you take. It may also help to describe your usual meals, dietary preferences and any concerns you would like to discuss.",
+    },
+    {
+      question: "17. What happens during the first consultation?",
+      answer:
+        "The care professional will ask what you would like help with, discuss relevant health and pregnancy history, and explain possible next steps. The guidance will depend on your individual needs and may include follow-up or coordination with your existing medical team.",
     },
   ] as const,
 } as const;

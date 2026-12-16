@@ -22,8 +22,8 @@ export const postpartumImagery = {
       "radial-gradient(circle at 24% 24%, color-mix(in srgb, var(--color-terracotta) 28%, var(--color-paper)), color-mix(in srgb, var(--color-sky) 16%, var(--color-paper-dim)) 72%, color-mix(in srgb, var(--color-coral) 14%, var(--color-paper-dim)))",
   },
   understanding: {
-    src: "/images/clinic/consultation.webp",
-    alt: "A Birthwave clinician speaking with a visitor during a consultation.",
+    src: "/images/web-ready/exp04508.jpg",
+    alt: "A clinician reviewing a patient's file during a postpartum health assessment.",
     placeholderLabel: "Postpartum recovery — placeholder",
     gradient:
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
@@ -35,15 +35,15 @@ export const postpartumImagery = {
     gradient: "var(--color-paper-dim)",
   },
   pelvicFloor: {
-    src: "/images/services/EXP07538-200kb.jpeg",
+    src: "/images/clinic/postpartum-consultation.webp",
     alt: "A clinician reviewing a patient's file during a postpartum health assessment.",
     placeholderLabel: "Pelvic-floor care — placeholder",
     gradient:
       "linear-gradient(140deg, color-mix(in srgb, var(--color-sky) 20%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 18%, var(--color-paper-dim)))",
   },
   breastfeeding: {
-    src: "/images/clinic/birthwave-workshop-facilitator.png",
-    alt: "A Birthwave workshop facilitator demonstrating with an infant doll.",
+    src: "/images/web-ready/exp07694.jpg",
+    alt: "A Birthwave clinician demonstrating infant feeding support during a session.",
     objectPosition: "center",
     placeholderLabel: "Lactation support — placeholder",
     gradient:
@@ -56,7 +56,7 @@ export const postpartumImagery = {
     gradient: "var(--color-paper-dim)",
   },
   firstConsultation: {
-    src: "/images/services/EXP01034-200kb.jpg",
+    src: "/images/web-ready/contactus.jpg",
     alt: "A clinician speaking with a patient during a hospital consultation.",
     placeholderLabel: "Postnatal consultation — placeholder",
     gradient:

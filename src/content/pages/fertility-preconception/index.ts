@@ -19,9 +19,9 @@ export const fertilityImagery = {
     objectPosition: "50% 45%",
   },
   covers: {
-    src: "/images/services/EXP01034-200kb.jpg",
-    alt: "A clinician speaks with a patient during a reproductive health consultation.",
-    objectPosition: "50% 42%",
+    src: "/images/services/EXP04696-200kb.jpg",
+    alt: "A clinician leads a reproductive health education session.",
+    objectPosition: "50% 18%",
   },
 } as const;
 
@@ -283,9 +283,19 @@ export const fertilityFaq = {
   heading: "Questions before you visit.",
   items: [
     {
-      question: "When should I consider a preconception consultation?",
+      question: "When is a good time to book a preconception consultation?",
       answer:
-        "You can consider a preconception consultation whenever you begin thinking about pregnancy. It provides an opportunity to review your reproductive health, medications, lifestyle and any concerns before conception.",
+        "You can book when you begin thinking about pregnancy. A consultation gives you time to review your reproductive health, medicines, lifestyle and questions before conception.",
+    },
+    {
+      question: "What happens at a first preconception or fertility appointment?",
+      answer:
+        "Your clinician will ask about your health, reproductive and menstrual history, pregnancy plans and concerns. Together, you can discuss whether any next steps or investigations may be useful.",
+    },
+    {
+      question: "What should I bring to my first appointment?",
+      answer:
+        "Bring any relevant medical reports and a list of medicines or supplements you take, if available. You can still attend if you do not have these details; the team can let you know what information may be helpful.",
     },
     {
       question: "Is fertility care only for people having difficulty conceiving?",

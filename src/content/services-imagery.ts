@@ -25,8 +25,8 @@ export const servicesImagery = {
     objectPosition: "50% 16%",
   },
   "pregnancy-antenatal-first-consultation": {
-    src: "/images/services/service5.jpg",
-    alt: "A woman discusses her health with a clinician in a calm consultation room.",
+    src: "/images/clinic/consultation2.webp",
+    alt: "A patient speaking with a clinician during a pregnancy care consultation.",
     objectPosition: "50% 20%",
   },
   "pregnancy-antenatal-care-team": {
@@ -35,8 +35,8 @@ export const servicesImagery = {
     objectPosition: "50% 20%",
   },
   "pregnancy-antenatal-faq-visual": {
-    src: "/images/services/faq.jpg",
-    alt: "A doctor seated in a warm hospital setting.",
+    src: "/images/about/section1/frame_0030_2.90s.jpg",
+    alt: "A Birthwave clinician writing notes during a pregnancy care consultation.",
     objectPosition: "50% 48%",
   },
   "pregnancy-antenatal-appointment-bg": {

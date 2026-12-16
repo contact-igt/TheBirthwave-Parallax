@@ -34,14 +34,14 @@ export const gynaecologyImagery: Record<
     gradient: portraitGradient(0),
   },
   conditions: {
-    src: "/images/services/EXP07540-200kb.jpeg",
-    alt: "A gynaecologist reviewing a patient's notes during a consultation.",
+    src: "/images/web-ready/pregnancy.jpg",
+    alt: "A clinician speaking with a patient during pregnancy care.",
     objectPosition: "50% 40%",
     placeholderLabel: "Consultation space — photography pending",
     gradient: portraitGradient(1),
   },
   firstConsultation: {
-    src: "/images/clinic/explaining.webp",
+    src: "/images/web-ready/EXP00902.JPG",
     alt: "A gynaecologist explaining care information to a patient.",
     objectPosition: "50% 48%",
     placeholderLabel: "First consultation — photography pending",

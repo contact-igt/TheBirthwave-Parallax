@@ -49,7 +49,7 @@ export function NormalBirthMedicalSupport() {
           </div>
           <figure className="relative isolate mx-auto w-full max-w-lg p-2 before:absolute before:inset-0 before:-z-10 before:-rotate-6 before:rounded-[46%_25%_38%_30%] before:bg-terracotta/20">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[52%_19%_43%_37%] border border-terracotta/40">
-              <Image src="/images/clinic/EXP07701 copy.webp" alt="A BirthWave clinician reviewing a document during a consultation." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover object-center" />
+              <Image src="/images/services/postpartum-feeding-support.webp" alt="A mother receiving support while feeding her newborn." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover object-center" />
             </div>
             <Heart aria-hidden="true" className="absolute start-1 top-1/4 size-9 -rotate-12 text-terracotta-deep" />
           </figure>

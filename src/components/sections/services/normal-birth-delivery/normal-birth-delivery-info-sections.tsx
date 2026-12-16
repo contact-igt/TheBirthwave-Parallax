@@ -1,7 +1,7 @@
+import Image from "next/image";
 import { ServiceFaqSection } from "../shared/service-faq-section";
 import { normalBirthCareTeam, normalBirthArrangements, normalBirthFaq } from "@/content/normal-birth-delivery-landing-content";
 import { normalBirthImagery } from "@/content/normal-birth-delivery-imagery";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -78,12 +78,13 @@ export function NormalBirthArrangements() {
       className="relative isolate bg-[var(--nbd-rose-wash)] section-pad"
     >
       <NormalBirthReveal className="container-birthwave grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
-        <MediaPlaceholder
-          alt="Actual delivery-facility photograph — approved photography pending"
-          gradient="linear-gradient(135deg, var(--color-paper-dim) 0%, var(--color-sky) 100%)"
-          corner="tr"
-          aspect="aspect-[4/5]"
-          className="w-full"
+        <Image
+          src="/images/web-ready/doctor-hero.jpg"
+          alt="A Birthwave clinician ready to discuss delivery arrangements with a patient."
+          width={1200}
+          height={1500}
+          className="aspect-[4/5] w-full rounded-[var(--radius-md)] object-cover"
+          sizes="(max-width: 1023px) 92vw, 520px"
         />
 
         <div>
@@ -124,3 +125,4 @@ export function NormalBirthFaq() {
     />
   );
 }
+

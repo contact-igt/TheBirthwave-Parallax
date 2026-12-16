@@ -24,7 +24,7 @@ export const naturalBirthImagery = {
     objectPosition: "50% 50%",
   },
   consultation: {
-    src: "/images/services/EXP07538-200kb.jpeg",
+    src: "/images/clinic/birthwave-workshop-facilitator.png",
     alt: "A birth educator speaks with expectant parents during a group session.",
     objectPosition: "50% 50%",
   },
@@ -39,7 +39,7 @@ export const naturalBirthImagery = {
     objectPosition: "50% 50%",
   },
   flexibility: {
-    src: "/images/services/EXP07540-200kb.jpeg",
+    src: "/images/banner/image1.jpg.jpeg",
     alt: "A birth educator guides expectant parents through a preparation session.",
     objectPosition: "52% 55%",
   },

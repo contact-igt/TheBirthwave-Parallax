@@ -25,7 +25,7 @@ export function NormalBirthComfort() {
           </div>
           <figure className="relative mx-auto w-full max-w-lg justify-self-end isolate p-2 before:absolute before:inset-0 before:-z-10 before:-rotate-6 before:rounded-[46%_25%_38%_30%] before:bg-terracotta/20">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[44%_14%_35%_28%/45%_18%_35%_28%]">
-              <Image src="/images/clinic/birthwave-antenatal-movement-coaching.png" alt="Participants practise supported movement at a BirthWave antenatal workshop." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover" style={{ objectPosition: "7% 8%" }} />
+              <Image src="/images/web-ready/afterbirth.webp" alt="A mother and newborn resting together after birth." fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover" style={{ objectPosition: "50% 50%" }} />
             </div>
             <Heart aria-hidden="true" className="pointer-events-none absolute start-[12%] top-[25%] size-8 -rotate-12 text-terracotta-deep/70 sm:size-10" />
           </figure>

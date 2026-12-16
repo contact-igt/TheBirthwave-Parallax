@@ -30,7 +30,7 @@ export const lactationImagery = {
     objectPosition: "18% 68%",
   },
   latching: {
-    src: "/images/services/Untitled Design-200kb.jpeg",
+    src: "/images/web-ready/EXP00902.JPG",
     alt: "A clinician holding a newborn in a hospital after delivery.",
     placeholderLabel: "Latching & positioning — placeholder",
     gradient:
@@ -62,8 +62,8 @@ export const lactationImagery = {
     objectPosition: "50% 35%",
   },
   faq: {
-    src: "/images/services/lactation-hospital-mother-newborn.jpg",
-    alt: "A mother holding her newborn in a hospital bed after delivery.",
+    src: "/images/clinic/birthwave-web.jpg",
+    alt: "The BirthWave clinic entrance and reception area.",
     placeholderLabel: "Lactation FAQ — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-terracotta) 22%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 88%, white))",

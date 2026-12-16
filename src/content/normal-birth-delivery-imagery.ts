@@ -6,14 +6,14 @@ export const normalBirthImagery = {
     objectPosition: "50% 50%",
   },
   hero: {
-    src: "/images/services/20260501_185044-200kb.jpg",
-    alt: "A mother holds her newborn with a family member beside them.",
+    src: "/images/blog/png-exports/image-1-baby-holding-finger-web.png",
+    alt: "A newborn gently holds a parent's finger.",
     objectPosition: "50% 48%",
   },
   consultation: {
     src: "/images/services/EXP01034-200kb.jpg",
     alt: "A clinician discusses care with a patient during a consultation.",
-    objectPosition: "50% 42%",
+    objectPosition: "50% 18%",
   },
   "labour-support": {
     src: "/images/services/normal-birth-delivery-labour-support-ai-preview-v1.webp",

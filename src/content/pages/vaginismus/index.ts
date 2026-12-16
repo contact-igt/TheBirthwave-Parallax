@@ -11,8 +11,8 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const vaginismusImagery = {
   hero: {
-    src: "/images/services/EXP07540-200kb.jpeg",
-    alt: "A gynaecologist reviewing patient notes in a private clinical setting.",
+    src: "/images/banner/image8.jpg.jpeg",
+    alt: "A clinician speaking with a patient in a private clinical setting.",
     focalPoint: {
       mobile: "50% 24%",
       desktop: "50% 24%",
@@ -29,17 +29,17 @@ export const vaginismusImagery = {
     objectPosition: "50% 40%",
   },
   "care-at-your-pace": {
-    src: "/images/services/EXP01035-200kb.jpg",
-    alt: "A clinician speaking with a patient during a care visit.",
+    src: "/images/blog/png-exports/image-1-baby-holding-finger-web.png",
+    alt: "A newborn gently holding a parent's finger.",
     objectPosition: "50% 28%",
   },
   "first-consultation": {
-    src: "/images/services/EXP07538-200kb.jpeg",
-    alt: "A gynaecologist reviewing patient notes during a private consultation.",
+    src: "/images/services/planning2.jpg",
+    alt: "A clinician speaking with patients during a consultation.",
     objectPosition: "50% 24%",
   },
   practical: {
-    src: "/images/services/EXP044901-200kb.jpeg",
+    src: "/images/clinic/birthwave-web.jpg",
     alt: "Clinician guiding a patient through a pelvic-floor exercise",
     objectPosition: "50% 38%",
   },

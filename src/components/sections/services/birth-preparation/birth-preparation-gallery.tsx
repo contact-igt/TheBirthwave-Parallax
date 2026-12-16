@@ -5,11 +5,11 @@ import { BirthPrepReveal } from "./birth-preparation-reveal";
 import { Sparkles } from "@/components/ui/lucide";
 
 const workshopPhotos = [
-  { src: "/images/services/screen (1).png", alt: "Birth educator presenting to expectant parents during a workshop", position: "50% 50%" },
+  { src: "/images/about/care2.JPG", alt: "A Birthwave clinician discussing care with a patient.", position: "50% 50%" },
   { src: "/images/web-ready/exp04695.jpg", alt: "Doctor answering questions during a prenatal workshop", position: "50% 38%" },
   { src: "/images/services/screen (2).png", alt: "An educator guides a participant through a comfortable position during a birth preparation workshop", position: "50% 42%" },
   { src: "/images/web-ready/exp04661.jpg", alt: "Educator demonstrating newborn care with a training doll", position: "50% 40%" },
-  { src: "/images/services/EXP01034-200kb.jpg", alt: "A care professional speaks with a patient during a consultation", position: "50% 42%" },
+  { src: "/images/clinic/consultation2.webp", alt: "A patient speaks with a clinician during a consultation.", position: "50% 42%" },
 ] as const;
 
 /**

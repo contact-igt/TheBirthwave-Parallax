@@ -4,6 +4,7 @@ import { CtaLink } from "@/components/ui/cta-link";
 import { DotFieldRegion } from "@/components/layout/dot-field-region";
 import { ServiceFaqSection } from "../shared/service-faq-section";
 import { ServiceRelatedCare } from "../shared/service-related-care";
+import { normalBirthImagery } from "@/content/normal-birth-delivery-imagery";
 import { Activity, Baby, ClipboardCheck, HeartHandshake, ShieldCheck } from "@/components/ui/lucide";
 import {
   caesareanBirthClinician,
@@ -104,7 +105,19 @@ export function CaesareanBirthUnderstanding() {
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.understanding} position="center 20%" />
       <CaesareanBirthReveal className="container-birthwave relative z-10">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <SectionHeader id="caesarean-understanding-heading" eyebrow={data.eyebrow} heading={data.heading} />
+          <div>
+            <SectionHeader id="caesarean-understanding-heading" eyebrow={data.eyebrow} heading={data.heading} />
+            <figure className="relative mt-8 aspect-[4/3] overflow-hidden rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs border border-[var(--color-border)] bg-paper shadow-sm">
+              <Image
+                src="/images/blog/png-exports/image-2-abdominal-examination-web.png"
+                alt="A clinician performs an abdominal examination during a pregnancy assessment."
+                fill
+                sizes="(max-width: 1023px) 90vw, 44vw"
+                className="object-cover"
+                style={{ objectPosition: "50% 50%" }}
+              />
+            </figure>
+          </div>
           <div>
             <div className="space-y-3 text-lg leading-[var(--leading-relaxed)] text-ink-soft">
               {data.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -137,8 +150,13 @@ export function CaesareanBirthPreparation() {
   return (
     <section id="caesarean-preparation" aria-labelledby="caesarean-preparation-heading" className={`${sectionBase} bg-paper`}>
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.preparation} position="center" wash={0.3} />
-      <CaesareanBirthReveal className="container-birthwave grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <SectionHeader id="caesarean-preparation-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+      <CaesareanBirthReveal className="container-birthwave relative z-10 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <SectionHeader id="caesarean-preparation-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs border border-[var(--color-border)] shadow-sm">
+            <Image src="/images/about/care2.JPG" alt="A maternity care professional speaking with a patient." fill sizes="(max-width: 1023px) 90vw, 40vw" className="object-cover" style={{ objectPosition: "50% 35%" }} />
+          </div>
+        </div>
         <div>
           <NumberedRows items={data.items} />
           <p className="mt-8 border-l-2 border-terracotta pl-4 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{data.note}</p>
@@ -153,7 +171,7 @@ export function CaesareanBirthDuring() {
   return (
     <section id="caesarean-during" aria-labelledby="caesarean-during-heading" className={`${sectionBase} bg-[color-mix(in_srgb,var(--color-sky)_10%,var(--color-paper))]`}>
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.during} position="center 35%" />
-      <CaesareanBirthReveal className="container-birthwave">
+      <CaesareanBirthReveal className="container-birthwave relative z-10">
         <SectionHeader id="caesarean-during-heading" eyebrow={data.eyebrow} heading={data.heading} />
         <NumberedRows items={data.items} />
         <p className="mt-8 max-w-2xl text-sm leading-[var(--leading-relaxed)] text-ink-soft">{data.note}</p>
@@ -181,9 +199,14 @@ export function CaesareanBirthRecovery() {
   return (
     <section id="caesarean-recovery" aria-labelledby="caesarean-recovery-heading" className={`${sectionBase} bg-[color-mix(in_srgb,var(--color-coral)_10%,var(--color-paper))]`}>
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.recovery} position="center 25%" />
-      <CaesareanBirthReveal className="container-birthwave">
+      <CaesareanBirthReveal className="container-birthwave relative z-10">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-          <SectionHeader id="caesarean-recovery-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+          <div>
+            <SectionHeader id="caesarean-recovery-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+            <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-tl-panel rounded-tr-xs rounded-br-xs rounded-bl-xs border border-[var(--color-border)] shadow-sm">
+              <Image src="/images/banner/image9.jpg.jpeg" alt="A clinician supporting a patient during Caesarean birth recovery." fill sizes="(max-width: 1023px) 90vw, 40vw" className="object-cover" style={{ objectPosition: "50% 35%" }} />
+            </div>
+          </div>
           <div>
             <NumberedRows items={data.items} />
             <div className="mt-8 rounded-sm border border-[color-mix(in_srgb,var(--color-terracotta)_35%,transparent)] bg-paper/75 p-5 sm:p-6">
@@ -204,8 +227,13 @@ export function CaesareanBirthConsultation() {
   return (
     <section id="caesarean-consultation" aria-labelledby="caesarean-consultation-heading" className={`${sectionBase} bg-paper`}>
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.consultation} position="center" />
-      <CaesareanBirthReveal className="container-birthwave grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <SectionHeader id="caesarean-consultation-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+      <CaesareanBirthReveal className="container-birthwave relative z-10 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div>
+          <SectionHeader id="caesarean-consultation-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
+          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs border border-[var(--color-border)] shadow-sm">
+            <Image src="/images/clinic/consultation3.webp" alt="A maternity clinician discussing Caesarean birth options with a patient." fill sizes="(max-width: 1023px) 90vw, 40vw" className="object-cover" style={{ objectPosition: "50% 35%" }} />
+          </div>
+        </div>
         <div>
           <NumberedRows items={data.items} />
           <div className="mt-8"><Button href={data.cta.href}>{data.cta.label.replace(/\s*↗$/, "")}</Button></div>
@@ -220,7 +248,7 @@ export function CaesareanBirthClinician() {
   return (
     <section id="caesarean-clinician" aria-labelledby="caesarean-clinician-heading" className={`${sectionBase} bg-paper-dim/60`}>
       <BackgroundArtwork src={caesareanBirthImagery.backgrounds.clinician} position="center" />
-      <CaesareanBirthReveal className="container-birthwave">
+      <CaesareanBirthReveal className="container-birthwave relative z-10">
         <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-16">
           <div className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[4/5] overflow-hidden rounded-tl-panel rounded-tr-panel rounded-br-panel rounded-bl-sm border border-[var(--color-border)] bg-paper p-2.5 shadow-md">
@@ -263,7 +291,7 @@ export function CaesareanBirthFaq() {
         heading={caesareanBirthFaq.heading}
         description={caesareanBirthHero.supportingHeadline}
         items={caesareanBirthFaq.items}
-        media={caesareanBirthImagery.faq}
+        media={normalBirthImagery.faq}
         mediaCaption="Clear answers can make birth planning feel more manageable."
       />
     </DotFieldRegion>

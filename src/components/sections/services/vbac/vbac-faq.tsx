@@ -12,7 +12,7 @@ export function VbacFaq() {
         heading={vbacFaq.heading}
         description={vbacHero.supportingLine}
         items={vbacFaq.items}
-        media={servicesImagery.vbac}
+        media={servicesImagery["pregnancy-antenatal-faq-visual"]}
       />
     </DotFieldRegion>
   );

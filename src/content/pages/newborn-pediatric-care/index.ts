@@ -35,7 +35,8 @@ export const newbornImagery = {
     gradient: portraitGradient(0),
   },
   "first-visit": {
-    alt: "A warm, respectful pediatric consultation scene.",
+    src: "/images/blog/png-exports/image-1-baby-holding-finger-web.png",
+    alt: "A newborn gently holds a parent's finger.",
     gradient: portraitGradient(1),
   },
 } as const;

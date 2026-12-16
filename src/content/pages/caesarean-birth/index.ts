@@ -10,7 +10,7 @@ export const caesareanBirthImagery = {
   hero: {
     src: "/images/banner/image10.jpg.jpeg",
     alt: "A maternity care team supports a Caesarean birth in a hospital operating room.",
-    objectPosition: "70% 36%",
+    objectPosition: "20% 30%",
     gradient: "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 82%, var(--color-sky) 18%), color-mix(in srgb, var(--color-terracotta) 68%, var(--color-paper) 32%))",
   },
   consultation: {
