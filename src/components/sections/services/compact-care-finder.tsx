@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "@/components/ui/lucide";
 import { doorwaysCareFinder, type CareFinderColumn } from "@/content/services-content";
 import { servicesOverviewImagery } from "@/content/services-overview-imagery";
 import { useScrollReveal } from "@/motion/scroll-scenes";

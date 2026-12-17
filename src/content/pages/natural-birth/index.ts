@@ -11,21 +11,21 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const naturalBirthImagery = {
   hero: {
-    src: "/images/web-ready/planning2.jpg",
-    alt: "Clinician speaking with patients during a birth-planning consultation",
+    src: "/images/banner/image6.jpg.jpeg",
+    alt: "A clinician offers hands-on support to a woman during labour.",
     focalPoint: {
       mobile: "65% 30%",
       desktop: "70% 35%",
     } satisfies HeroFocalPoint,
   },
   "preference-not-promise": {
-    src: "/images/web-ready/planning.jpg",
-    alt: "Clinician speaking with patients during a consultation",
+    src: "/images/services/Artboard 5-3-200kb.jpeg",
+    alt: "A patient speaks with a care professional during a birth planning visit.",
     objectPosition: "50% 50%",
   },
   consultation: {
-    src: "/images/web-ready/planning.jpg",
-    alt: "Clinician speaking with patients during a consultation",
+    src: "/images/clinic/birthwave-workshop-facilitator.png",
+    alt: "A birth educator speaks with expectant parents during a group session.",
     objectPosition: "50% 50%",
   },
   preferences: {
@@ -39,17 +39,17 @@ export const naturalBirthImagery = {
     objectPosition: "50% 50%",
   },
   flexibility: {
-    src: "/images/web-ready/service3.jpg",
-    alt: "Hands demonstrating reassuring support during a workshop",
-    objectPosition: "50% 50%",
+    src: "/images/banner/image1.jpg.jpeg",
+    alt: "A birth educator guides expectant parents through a preparation session.",
+    objectPosition: "52% 55%",
   },
   practical: {
     src: "/images/web-ready/space.jpg",
-    alt: "The BirthWave consultation space",
+    alt: "The Birthwave consultation space",
     objectPosition: "50% 50%",
   },
   faq: {
-    src: "/images/web-ready/faq.jpg",
+    src: "/images/web-ready/faq.webp",
     alt: "Questions and answers about Natural Birth",
     objectPosition: "50% 50%",
   },
@@ -61,7 +61,8 @@ export type NaturalBirthImageKey = keyof typeof naturalBirthImagery;
 
 export const naturalBirthHero = {
   eyebrow: "YOUR BIRTH, YOUR PREFERENCES",
-  heading: "Natural Birth",
+  heading: ["Natural", "Birth"] as const,
+  seoH1: "Natural (Low-Intervention) Birth in Chennai",
   supportingHeadline:
     "Prepare for the birth you hope for, with informed choices and individualised care.",
   body: [
@@ -69,6 +70,12 @@ export const naturalBirthHero = {
     "From understanding labour and preparing your birth plan to exploring movement, comfort and pain-relief options, we help you prepare for birth with clarity.",
     "Every pregnancy is different. Your preferences matter, and your care plan may adapt as labour progresses.",
   ],
+  noteLink: {
+    prefix: "If you would like to compare low-intervention physiological labour with hospital delivery options, see our ",
+    linkLabel: "normal delivery and vaginal birth care",
+    href: "/services/normal-birth-delivery",
+    suffix: ".",
+  },
   primaryCta: { label: "DISCUSS YOUR BIRTH PREFERENCES ↗", href: "#enquiry" },
   secondaryCta: {
     label: "EXPLORE OUR NATURAL BIRTH APPROACH ↓",
@@ -184,22 +191,22 @@ export const naturalBirthWhenLabourBegins = {
   points: [
     {
       number: "01",
-      title: "MOVEMENT & POSITIONS",
+      title: "Movement & Positions",
       body: "Walking, changing positions or remaining mobile may be possible depending on your clinical needs.",
     },
     {
       number: "02",
-      title: "BREATHING & COMFORT",
+      title: "Breathing & Comfort",
       body: "Breathing, relaxation and other comfort measures may help you cope with contractions.",
     },
     {
       number: "03",
-      title: "LABOUR COMPANIONSHIP",
+      title: "Labour Companionship",
       body: "Your chosen support person may offer reassurance and practical assistance, subject to facility arrangements.",
     },
     {
       number: "04",
-      title: "MONITORING & PAIN RELIEF",
+      title: "Monitoring & Pain Relief",
       body: "Your maternity team monitors your progress and your newborn's wellbeing, with pain-relief and other care options discussed as needed.",
     },
   ],
@@ -254,7 +261,7 @@ export const naturalBirthClinician = {
       "Dr. Santoshi discusses your pregnancy, birth preferences and available care options to help you make informed decisions.",
       "Birth planning considers both your preferences and the medical needs of you and your newborn.",
     ],
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     primaryCta: { label: "VIEW DOCTOR PROFILE ↗", href: "/doctors/dr-santoshi-nandigam" },
   },
 } as const;

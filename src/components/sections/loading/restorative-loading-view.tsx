@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/ui/lucide";
 
 interface LoadingViewProps {
   /** Status announcement text. Default: "Loading The Birthwave…" */

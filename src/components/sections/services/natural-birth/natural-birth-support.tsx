@@ -2,9 +2,13 @@ import { naturalBirthSupport } from "@/content/pages/natural-birth";
 import { NaturalBirthImage } from "./natural-birth-image";
 import { NaturalBirthReveal } from "./natural-birth-reveal";
 import { Button } from "@/components/ui/button";
-import { HeartHandshake, PersonStanding, Route, Timer } from "lucide-react";
+import { HeartHandshake, PersonStanding, Route, Timer } from "@/components/ui/lucide";
 
 const stepIcons = [Timer, PersonStanding, HeartHandshake, Route];
+
+function toSentenceCase(value: string) {
+  return value.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
 
 /**
  * Section 04 — Preparing During Pregnancy.
@@ -29,20 +33,25 @@ export function NaturalBirthSupport() {
             </p>
           ))}
 
-          <ol className="relative mt-8 grid gap-3 before:absolute before:top-6 before:bottom-6 before:left-6 before:w-px before:bg-[#dcb8a8]">
+          <ol className="relative mt-8 grid gap-3">
             {naturalBirthSupport.steps.map((step, index) => {
               const Icon = stepIcons[index];
               return (
-                <li key={step.number} className="relative grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#dcb8a8] bg-[#f7e9e2] font-body text-sm font-semibold text-terracotta-deep">
+                <li key={step.number} className="relative grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-3 sm:gap-5">
+                  {index < naturalBirthSupport.steps.length - 1 ? (
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-[-2.25rem] left-6 top-6 w-px -translate-x-1/2 bg-[#dcb8a8]" />
+                  ) : null}
+                  <span className="relative z-10 flex size-12 items-center justify-center self-start rounded-full border border-[#dcb8a8] bg-[#f7e9e2] font-display text-sm font-semibold leading-none text-terracotta-deep">
                     {step.number}
                   </span>
-                  <div className="rounded-2xl border border-[#ead9d1] bg-white/75 px-5 py-4 shadow-[0_10px_30px_rgba(75,45,35,0.04)]">
-                    <div className="flex items-center gap-2.5">
-                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-terracotta-deep" strokeWidth={1.6} />
-                      <h3 className="font-body text-base! font-semibold leading-snug text-ink">{step.title}</h3>
+                  <div className="group min-w-0 rounded-2xl border border-[#ead9d1] bg-white/75 px-4 py-4 shadow-[0_10px_30px_rgba(75,45,35,0.04)] transition-[transform,border-color,background,box-shadow] duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1 hover:border-[#8c5a4a] hover:bg-[color-mix(in_srgb,var(--color-terracotta)_14%,var(--color-paper))]  sm:px-5">
+                    <div className="flex items-center justify-start gap-3 text-left">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--color-terracotta)_12%,var(--color-paper))] text-terracotta-deep transition-[transform,background-color,color,box-shadow] duration-300 group-hover:scale-105 group-hover:bg-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-paper))] group-hover:text-terracotta-deep group- motion-reduce:transition-none">
+                        <Icon aria-hidden="true" className="size-[1.125rem] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" strokeWidth={1.8} />
+                      </span>
+                      <h3 className="min-w-0 text-left text-card-title font-display leading-[1.35] font-semibold tracking-[var(--tracking-tight)] text-ink transition-colors duration-300 group-hover:!text-ink">{toSentenceCase(step.title)}</h3>
                     </div>
-                    <p className="mt-1.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
+                    <p className="mt-1.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft transition-colors duration-300 group-hover:text-ink-soft">{step.body}</p>
                   </div>
                 </li>
               );

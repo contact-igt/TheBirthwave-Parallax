@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { cx } from "@/lib/cx";
 
 type CtaLinkTone = "default" | "inverted";

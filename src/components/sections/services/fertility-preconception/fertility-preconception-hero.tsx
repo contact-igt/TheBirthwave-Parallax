@@ -9,13 +9,15 @@ export function FertilityHero() {
       id="fertility-hero"
       eyebrow={fertilityHero.eyebrow}
       heading={fertilityHero.heading}
+      seoH1={fertilityHero.seoH1}
       supporting={fertilityHero.supportingLine}
       body={fertilityHero.body}
       primaryCta={fertilityHero.primaryCta}
       secondaryCta={fertilityHero.secondaryCta}
       image={{ src: image.src, alt: image.alt, objectPosition: image.objectPosition }}
-      disclosure="AI-generated illustration"
+      disclosure=""
       location={`${fertilityHero.location} · ${fertilityHero.locationNote}`}
+      scrollMotion
     />
   );
 }

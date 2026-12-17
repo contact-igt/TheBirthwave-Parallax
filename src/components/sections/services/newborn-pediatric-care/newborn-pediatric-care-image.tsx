@@ -1,5 +1,5 @@
 ﻿import { newbornImagery, type NewbornImageKey } from "@/content/pages/newborn-pediatric-care";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
+import Image from "next/image";
 
 /**
  * The four conceptual image spots this page still needs (Trust-Building
@@ -9,10 +9,7 @@ import { MediaPlaceholder } from "@/components/ui/media-placeholder";
  * is available in this session (see
  * `newborn-pediatric-care-landing-imagery.ts`'s own top comment), so every
  * instance here renders the site's established gradient `MediaPlaceholder`
- * rather than a real photograph. Swapping a real `src` into
- * `newbornImagery` once approved illustrations exist would mean upgrading
- * this component to a real `next/image`, exactly the same change
- * `GynaecologyImage`/`NutritionImage` document for their own pending spots.
+ * or renders the selected local photograph through Next Image.
  */
 export function NewbornImage({
   imageKey,
@@ -26,5 +23,13 @@ export function NewbornImage({
   className?: string;
 }) {
   const image = newbornImagery[imageKey];
-  return <MediaPlaceholder alt={image.alt} gradient={image.gradient} corner={corner} aspect={aspect} className={className} />;
+  return (
+    <div className={`relative overflow-hidden rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs ${aspect} ${className ?? ""}`}>
+      {"src" in image ? (
+        <Image src={image.src} alt={image.alt} fill sizes="(max-width: 1023px) 90vw, 45vw" className="object-cover" />
+      ) : (
+        <div role="img" aria-label={image.alt} className="absolute inset-0" style={{ backgroundImage: image.gradient }} />
+      )}
+    </div>
+  );
 }

@@ -8,6 +8,7 @@ export function CaesareanBirthHero() {
       id="caesarean-birth-hero"
       eyebrow={caesareanBirthHero.eyebrow}
       heading={caesareanBirthHero.heading}
+      seoH1={caesareanBirthHero.seoH1}
       supporting={caesareanBirthHero.supportingHeadline}
       body={caesareanBirthHero.body}
       primaryCta={caesareanBirthHero.primaryCta}

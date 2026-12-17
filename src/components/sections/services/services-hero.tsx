@@ -12,7 +12,7 @@ import styles from "./services-overview.module.css";
  * Balanced editorial split layout:
  * - Left: Eyebrow, display heading, body copy, primary "Find your care" CTA, secondary "Book a consultation" CTA.
  * - Right: Large editorial photograph in an aspect-[4/5] frame with subtle multi-plane scroll parallax and signature corner.
- * - Mobile: Content strictly precedes image in natural reading order.
+ * - Mobile: Image appears above the copy.
  */
 export function ServicesHero() {
   const wordParallaxRef = useParallax<HTMLDivElement>({ factor: 0.04, maxOffsetPx: 16 });
@@ -45,7 +45,9 @@ export function ServicesHero() {
             id="services-hero-heading"
             className={`mt-4 leading-[1.08] font-semibold tracking-[var(--tracking-tight)] text-ink ${styles.heroTitle}`}
           >
-            {ourServicesHero.heading}
+            {ourServicesHero.heading[0]}{" "}
+            <span className="serif-emphasis text-terracotta-deep">{ourServicesHero.heading[1]}</span>{" "}
+            {ourServicesHero.heading[2]}
           </h1>
 
           <div className="mt-6 space-y-4 text-lg leading-[var(--leading-relaxed)] text-ink-soft">
@@ -65,7 +67,7 @@ export function ServicesHero() {
         </div>
 
         {/* Editorial Image Column */}
-        <div className="order-2 relative">
+        <div className="order-first relative lg:order-2">
           <div
             ref={imageParallaxRef}
             style={{ transform: "translate3d(0, var(--parallax-y, 0px), 0)" }}

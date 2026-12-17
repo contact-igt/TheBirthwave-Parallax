@@ -24,7 +24,7 @@ export const completeHero = (
       alt: "A clinician speaking with a patient",
       focalPoint: { mobile: "50% 30%", desktop: "70% 30%" },
     }}
-    disclosure="AI-generated illustration"
+    disclosure=""
     location="Nungambakkam, Chennai"
   />
 );

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { pregnancyLandingRelatedCare } from "@/content/pregnancy-antenatal-landing-content";
 import { PregnancyReveal } from "./pregnancy-antenatal-reveal";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,7 @@ export function PregnancyAntenatalRelatedCare() {
 
       <PregnancyReveal className="container-birthwave">
         {/* Header Block */}
-        <div className="max-w-2xl">
+        <div className="max-w-2xl" data-pregnancy-motion-extra="up">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#CA9585]/40 bg-[#FFF1EC] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#7A4F44]">
             <span className="size-1.5 rounded-full bg-coral" aria-hidden="true" />
             {pregnancyLandingRelatedCare.eyebrow}
@@ -47,9 +48,12 @@ export function PregnancyAntenatalRelatedCare() {
 
         {/* 8 Related Services Grid */}
         <div className="mt-12 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pregnancyLandingRelatedCare.services.map((service) => (
+          {pregnancyLandingRelatedCare.services.map((service, index) => (
             <Link
               key={service.title}
+              data-pregnancy-motion-card
+              data-pregnancy-reveal="up"
+              style={{ "--pregnancy-motion-delay": `${(index % 4) * 40}ms` } as CSSProperties}
               href={service.href}
               className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CA9585]/25 bg-[#FFF8F6] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#CA9585] hover:bg-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352B29]"
             >

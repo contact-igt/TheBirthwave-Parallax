@@ -8,7 +8,7 @@ import { DoctorsEnquiryFormSection } from "@/components/sections/doctors/doctors
 import { DoctorsAmbientBackdrop } from "@/components/sections/doctors/doctors-ambient-backdrop";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
-import { doctors } from "@/content/doctors-content";
+import { doctorsDirectoryRoster, hasDoctorProfilePage } from "@/content/doctors-content";
 import {
   breadcrumbStructuredData,
   itemListStructuredData,
@@ -75,9 +75,9 @@ export default function DoctorsPage() {
       <JsonLd
         data={itemListStructuredData(
           "The Birthwave care team",
-          doctors.map((doctor) => ({
+          doctorsDirectoryRoster.map((doctor) => ({
             name: doctor.name,
-            path: `/doctors/${doctor.slug}`,
+            path: hasDoctorProfilePage(doctor.slug) ? `/doctors/${doctor.slug}` : "/doctors",
           })),
         )}
       />

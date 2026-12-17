@@ -7,8 +7,8 @@ import {
   ENQUIRY_FORM_LABEL,
   ENQUIRY_SUCCESS_MESSAGE,
 } from "@/lib/use-enquiry-submission";
+import { MessageCircle, Phone } from "@/components/ui/lucide";
 
-import conversion from "../shared/service-conversion.module.css";
 
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -19,25 +19,26 @@ import { cx } from "@/lib/cx";
 const labelClass = "font-body text-sm font-semibold text-ink-soft";
 const inputClass =
   "w-full rounded-xs border border-[var(--color-border-strong)] bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-soft/50 transition-colors duration-[var(--duration-fast)] focus:border-terracotta-deep focus-visible:outline-none";
-const submitButtonClass =
-  "group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xs bg-terracotta px-6 py-3.5 font-body text-sm font-semibold tracking-[0.08em] text-[var(--color-on-brand)] uppercase transition-colors duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:bg-coral focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
+const submitButtonClass = "group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-terracotta-deep px-7 py-4 font-body text-sm font-semibold tracking-[0.08em] text-paper uppercase shadow-[0_10px_24px_-12px_rgba(74,45,36,0.55)] transition-[background-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-signature)] hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_14px_28px_-14px_rgba(36,26,23,0.55)] focus-ring-on-brand disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * Final enquiry form connected to the shared server-side submission endpoint.
  */
 export function NormalBirthEnquiry() {
   const nameId = useId();
-  const contactId = useId();
+  const phoneId = useId();
+  const emailId = useId();
   const messageId = useId();
   const formRef = useRef<HTMLFormElement>(null);
 
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const { error, status, submit } = useEnquirySubmission("normal-birth-delivery");
   const [touched, setTouched] = useState(false);
 
-  const isValid = name.trim().length > 0 && contact.trim().length > 0;
+  const isPhoneValid = phone.replace(/\D/g, "").length >= 7;
+  const isValid = name.trim().length > 0 && isPhoneValid;
 
   // Broadcasts focus state on the form so `NormalBirthMobileEnquiryBar` can
   // hide itself while a field is actively being edited — mirrors
@@ -69,18 +70,28 @@ export function NormalBirthEnquiry() {
     <section
       id="nbd-enquiry"
       aria-labelledby="nbd-enquiry-heading"
-      data-service-enquiry className={`${conversion.enquiry} relative isolate scroll-mt-[var(--header-height)] bg-[#e8cec2] section-pad`}
+      data-service-enquiry className={`relative isolate scroll-mt-[var(--header-height)] bg-paper-dim/65 section-pad`}
     >
-      <NormalBirthReveal className="container-birthwave grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
-        <div className="max-w-md">
+      <NormalBirthReveal className="container-birthwave">
+      <div className="grid overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--color-terracotta)_24%,var(--color-border))] bg-white shadow-[0_22px_56px_-38px_rgba(74,45,36,0.38)] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="flex min-w-0 flex-col justify-center bg-[linear-gradient(150deg,#fff_0%,color-mix(in_srgb,var(--color-paper)_88%,white)_58%,color-mix(in_srgb,var(--color-paper-dim)_55%,white)_100%)] p-6 sm:p-8 lg:p-10">
           <p className="eyebrow">{normalBirthEnquiry.eyebrow}</p>
           <h2 id="nbd-enquiry-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
             {normalBirthEnquiry.heading}
           </h2>
           <p className="mt-5 text-lg leading-[var(--leading-relaxed)] text-ink-soft">{normalBirthEnquiry.body}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="tel:+917904251378" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta-deep px-5 py-3 font-body text-xs font-semibold text-white shadow-[0_8px_20px_-12px_rgba(74,45,36,0.5)] transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink">
+              <Phone aria-hidden="true" className="size-4 text-white" /><span className="!text-white">Call The Birthwave</span>
+            </a>
+            <a href="https://wa.me/917904251378" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] bg-white/80 px-5 py-3 font-body text-xs font-semibold tracking-[0.06em] text-terracotta-deep transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink">
+              <MessageCircle aria-hidden="true" className="size-4" />Chat on WhatsApp
+            </a>
+          </div>
         </div>
 
-        <div className="w-full max-w-md rounded-sm bg-paper p-7 sm:p-8">
+        <div className="flex w-full items-center border-t border-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] bg-[linear-gradient(145deg,var(--color-terracotta-deep)_0%,color-mix(in_srgb,var(--color-terracotta-deep)_88%,var(--color-ink))_100%)] p-5 sm:p-7 lg:border-t-0 lg:border-l lg:border-l-[color-mix(in_srgb,var(--color-terracotta-deep)_34%,var(--color-border))] lg:p-8">
+          <div className="w-full rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#fffaf7_0%,var(--color-paper)_62%,color-mix(in_srgb,var(--color-paper-dim)_70%,white)_100%)] p-5 shadow-[0_24px_56px_-30px_rgba(36,26,23,0.5)] sm:p-7 lg:p-8">
           <p className="mb-5 font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
             {ENQUIRY_FORM_LABEL}
           </p>
@@ -90,10 +101,10 @@ export function NormalBirthEnquiry() {
               {ENQUIRY_SUCCESS_MESSAGE}
             </p>
           ) : (
-            <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+            <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5">
               {error ? <EnquirySubmitError message={error} /> : null}
               <EnquirySubmissionNotice />
-              <div className="flex flex-col gap-1.5">
+              <div className="col-span-full! flex flex-col gap-1.5">
                 <label htmlFor={nameId} className={labelClass}>
                   {normalBirthEnquiry.fields.name}
                 </label>
@@ -109,20 +120,25 @@ export function NormalBirthEnquiry() {
                 />
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor={contactId} className={labelClass}>
-                  {normalBirthEnquiry.fields.contact}
-                </label>
-                <input
-                  id={contactId}
-                  name="contact"
-                  type="text"
-                  autoComplete="tel"
-                  value={contact}
-                  onChange={(event) => setContact(event.target.value)}
-                  aria-invalid={touched && contact.trim().length === 0}
-                  className={inputClass}
-                />
+              <div className="col-span-full! grid gap-4 sm:grid-cols-2">
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <label htmlFor={phoneId} className={labelClass}>{normalBirthEnquiry.fields.phone}</label>
+                  <input
+                    id={phoneId}
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(event) => setPhone(event.target.value)}
+                    aria-required="true"
+                    aria-invalid={touched && !isPhoneValid}
+                    className={inputClass}
+                  />
+                </div>
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <label htmlFor={emailId} className={labelClass}>{normalBirthEnquiry.fields.email}</label>
+                  <input id={emailId} name="email" type="email" autoComplete="email" maxLength={254} className={inputClass} />
+                </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -143,7 +159,7 @@ export function NormalBirthEnquiry() {
 
               {touched && !isValid ? (
                 <p className="text-sm font-medium text-terracotta-deep" role="alert">
-                  Enter your name and a phone number or email so we can reach you.
+                  Enter your name and a valid phone number so we can reach you.
                 </p>
               ) : null}
 
@@ -152,7 +168,9 @@ export function NormalBirthEnquiry() {
               </button>
             </form>
           )}
+          </div>
         </div>
+      </div>
       </NormalBirthReveal>
     </section>
   );

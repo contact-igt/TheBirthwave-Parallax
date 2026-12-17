@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+﻿import type { CSSProperties } from "react";
+import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { BirthPrepHero } from "./birth-preparation-hero";
 import { BirthPrepIntro } from "./birth-preparation-intro";
 import { BirthPrepWho } from "./birth-preparation-who";
@@ -12,7 +14,7 @@ import { BirthPrepRelatedCare } from "./birth-preparation-related-care";
 import { BirthPrepEnquiry, BirthPrepMobileEnquiryBar } from "./birth-preparation-enquiry";
 
 /**
- * Birth Preparation & Childbirth Education — dedicated workshop landing page.
+ * Birth Preparation & Childbirth Education â€” dedicated workshop landing page.
  * Renders all 12 structured sections in exact sequence:
  * 01. Hero
  * 02. Why Prepare for Birth?
@@ -31,6 +33,7 @@ export function BirthPreparationLandingPage() {
   return (
     <div
       className="overflow-x-clip"
+      data-service-motion="birth-preparation"
       style={
         {
           "--birth-prep-rose-wash": "color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper))",
@@ -39,43 +42,44 @@ export function BirthPreparationLandingPage() {
       }
     >
       <noscript>
-        <style>{`.birth-prep-reveal{opacity:1 !important;transform:none !important}`}</style>
+        <style>{`.birth-prep-reveal,.birth-prep-reveal *{opacity:1 !important;transform:none !important;transition:none !important}`}</style>
       </noscript>
 
-      {/* SECTION 01 — HERO */}
+      {/* SECTION 01 â€” HERO */}
       <BirthPrepHero />
 
-      {/* SECTION 02 — WHY PREPARE FOR BIRTH? */}
+      {/* SECTION 02 â€” WHY PREPARE FOR BIRTH? */}
       <BirthPrepIntro />
 
-      {/* SECTION 03 — WHO IS THIS WORKSHOP FOR? */}
+      {/* SECTION 03 â€” WHO IS THIS WORKSHOP FOR? */}
       <BirthPrepWho />
 
-      {/* SECTION 04 — WHAT WILL YOU LEARN? */}
+      {/* SECTION 04 â€” WHAT WILL YOU LEARN? */}
       {/* <BirthPrepTopics /> */}
 
-      {/* SECTION 05 — THE WORKSHOP EXPERIENCE */}
+      {/* SECTION 05 â€” THE WORKSHOP EXPERIENCE */}
       <BirthPrepExperience />
 
-      {/* SECTION 06 — YOUR BIRTH PREFERENCES */}
+      {/* SECTION 06 â€” YOUR BIRTH PREFERENCES */}
       <BirthPrepPreferences />
 
-      {/* SECTION 07 — MEET THE PEOPLE BEHIND THE WORKSHOP */}
+      {/* SECTION 07 â€” MEET THE PEOPLE BEHIND THE WORKSHOP */}
       <BirthPrepTeam />
 
-      {/* SECTION 08 — INSIDE OUR WORKSHOPS */}
+      {/* SECTION 08 â€” INSIDE OUR WORKSHOPS */}
       <BirthPrepGallery />
 
-      {/* SECTION 09 — BEFORE YOU JOIN */}
+      {/* SECTION 09 â€” BEFORE YOU JOIN */}
       <BirthPrepProgramme />
 
-      {/* SECTION 10 — FREQUENTLY ASKED QUESTIONS */}
+      {/* SECTION 10 â€” FREQUENTLY ASKED QUESTIONS */}
+      <ServiceVideosSection slug="birth-preparation" />
       <BirthPrepFaq />
 
-      {/* SECTION 11 — CONNECTED CARE */}
+      {/* SECTION 11 â€” CONNECTED CARE */}
       <BirthPrepRelatedCare />
 
-      {/* SECTION 12 — ENQUIRY & REGISTRATION */}
+      {/* SECTION 12 â€” ENQUIRY & REGISTRATION */}
       <BirthPrepEnquiry />
       <BirthPrepMobileEnquiryBar />
     </div>

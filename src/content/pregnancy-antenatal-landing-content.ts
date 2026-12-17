@@ -16,7 +16,8 @@
 
 export const pregnancyLandingHero = {
   eyebrow: "PREGNANCY & ANTENATAL CARE",
-  headingLines: ["Care for your pregnancy.", "Clarity for what comes next."],
+  headingLines: ["Care for your pregnancy.", "Clarity", "for what comes next."] as const,
+  seoH1: "Pregnancy & Antenatal Care in Chennai",
   supportingLine: "Medical care, guidance and support throughout your pregnancy.",
   body: [
     "From your first positive pregnancy test to the weeks leading up to birth, antenatal care helps you understand how your pregnancy is progressing, monitor your health and prepare for the journey ahead.",
@@ -157,7 +158,7 @@ export const pregnancyLandingClinician = {
       "Dr. Santoshi Nandigam's approach to pregnancy care centres on understanding each woman's health, explaining available options and making space for questions throughout the pregnancy.",
       "From antenatal consultations to discussions about labour and birth preferences, the focus is on individualised medical guidance, informed decisions and continuity of care.",
     ],
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     cta: {
       label: "VIEW DOCTOR PROFILE ↗",
       href: "/doctors/dr-santoshi-nandigam",
@@ -273,7 +274,7 @@ export const pregnancyLandingVisit = {
   },
   cta: {
     label: "GET DIRECTIONS ↗",
-    href: "https://maps.google.com/?q=The+BirthWave+Mahalingapuram+Main+Road+Nungambakkam+Chennai",
+    href: "https://maps.google.com/?q=The+Birthwave+Mahalingapuram+Main+Road+Nungambakkam+Chennai",
   },
 } as const;
 

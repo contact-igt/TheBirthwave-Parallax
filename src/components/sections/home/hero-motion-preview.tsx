@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "@/components/ui/lucide";
 import { hero, philosophy } from "@/content/site-content";
 import { ensureScrollTriggerRegistered, gsap } from "@/motion/gsap-scroll";
 import styles from "./hero-motion-preview.module.css";

@@ -16,7 +16,7 @@ export function NaturalBirthClinician() {
       aria-labelledby="natural-birth-clinician-heading"
       className="relative isolate overflow-hidden bg-paper bg-[url('/images/services/birth-prep-learning-experience-background-v1.png')] bg-cover bg-center section-pad"
     >
-      <NaturalBirthReveal className="container-birthwave max-w-5xl mx-auto px-6 sm:px-10 lg:px-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14 relative z-10">
+      <NaturalBirthReveal className="container-birthwave mx-auto grid gap-10 px-6 sm:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-10 lg:px-12 relative z-10">
         {/* Doctor Photo */}
         <div className="relative aspect-[4/5] w-full max-w-[340px] mx-auto lg:mx-0 overflow-hidden rounded-tl-panel rounded-tr-xs rounded-br-panel rounded-bl-xs border border-[var(--color-border)] bg-paper-warm shadow-md">
           <Image

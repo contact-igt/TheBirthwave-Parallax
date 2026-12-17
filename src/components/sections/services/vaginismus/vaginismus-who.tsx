@@ -3,6 +3,9 @@ import { VaginismusImage } from "./vaginismus-image";
 import { VaginismusReveal } from "./vaginismus-reveal";
 import styles from "./vaginismus-page.module.css";
 import { Button } from "@/components/ui/button";
+import { Activity, Waves, Stethoscope, Heart, ShieldCheck, CircleHelp } from "@/components/ui/lucide";
+
+const CONCERN_ICONS = [Activity, Waves, Stethoscope, Heart, ShieldCheck, CircleHelp];
 
 /**
  * Section 3 — Is This Relevant to Me?
@@ -44,29 +47,34 @@ export function VaginismusWho() {
             </p>
 
             <ul className={styles.relevanceList}>
-              {vaginismusWho.points.map((point) => (
+              {vaginismusWho.points.map((point, index) => {
+                const Icon = CONCERN_ICONS[index] ?? CircleHelp;
+                return (
                 <li
                   key={point.title}
                   className={styles.relevanceItem}
                 >
+                  <span className={styles.relevanceIcon} aria-hidden="true"><Icon className="size-5" /></span>
+                  <div>
                   <h3 className={styles.relevanceTitle}>
                     {point.title}
                   </h3>
                   <p className="mt-2 text-base leading-[var(--leading-relaxed)] text-ink-soft">
                     {point.body}
                   </p>
+                  </div>
                 </li>
-              ))}
+              ); })}
             </ul>
           </div>
         </div>
 
         {/* Middle: Online counselling alone context */}
-        <div className={styles.comparisonPanel}>
+        <section className={styles.comparisonPanel} aria-labelledby="vaginismus-care-comparison-heading">
           <div className="max-w-3xl">
-            <h3 className="text-xl font-semibold text-ink sm:text-2xl">
+            <h2 id="vaginismus-care-comparison-heading" className={styles.comparisonHeading}>
               {onlineCounselling.heading}
-            </h3>
+            </h2>
             <div className="mt-4 space-y-3 text-base leading-[var(--leading-relaxed)] text-ink-soft">
               {onlineCounselling.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
@@ -76,13 +84,13 @@ export function VaginismusWho() {
 
           {/* Comparison Table */}
           <div className="mt-10">
-            <h4 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+            <h3 id="vaginismus-comparison-table-heading" className={styles.comparisonTableHeading}>
               {comparisonTable.heading}
-            </h4>
+            </h3>
 
             {/* Desktop / Tablet Table */}
             <div className="mt-4 hidden overflow-hidden rounded-xs border border-[var(--color-border)] sm:block">
-              <table className="w-full text-left font-body text-sm">
+              <table aria-labelledby="vaginismus-comparison-table-heading" className={`w-full text-left font-body text-sm ${styles.careComparisonTable}`}>
                 <thead className="bg-[#f0dfd8] text-xs font-semibold tracking-[var(--tracking-wide)] text-ink uppercase">
                   <tr>
                     {comparisonTable.headers.map((header, idx) => (
@@ -99,7 +107,7 @@ export function VaginismusWho() {
                 <tbody className="divide-y divide-[var(--color-border)]">
                   {comparisonTable.rows.map((row) => (
                     <tr key={row.area} className="hover:bg-paper-warm/50 transition-colors">
-                      <td className="p-4 font-semibold text-ink">{row.area}</td>
+                      <th scope="row" className="p-4 font-semibold text-ink">{row.area}</th>
                       <td className="p-4 text-ink-soft">{row.online}</td>
                       <td className="p-4 bg-[var(--vaginismus-sky-wash)]/40 font-medium text-ink">
                         {row.birthwave}
@@ -152,7 +160,7 @@ export function VaginismusWho() {
               </Button>
             </div>
           </div>
-        </div>
+        </section>
       </VaginismusReveal>
     </section>
   );

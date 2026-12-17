@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "@/components/ui/lucide";
 import {
   EMPTY_ANSWERS,
   STEP_ORDER,
@@ -312,7 +312,7 @@ export function RegistrationFlow({ kiosk = false }: { kiosk?: boolean; checkin?:
   return (
     <div className={s.shell}>
       <aside className={s.brand} aria-label="The Birthwave">
-        <Image className={s.logoCream} src="/brand/wordmark-cream.png" alt="" width={2327} height={1139} />
+        <Image className={s.logoCream} src="/brand/wordmark-cream.webp" alt="" width={900} height={440} />
         <Image
           className={s.brandPhoto}
           src="/images/clinic/consultation2.webp"

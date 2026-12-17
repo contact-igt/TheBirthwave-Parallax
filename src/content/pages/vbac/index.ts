@@ -9,27 +9,16 @@
 
 import { portraitGradient } from "@/components/ui/portrait-gradient";
 
-/**
- * No image-generation tool was available while this page was built, so every
- * slot below is an honest "built visual placeholder" — the same
- * gradient-panel-plus-caption mechanism `MediaPlaceholder` already uses
- * site-wide for approved-photography-pending spots — rather than a real
- * photograph, a reused/relabeled image from another service's page, or a
- * fabricated file. `gradient` reuses `portraitGradient`'s existing three
- * confirmed brand hues (terracotta, sky, coral) cycled by index; no new
- * colour is invented for this page. Full generation briefs for all five
- * subjects live in `docs/vbac-ai-imagery.md` — swapping a real `src` in once
- * approved photography/illustration exists is the only change either
- * `VbacImage` or `VbacHero` will need.
- */
+/** Uses the page's own real maternity and consultation photography where
+ * available, with gradient placeholders for remaining image slots. */
 export const vbacImagery = {
   hero: {
-    src: "/images/clinic/observation.webp",
-    alt: "A thoughtful expectant mother and her partner near a sunlit window.",
+    src: "/images/banner/image7.jpg.jpeg",
+    alt: "A maternity care team prepares to support a birth in an operating room.",
     gradient: portraitGradient(0),
   },
   consultation: {
-    src: "/images/services/service5.jpg",
+    src: "/images/services/EXP04696-200kb.jpg",
     alt: "A calm one-to-one maternity-care consultation.",
     gradient: portraitGradient(1),
   },
@@ -54,7 +43,8 @@ export type VbacImageKey = keyof typeof vbacImagery;
 
 export const vbacHero = {
   eyebrow: "BIRTH AFTER CAESAREAN",
-  heading: "Had a C-section before? Let's talk about your birth options this time.",
+  heading: ["Had a C-section before?", "Let's talk", "about your birth options this time."] as const,
+  seoH1: "VBAC in Chennai: Vaginal Birth After a Caesarean",
   supportingLine: "A previous caesarean doesn't always mean your next birth must be the same.",
   body: [
     "VBAC (Vaginal Birth After Caesarean) may be an option for some women who have previously had a C-section.",
@@ -218,7 +208,7 @@ export const vbacClinician = {
       "A previous caesarean may leave you with questions about your next pregnancy and delivery.",
       "Dr. Santoshi's approach focuses on understanding your previous experience, reviewing your current pregnancy and discussing your birth options with you.",
     ],
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     primaryCta: { label: "BOOK A CONSULTATION ↗", href: "/contact#contact-form" },
     secondaryCta: { label: "VIEW FULL PROFILE ↗", href: "/doctors/dr-santoshi-nandigam" },
   },

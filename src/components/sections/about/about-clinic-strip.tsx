@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import { aboutClinicStrip } from "@/content/about-clinic-content";
 import { Button } from "@/components/ui/button";
 import styles from "./about-clinic-strip.module.css";

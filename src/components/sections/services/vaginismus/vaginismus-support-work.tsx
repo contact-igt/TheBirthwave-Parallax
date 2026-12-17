@@ -49,16 +49,16 @@ export function VaginismusSupportWork() {
                 /* Last odd pillar spans full width so layout is balanced */
                 idx === vaginismusSupportWork.pillars.length - 1 &&
                 vaginismusSupportWork.pillars.length % 2 !== 0
-                  ? "sm:col-span-2 sm:grid sm:grid-cols-[auto_1fr] sm:gap-x-10"
+                  ? "sm:col-span-2"
                   : ""
               }`}
             >
               <div className="relative">
-                <span className="font-body text-[0.6875rem] font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+                <span className={styles.pillarNumber}>
                   {pillar.number}
                 </span>
 
-                <h3 className="mt-2 text-xl font-semibold text-ink sm:text-2xl">
+                <h3 className={styles.pillarTitle}>
                   {pillar.title}
                 </h3>
 

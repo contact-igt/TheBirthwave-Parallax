@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DotField } from "@/components/ui/backgrounds/dot-field";
 import {
   dotFieldSettings,
   dotFieldColorTokens,
   dotFieldRegionOpacity,
   dotFieldEdgeFade,
 } from "@/motion/ambient-dot-field";
+import { LazyDotField as DotField } from "./lazy-dot-field";
 
 /**
  * The one shared DotField instance for the homepage — as of the premium

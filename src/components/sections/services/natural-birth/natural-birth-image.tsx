@@ -52,6 +52,7 @@ export function NaturalBirthImage({
   return (
     <div
       data-natural-birth-image={imageKey}
+      data-service-motion-image
       className={cx("relative overflow-hidden bg-paper-dim", aspect, corners[corner], className)}
     >
       <Image

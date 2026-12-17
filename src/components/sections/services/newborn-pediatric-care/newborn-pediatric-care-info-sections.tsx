@@ -1,7 +1,7 @@
 import { ServiceFaqSection } from "../shared/service-faq-section";
 import { newbornPractical, newbornFaq } from "@/content/pages/newborn-pediatric-care";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { NewbornReveal } from "./newborn-pediatric-care-reveal";
+import { NewbornImage } from "./newborn-pediatric-care-image";
 
 /**
  * Section 7 — Practical Information. Every field is a confirmed-pending
@@ -15,9 +15,8 @@ export function NewbornPractical() {
   return (
     <section id="newborn-practical" aria-labelledby="newborn-practical-heading" className="relative isolate bg-[var(--newborn-rose-wash)] section-pad">
       <NewbornReveal className="container-birthwave grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
-        <MediaPlaceholder
-          alt={newbornPractical.facilityPhotoPendingLabel}
-          gradient="linear-gradient(135deg, var(--color-paper-dim) 0%, var(--color-sky) 100%)"
+        <NewbornImage
+          imageKey="first-visit"
           corner="tr"
           aspect="aspect-[4/5]"
           className="w-full"
@@ -50,11 +49,6 @@ export function NewbornPractical() {
   );
 }
 
-/** Section 8 — FAQ. Native `<details>/<summary>` — the same accessible
- * accordion every other landing page on this site uses. Answers stay
- * cautious throughout: no diagnosis, no guaranteed reassurance, no
- * vaccination/teleconsultation claim — every unconfirmed operational
- * question is left as an explicit placeholder. */
 export function NewbornFaq() {
-  return <ServiceFaqSection id="newborn-faq" eyebrow={newbornFaq.eyebrow} heading={newbornFaq.heading} items={newbornFaq.items} />;
+  return <ServiceFaqSection id="newborn-faq" {...newbornFaq} />;
 }

@@ -8,22 +8,20 @@
 // ─── IMAGERY ──────────────────────────────────────────────────────────────────
 
 /**
- * Both photographs are AI-generated illustrations (files in
- * public/images/generated) and are disclosed as such in a caption under each
- * frame. The clinician portrait is separate: it is read from the doctor
- * record in doctors-content.ts, never from this file. Replace `src` here when
- * approved clinic photography exists.
+ * The hero uses existing Birthwave clinic photography. The consultation
+ * illustration is separate; the clinician portrait is read from the doctor
+ * record in doctors-content.ts, never from this file.
  */
 export const fertilityImagery = {
   hero: {
-    src: "/images/web-ready/planning2.jpg",
-    alt: "A woman and a man sit side by side at a wooden table, talking with a female clinician who holds a pen above an open notebook.",
+    src: "/images/web-ready/planning2.webp",
+    alt: "A woman speaking with a clinician about health before pregnancy.",
     objectPosition: "50% 45%",
   },
   covers: {
-    src: "/images/clinic/explaining.webp",
-    alt: "A woman and a clinician in pink scrubs sit close together at a wooden table, writing in an open notebook.",
-    objectPosition: "50% 40%",
+    src: "/images/services/EXP04696-200kb.jpg",
+    alt: "A clinician leads a reproductive health education session.",
+    objectPosition: "50% 18%",
   },
 } as const;
 
@@ -34,7 +32,8 @@ export type FertilityImageKey = keyof typeof fertilityImagery;
 
 export const fertilityHero = {
   eyebrow: "FERTILITY & PRECONCEPTION",
-  heading: "Planning a pregnancy?",
+  heading: ["Planning", "a pregnancy?"] as const,
+  seoH1: "Fertility & Preconception Care in Chennai",
   supportingLine: "Start with your health. Prepare with clarity, not guesswork.",
   body: [
     "Whether you're preparing for pregnancy, have questions about your fertility or have been trying to conceive, understanding your reproductive health is an important first step.",
@@ -284,9 +283,19 @@ export const fertilityFaq = {
   heading: "Questions before you visit.",
   items: [
     {
-      question: "When should I consider a preconception consultation?",
+      question: "When is a good time to book a preconception consultation?",
       answer:
-        "You can consider a preconception consultation whenever you begin thinking about pregnancy. It provides an opportunity to review your reproductive health, medications, lifestyle and any concerns before conception.",
+        "You can book when you begin thinking about pregnancy. A consultation gives you time to review your reproductive health, medicines, lifestyle and questions before conception.",
+    },
+    {
+      question: "What happens at a first preconception or fertility appointment?",
+      answer:
+        "Your clinician will ask about your health, reproductive and menstrual history, pregnancy plans and concerns. Together, you can discuss whether any next steps or investigations may be useful.",
+    },
+    {
+      question: "What should I bring to my first appointment?",
+      answer:
+        "Bring any relevant medical reports and a list of medicines or supplements you take, if available. You can still attend if you do not have these details; the team can let you know what information may be helpful.",
     },
     {
       question: "Is fertility care only for people having difficulty conceiving?",

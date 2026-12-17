@@ -2,13 +2,13 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { doctors, type DoctorContent } from "@/content/doctors-content";
+import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
+import { doctorsDirectoryRoster, type DoctorContent } from "@/content/doctors-content";
 
 import { DoctorProfileContent } from "@/components/sections/doctors/doctor-profile-content";
 import { FounderSection } from "@/components/sections/doctors/founder-section";
 import { MedicalTeamDirectory } from "@/components/sections/doctors/medical-team-directory";
-import { AlliedTeamDirectory } from "@/components/sections/doctors/allied-team-directory";
+import { TeamJourneyMobile } from "@/components/sections/doctors/team-journey-mobile";
 import { useReducedMotion } from "@/motion/reduced-motion";
 import { ensureScrollTriggerRegistered, gsap, ScrollTrigger } from "@/motion/gsap-scroll";
 import { DOCTORS_DESKTOP_QUERY, TEAM_SCENE_PORTRAIT_DRIFT_PX, normalizedDelta } from "@/motion/doctors-journey";
@@ -25,8 +25,9 @@ import { cx } from "@/lib/cx";
  * motion, content that measures as too tall to fit, JS unavailable) the
  * SAME roster renders through the team-directory rework's own vertical
  * presentation (`FounderSection`/`MedicalTeamDirectory`/
- * `AlliedTeamDirectory`, unchanged) instead. Exactly one of the two is
- * ever visible (`display:none` on the other — removed from layout AND
+ * `AlliedTeamDirectory`, unchanged) instead. Phones (below 768px wide)
+ * get their own sideways presentation, `TeamJourneyMobile`. Exactly one of
+ * the three is ever visible (`display:none` on the other — removed from layout AND
  * tab order, not just hidden visually), so every person still appears
  * exactly once in the active presentation either way.
  *
@@ -108,6 +109,7 @@ import { cx } from "@/lib/cx";
 
 const DESKTOP_ID = "team-journey-desktop";
 const VERTICAL_ID = "team-journey-vertical";
+const MOBILE_ID = "team-journey-mobile";
 // Literal strings, never built via template-literal interpolation of a
 // shared constant — Tailwind's JIT scanner does static text analysis of
 // the source; a class assembled at runtime is invisible to it and never
@@ -115,6 +117,8 @@ const VERTICAL_ID = "team-journey-vertical";
 // in this codebase — see services-sticky-showcase.tsx's own comment).
 const DESKTOP_ELIGIBLE_CLASS = "hidden motion-safe:[@media(min-width:1024px)_and_(min-height:700px)]:block";
 const VERTICAL_FALLBACK_CLASS = "motion-safe:[@media(min-width:1024px)_and_(min-height:700px)]:hidden";
+const MOBILE_ELIGIBLE_CLASS = "hidden motion-safe:[@media(max-width:767px)_and_(min-height:560px)]:block";
+const VERTICAL_HIDDEN_ON_MOBILE_CLASS = "motion-safe:[@media(max-width:767px)_and_(min-height:560px)]:hidden";
 
 /**
  * Desktop scene motion — driven by each scene's distance from the stage
@@ -144,6 +148,8 @@ export function TeamJourney() {
   // a scene's own content taller than the space it has to fit in — see
   // that component's own content-fit effect.
   const [contentFits, setContentFits] = useState(true);
+  // Same idea for the phone layout, measured by `TeamJourneyMobile`.
+  const [mobileFits, setMobileFits] = useState(true);
 
   return (
     <section
@@ -152,7 +158,7 @@ export function TeamJourney() {
       className="relative isolate scroll-mt-[var(--header-height)]"
     >
       <noscript>
-        <style>{`#${DESKTOP_ID}{display:none !important} #${VERTICAL_ID}{display:block !important}`}</style>
+        <style>{`#${DESKTOP_ID},#${MOBILE_ID}{display:none !important} #${VERTICAL_ID}{display:block !important}`}</style>
       </noscript>
 
       {/* Section backdrop: team photo (desktop) + soft wash, sticky and
@@ -180,7 +186,17 @@ export function TeamJourney() {
       <div id={DESKTOP_ID} className={cx("relative z-10", contentFits ? DESKTOP_ELIGIBLE_CLASS : "hidden")}>
         <TeamJourneyDesktop contentFits={contentFits} onFitChange={setContentFits} />
       </div>
-      <div id={VERTICAL_ID} className={cx("relative z-10", contentFits ? VERTICAL_FALLBACK_CLASS : "block")}>
+      <div id={MOBILE_ID} className={cx("relative z-10", mobileFits ? MOBILE_ELIGIBLE_CLASS : "hidden")}>
+        <TeamJourneyMobile onFitChange={setMobileFits} />
+      </div>
+      <div
+        id={VERTICAL_ID}
+        className={cx(
+          "relative z-10",
+          contentFits && VERTICAL_FALLBACK_CLASS,
+          mobileFits && VERTICAL_HIDDEN_ON_MOBILE_CLASS,
+        )}
+      >
         <TeamJourneyVertical />
       </div>
     </section>
@@ -196,7 +212,6 @@ function TeamJourneyVertical() {
     <>
       <FounderSection />
       <MedicalTeamDirectory />
-      <AlliedTeamDirectory />
     </>
   );
 }
@@ -209,7 +224,7 @@ function TeamJourneyDesktop({
   onFitChange: (fits: boolean) => void;
 }) {
   const reducedMotion = useReducedMotion();
-  const roster = doctors;
+  const roster = doctorsDirectoryRoster;
 
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@/components/ui/lucide';
 import type { BlogItem } from '@/lib/blog/contract';
 import { BlogImage } from './blog-image';
 import styles from './blog.module.css';

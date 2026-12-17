@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
 import { AboutCinematicCanvas } from "@/components/sections/about/about-cinematic-canvas";
 import { AboutFounderStory } from "@/components/sections/about/about-founder-story";
+import { AwardsSection } from "@/components/sections/awards/awards-section";
 import { AboutInsideClinic } from "@/components/sections/about/about-inside-clinic";
 import { AboutHowWeCare } from "@/components/sections/about/about-how-we-care";
 import { AboutTeamPreview } from "@/components/sections/about/about-team-preview";
+import { AboutMediaAppearances } from "@/components/sections/about/about-media-appearances";
 import { AboutFirstVisit } from "@/components/sections/about/about-first-visit";
 import { AboutClinicStrip } from "@/components/sections/about/about-clinic-strip";
 import { AboutAppointmentCta } from "@/components/sections/about/about-appointment-cta";
@@ -13,6 +15,7 @@ import styles from "./about-backgrounds.module.css";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
+  awardVideosStructuredData,
   breadcrumbStructuredData,
   webPageStructuredData,
 } from "@/lib/structured-data";
@@ -31,9 +34,10 @@ export const metadata: Metadata = pageMetadata(
  * 3. Inside The BirthWave clinic space (AboutInsideClinic)
  * 4. What connected care looks like (AboutHowWeCare)
  * 5. People behind the care (AboutTeamPreview)
- * 6. Your first visit (AboutFirstVisit)
- * 7. Compact clinic location strip (AboutClinicStrip)
- * 8. Final consultation CTA (AboutAppointmentCta)
+ * 6. Video interviews and appearances (AboutMediaAppearances)
+ * 7. Your first visit (AboutFirstVisit)
+ * 8. Compact clinic location strip (AboutClinicStrip)
+ * 9. Final consultation CTA (AboutAppointmentCta)
  */
 export default function AboutPage() {
   return (
@@ -53,12 +57,17 @@ export default function AboutPage() {
           { name: "About Us", path: "/about" },
         ])}
       />
+      {awardVideosStructuredData().map((video) => (
+        <JsonLd key={video.contentUrl} data={video} />
+      ))}
       <div className={styles.page}>
       <AboutCinematicCanvas />
       <AboutFounderStory />
+      <AwardsSection />
       <AboutInsideClinic />
       <AboutHowWeCare />
       <AboutTeamPreview />
+      <AboutMediaAppearances />
       <AboutFirstVisit />
       <AboutClinicStrip />
       <AboutAppointmentCta />

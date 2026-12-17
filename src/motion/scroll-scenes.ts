@@ -25,9 +25,11 @@ interface ScrollRevealOptions {
  * fade-up applied uniformly everywhere — each section using this picks
  * its own offset/property to animate).
  *
- * Under prefers-reduced-motion, `revealed` is `true` from the very first
- * render — no observer is ever attached, so there's no hidden initial
- * state and therefore no flash of invisible content while JS hydrates.
+ * Defaults to `revealed = true` so server-rendered HTML and JS-disabled
+ * browsers show content immediately. On the client, strictly below-the-fold
+ * elements prime themselves hidden only when IntersectionObserver is
+ * available and reduced motion is off, then reveal once intersecting or
+ * already scrolled past.
  */
 export function useScrollReveal<T extends HTMLElement>({
   threshold = 0.2,
@@ -35,25 +37,34 @@ export function useScrollReveal<T extends HTMLElement>({
 }: ScrollRevealOptions = {}) {
   const ref = useRef<T | null>(null);
   const reducedMotion = useReducedMotion();
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(true);
 
   useEffect(() => {
-    // Under reduced motion the hook always reports `revealed: true` (see
-    // the return statement below) without ever touching this state, so
-    // there's no hidden→visible flash while waiting for an effect to run.
     if (reducedMotion) return;
 
     const node = ref.current;
-    if (!node) return;
+    if (!node || typeof IntersectionObserver === "undefined") return;
 
+    // Tall sections (taller than the viewport) can struggle to reach 0.2 ratio;
+    // clamp the effective threshold so they still trigger reliably on mobile.
+    const effectiveThreshold =
+      node.offsetHeight > window.innerHeight * 0.5 ? Math.min(threshold, 0.04) : threshold;
+
+    let didPrime = false;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
           setRevealed(true);
           observer.disconnect();
+          return;
+        }
+        // Only hide elements that start strictly below the viewport, inside the async callback.
+        if (!didPrime) {
+          didPrime = true;
+          setRevealed(false);
         }
       },
-      { threshold, rootMargin },
+      { threshold: effectiveThreshold, rootMargin },
     );
     observer.observe(node);
 

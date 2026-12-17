@@ -1,5 +1,5 @@
 import { useId, type InputHTMLAttributes, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/ui/lucide";
 import s from "./registration.module.css";
 
 export function RequirementTag({ optional }: { optional?: boolean }) {

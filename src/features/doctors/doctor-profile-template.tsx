@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import type { DoctorContent } from "@/content/doctors-content";
 import { getServiceBySlug } from "@/content/services-content";
 import { HIDDEN_SERVICE_SLUGS } from "@/content/nav-care-content";
+import { isIndexableServiceSlug } from "@/lib/service-indexing-policy";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Button } from "@/components/ui/button";
+import { AwardsSection } from "@/components/sections/awards/awards-section";
 
 /**
  * Renders one team member's profile — the shared template every
@@ -19,7 +21,21 @@ import { Button } from "@/components/ui/button";
 export function DoctorProfileTemplate({ doctor }: { doctor: DoctorContent }) {
   const relatedServices = (doctor.relatedCareSlugs ?? [])
     .map((slug) => getServiceBySlug(slug))
-    .filter((service): service is NonNullable<typeof service> => service !== undefined && !HIDDEN_SERVICE_SLUGS.has(service.slug));
+    .filter(
+      (service): service is NonNullable<typeof service> =>
+        service !== undefined &&
+        !HIDDEN_SERVICE_SLUGS.has(service.slug) &&
+        (service.slug !== "prenatal-yoga-chennai" || isIndexableServiceSlug(service.slug)),
+    );
+
+  const qualifications = doctor.qualifications ?? doctor.credentials;
+  const yearsInPractice = doctor.yearsInPractice ?? doctor.experience;
+  const hasMetadataRows = Boolean(
+    yearsInPractice ||
+      (doctor.conditionsTreated && doctor.conditionsTreated.length > 0) ||
+      (doctor.languages && doctor.languages.length > 0) ||
+      (doctor.hospitals && doctor.hospitals.length > 0),
+  );
 
   return (
     <article className="relative [padding-block-start:calc(var(--header-height)+var(--space-section))] [padding-block-end:var(--space-section)]">
@@ -30,9 +46,11 @@ export function DoctorProfileTemplate({ doctor }: { doctor: DoctorContent }) {
           <div className="max-w-xl">
             <p className="eyebrow">{doctor.role}</p>
             <h1 className="mt-4 text-display font-semibold text-ink">{doctor.name}</h1>
-            {doctor.credentials ? <p className="mt-3 text-lg font-medium text-terracotta-deep">{doctor.credentials}</p> : null}
-            {doctor.experience ? <p className="mt-2 font-body text-base text-ink-soft">Experience: {doctor.experience}</p> : null}
+            {qualifications ? <p className="mt-3 text-lg font-medium text-terracotta-deep">{qualifications}</p> : null}
             {doctor.specialFocus ? <p className="mt-2 text-base text-ink-soft">{doctor.specialFocus}</p> : null}
+            {doctor.slug === "dr-santoshi-nandigam" ? (
+              <AwardsSection recipient={doctor.name} variant="inline" />
+            ) : null}
 
             {doctor.careAreas && doctor.careAreas.length > 0 ? (
               <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -52,6 +70,49 @@ export function DoctorProfileTemplate({ doctor }: { doctor: DoctorContent }) {
             ) : null}
 
             {doctor.bio ? <p className="mt-8 text-lg leading-[var(--leading-relaxed)] text-ink-soft">{doctor.bio}</p> : null}
+
+            {hasMetadataRows ? (
+              <dl className="mt-8 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+                {yearsInPractice ? (
+                  <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-4">
+                    <dt className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink-soft/80 uppercase">
+                      Years in Practice
+                    </dt>
+                    <dd className="font-body text-base text-ink">{yearsInPractice}</dd>
+                  </div>
+                ) : null}
+                {doctor.conditionsTreated && doctor.conditionsTreated.length > 0 ? (
+                  <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-4">
+                    <dt className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink-soft/80 uppercase">
+                      Conditions &amp; Focus
+                    </dt>
+                    <dd className="font-body text-base text-ink">
+                      <ul className="space-y-1">
+                        {doctor.conditionsTreated.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ) : null}
+                {doctor.languages && doctor.languages.length > 0 ? (
+                  <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-4">
+                    <dt className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink-soft/80 uppercase">
+                      Languages
+                    </dt>
+                    <dd className="font-body text-base text-ink">{doctor.languages.join(", ")}</dd>
+                  </div>
+                ) : null}
+                {doctor.hospitals && doctor.hospitals.length > 0 ? (
+                  <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-4">
+                    <dt className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink-soft/80 uppercase">
+                      Hospitals
+                    </dt>
+                    <dd className="font-body text-base text-ink">{doctor.hospitals.join(", ")}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Button href="/contact#contact-form" variant="primary">

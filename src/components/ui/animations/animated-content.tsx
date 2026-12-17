@@ -1,9 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ensureScrollTriggerRegistered } from "@/motion/gsap-scroll";
+import { useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 
 /**
  * React Bits "Animated Content" (AnimatedContent-TS-TW,
@@ -84,9 +82,7 @@ export function AnimatedContent({
 }: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Layout effect: the hidden start state lands before the browser paints
-  // a client-side mount, so there is no visible → hidden flash.
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -95,57 +91,69 @@ export function AnimatedContent({
     // Already reached (in view or scrolled past): leave it fully visible.
     if (el.getBoundingClientRect().top <= window.innerHeight * (startPct / 100)) return;
 
-    ensureScrollTriggerRegistered();
-    const axis = direction === "horizontal" ? "x" : "y";
-    const travel =
-      mobileDistance !== undefined && window.matchMedia("(max-width: 639.98px)").matches
-        ? mobileDistance
-        : distance;
-    const offset = reverse ? -travel : travel;
-    gsap.set(el, { [axis]: offset, opacity: initialOpacity });
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
 
-    const tween = gsap.to(el, {
-      [axis]: 0,
-      opacity: 1,
-      duration,
-      ease,
-      paused: true,
-      // Final state is the element's own styles — nothing left inline.
-      clearProps: "transform,opacity",
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger }) => {
+        if (cancelled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Re-check after async chunk load in case the user scrolled this element into view.
+        if (el.getBoundingClientRect().top <= window.innerHeight * (startPct / 100)) return;
+        ensureScrollTriggerRegistered();
+        const axis = direction === "horizontal" ? "x" : "y";
+        const travel =
+          mobileDistance !== undefined && window.matchMedia("(max-width: 639.98px)").matches
+            ? mobileDistance
+            : distance;
+        const offset = reverse ? -travel : travel;
+        gsap.set(el, { [axis]: offset, opacity: initialOpacity });
+
+        const tween = gsap.to(el, {
+          [axis]: 0,
+          opacity: 1,
+          duration,
+          ease,
+          paused: true,
+          clearProps: "transform,opacity",
+        });
+
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: `top ${startPct}%`,
+          end: "max",
+          once: true,
+          onEnter: () => {
+            const item = rowItem === "parent" ? el.parentElement : el;
+            const stagger = rowStagger && item ? rowPosition(item) * rowStagger : 0;
+            tween.delay(delay + stagger).restart(true);
+          },
+        });
+
+        if (st.progress > 0) {
+          gsap.set(el, { clearProps: "transform,opacity" });
+        }
+
+        const revealNow = () => {
+          st.kill();
+          tween.kill();
+          gsap.set(el, { clearProps: "transform,opacity" });
+          el.removeEventListener("focusin", revealNow);
+        };
+        el.addEventListener("focusin", revealNow);
+
+        cleanup = () => {
+          el.removeEventListener("focusin", revealNow);
+          st.kill();
+          tween.kill();
+          gsap.set(el, { clearProps: "transform,opacity" });
+        };
+      });
     });
-
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: `top ${startPct}%`,
-      // "max", not the default "bottom top": a jump that lands anywhere past
-      // the start (restored scroll on Back, fast flings, anchor links) still
-      // counts as entered, so the content can never stay hidden.
-      end: "max",
-      once: true,
-      onEnter: () => {
-        const item = rowItem === "parent" ? el.parentElement : el;
-        const stagger = rowStagger && item ? rowPosition(item) * rowStagger : 0;
-        // restart(true) honours the delay (play() on a paused tween skips it).
-        tween.delay(delay + stagger).restart(true);
-      },
-    });
-
-    // Keyboard focus landing inside before the reveal has finished (still
-    // hidden, delayed or mid-tween): show it fully at once and cancel the
-    // trigger, so focus never sits on an invisible or moving link.
-    const revealNow = () => {
-      st.kill();
-      tween.kill();
-      gsap.set(el, { clearProps: "transform,opacity" });
-      el.removeEventListener("focusin", revealNow);
-    };
-    el.addEventListener("focusin", revealNow);
 
     return () => {
-      el.removeEventListener("focusin", revealNow);
-      st.kill();
-      tween.kill();
-      gsap.set(el, { clearProps: "transform,opacity" });
+      cancelled = true;
+      cancelSchedule();
+      cleanup?.();
     };
   }, [distance, mobileDistance, direction, reverse, duration, ease, initialOpacity, threshold, delay, rowStagger, rowItem]);
 

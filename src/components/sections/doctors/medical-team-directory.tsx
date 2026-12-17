@@ -1,4 +1,4 @@
-import { doctors, medicalTeamGridContent } from "@/content/doctors-content";
+import { doctorsDirectoryRoster as doctors, medicalTeamGridContent } from "@/content/doctors-content";
 import { DoctorProfileRow } from "@/components/sections/doctors/doctor-profile-row";
 import { DOCTORS_SURFACE_TONED } from "@/components/sections/doctors/doctors-surfaces";
 

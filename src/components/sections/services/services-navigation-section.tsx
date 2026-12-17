@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown } from "@/components/ui/lucide";
 import { serviceNavigation } from "@/content/our-services-content";
 import { Button } from "@/components/ui/button";
 import styles from "./services-overview.module.css";

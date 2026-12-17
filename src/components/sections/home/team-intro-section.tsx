@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { doctors } from "@/content/doctors-content";
+import { ArrowUpRight } from "@/components/ui/lucide";
+import { doctors, hasDoctorProfilePage } from "@/content/doctors-content";
 import { AnimatedContent } from "@/components/ui/animations/animated-content";
 
 /**
@@ -31,7 +31,7 @@ export function TeamIntroSection() {
     };
   };
 
-  const drSantoshi = pick("dr-santoshi-nandigam", "46% 30%", "/images/doctors/dr-santoshi-web.jpg");
+  const drSantoshi = pick("dr-santoshi-nandigam", "46% 30%", "/images/web-ready/founder-clinician-portrait.webp");
   const drDeepika = pick("dr-deepika-sivathanu", "50% 14%");
 
   if (!drSantoshi || !drDeepika) return null;
@@ -75,12 +75,11 @@ export function TeamIntroSection() {
         className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
       >
         <Image
-          src="/images/doctors/team-section-bg.png"
+          src="/images/doctors/team-section-bg.webp"
           alt=""
           fill
           sizes="100vw"
           className="object-cover object-bottom"
-          priority
         />
       </div>
 
@@ -105,6 +104,7 @@ export function TeamIntroSection() {
           <div className="shrink-0 pt-2 lg:pt-0">
             <Link
               href="/doctors"
+              prefetch={false}
               className="group inline-flex items-center gap-2 rounded-xs border border-[#D6C5B8] bg-[#F7EFE9]/70 px-5 py-3 font-body text-xs font-bold tracking-[0.08em] uppercase text-ink transition-all duration-200 hover:border-ink hover:bg-paper"
             >
               <span>Explore Our Care Team</span>
@@ -184,18 +184,21 @@ export function TeamIntroSection() {
                     )}
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#EADBCE]/70">
-                    <Link
-                      href={`/doctors/${item.doctor.slug}`}
-                      className="group/cta inline-flex items-center gap-1.5 font-body text-xs font-bold tracking-wider uppercase text-ink hover:text-terracotta-deep transition-colors"
-                    >
-                      <span>View Profile</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="size-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                      />
-                    </Link>
-                  </div>
+                  {hasDoctorProfilePage(item.doctor.slug) ? (
+                    <div className="mt-6 pt-4 border-t border-[#EADBCE]/70">
+                      <Link
+                        href={`/doctors/${item.doctor.slug}`}
+                        prefetch={false}
+                        className="group/cta inline-flex items-center gap-1.5 font-body text-xs font-bold tracking-wider uppercase text-ink hover:text-terracotta-deep transition-colors"
+                      >
+                        <span>View Profile</span>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                        />
+                      </Link>
+                    </div>
+                  ) : null}
                 </div>
               </AnimatedContent>
             );

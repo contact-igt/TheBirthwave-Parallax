@@ -2,6 +2,7 @@
 import { VaginismusImage } from "./vaginismus-image";
 import { VaginismusReveal } from "./vaginismus-reveal";
 import { Button } from "@/components/ui/button";
+import styles from "./vaginismus-page.module.css";
 
 /**
  * Section 4 — Your First Experience at The BirthWave.
@@ -43,17 +44,17 @@ export function VaginismusCovers() {
             </div>
 
             {/* 5 Steps */}
-            <div className="mt-8 flex flex-col">
+            <div className={styles.appointmentSteps}>
               {vaginismusCovers.steps.map((step) => (
                 <div
                   key={step.number}
-                  className="flex gap-4 border-t border-[var(--color-border)] py-6 first:border-t-0 first:pt-4"
+                  className={styles.appointmentStep}
                 >
-                  <span className="mt-0.5 font-body text-sm font-semibold text-terracotta-deep">
+                  <span aria-hidden="true" className={styles.appointmentNumber}>
                     {step.number}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
+                    <h3 className={styles.appointmentStepTitle}>{step.title}</h3>
                     <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
                       {step.body}
                     </p>

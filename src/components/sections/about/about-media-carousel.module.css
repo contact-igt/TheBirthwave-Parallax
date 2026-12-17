@@ -1,0 +1,39 @@
+.carousel { position: relative; margin: 0 -0.625rem; }
+.trackControls { position: relative; z-index: 2; display: flex; justify-content: flex-end; margin: -1.75rem .625rem .5rem; pointer-events: none; }
+.controls { display: flex; justify-content: flex-end; gap: .55rem; }
+.controls button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(164,92,60,.2); border-radius: 50%; background: #fffaf7; color: var(--color-terracotta-deep); box-shadow: 0 .35rem .9rem rgba(97,54,38,.1); cursor: pointer; pointer-events: auto; transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease; }
+.controls button:hover { transform: scale(1.06); background: var(--color-terracotta-deep); color: white; box-shadow: 0 .65rem 1.6rem rgba(97,54,38,.2); }
+.controls button:focus-visible, .card:focus-visible, .allVideos:focus-visible { outline: 2px solid var(--color-terracotta-deep); outline-offset: 3px; }
+.carousel :global(.slick-list) { padding: .25rem .625rem .7rem; }
+.carousel :global(.slick-track) { display: flex; }
+.carousel :global(.slick-slide) { float: none; height: auto; padding-inline: .625rem; }
+.carousel :global(.slick-slide) > div { display: flex; height: 100%; }
+.card { display: flex; width: 100%; height: 25rem; flex-direction: column; overflow: hidden; border: 1px solid rgba(160,91,64,.09); border-radius: 1.2rem; background: #fffaf7; color: var(--color-ink); text-decoration: none; box-shadow: 0 .6rem 1.5rem rgba(119,68,47,.09); transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease; }
+.card:hover { transform: translateY(-3px); border-color: rgba(160,91,64,.24); box-shadow: 0 1rem 2rem rgba(119,68,47,.14); }
+.thumbnail { position: relative; display: grid; aspect-ratio: 16 / 9; flex: none; place-items: center; overflow: hidden; margin: .45rem .45rem 0; border-radius: .9rem; background-color: #825444; background-image: linear-gradient(135deg,#392723,#a86e58); background-position: center; background-size: cover; }
+.linkedinThumbnail { background-color: #111; background-position: center; background-repeat: no-repeat; background-size: auto 100%; }
+.thumbnail::after { position: absolute; inset: 0; background: linear-gradient(0deg,rgba(24,16,14,.25),transparent 38%); content: ""; }
+.play { z-index: 1; display: grid; width: 4.25rem; height: 4.25rem; place-items: center; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; background: rgba(36,26,23,.64); box-shadow: 0 4px 16px rgba(0,0,0,.2); transition: transform 220ms ease, background 220ms ease; }
+.play span { width: 0; height: 0; margin-left: 4px; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid white; }
+.card:hover .play { transform: scale(1.08); background: var(--color-terracotta-deep); }
+.watchBadge { position: absolute; z-index: 1; right: .75rem; bottom: .65rem; display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .55rem; border-radius: 999px; background: rgba(34,27,25,.8); color: white; font-size: .75rem; font-weight: 700; }
+.body { display: flex; min-height: 0; flex: 1; flex-direction: column; padding: .9rem 1rem .75rem; }
+.source { display: flex; align-items: center; gap: .45rem; color: #4b3934; font-size: .9rem; font-weight: 600; line-height: 1.5; }
+.youtubeMark { display: inline-grid; width: 1.35rem; height: .9rem; place-items: center; border-radius: .28rem; background: #f20d0d; }
+.youtubeMark span { width: 0; height: 0; margin-left: 2px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid white; }
+.linkedinMark { display: inline-grid; width: 1rem; height: 1rem; place-items: center; border-radius: .12rem; background: #0a66c2; color: white; font-family: Arial, sans-serif; font-size: .7rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.body h3 { min-height: 2.5em; margin-top: .55rem; font-family: var(--font-display); font-size: clamp(1.05rem,.98rem + .3vw,1.3rem); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.22; }
+.link { display: inline-flex; width: fit-content; flex: none; align-items: center; gap: .55rem; margin-top: 1rem; padding-top: .6rem; color: #934b2e; font-size: .94rem; font-weight: 700; transition: gap 180ms ease, color 180ms ease; }
+.card:hover .link { gap: .8rem; color: var(--color-terracotta-deep); }
+.dots { position: static !important; bottom: auto !important; display: flex !important; width: 100%; justify-content: center; gap: .2rem; margin: 0 !important; padding: .15rem 0 0 !important; list-style: none; }
+.dots li { display: block; width: auto !important; height: auto !important; margin: 0 !important; padding: 0; }
+.dots li button { display: grid; width: 1.15rem; height: 1.15rem; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.dots li button::before { display: none !important; }
+.dots li button::after { display: block; width: .55rem; height: .55rem; border-radius: 50%; background: rgba(163,88,57,.24); content: ""; transition: background 160ms ease, transform 160ms ease; }
+.dots li:global(.slick-active) button::after { transform: scale(1.14); background: #a45c3c; }
+.footer { display: flex; justify-content: center; padding-top: .9rem; margin-top: 0; }
+.allVideos { display: inline-flex; min-height: 3.4rem; align-items: center; justify-content: center; gap: .75rem; padding: .8rem 2rem; border-radius: 999px; background: linear-gradient(135deg,#a95d3c,#985238); color: white; font-size: 1rem; font-weight: 700; text-decoration: none; box-shadow: 0 .65rem 1.4rem rgba(145,75,45,.2); transition: transform 180ms ease, box-shadow 180ms ease; }
+.allVideos:hover { transform: translateY(-2px); box-shadow: 0 .85rem 1.7rem rgba(145,75,45,.28); }
+@media (max-width: 700px) { .trackControls { margin: -1.25rem .625rem .35rem; } .controls button { width: 2.5rem; height: 2.5rem; } .carousel :global(.slick-list) { padding: .25rem .625rem .6rem; } .card { height: 24rem; } .footer { padding-top: .45rem; } }
+@media (max-width: 420px) { .card { height: 23rem; } .body { padding: .85rem .95rem .9rem; } }
+@media (prefers-reduced-motion: reduce) { .card, .controls button, .play, .link, .dots li button::after, .allVideos { transition: none; } .card:hover, .controls button:hover, .card:hover .play, .allVideos:hover { transform: none; } }

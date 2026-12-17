@@ -11,7 +11,9 @@ export function BirthPrepRelatedCare() {
       description={birthPrepRelatedCare.intro}
       services={birthPrepRelatedCare.services}
       cta={birthPrepRelatedCare.cta}
-      Reveal={BirthPrepReveal}
+      Reveal={(props) => <BirthPrepReveal mode="cards" {...props} />}
+      cardMotionAttribute="data-birth-prep-item"
+      headerMotionAttribute="data-birth-prep-item"
     />
   );
 }

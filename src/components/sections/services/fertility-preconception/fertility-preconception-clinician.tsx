@@ -1,5 +1,5 @@
 import { fertilityClinicians } from "@/content/pages/fertility-preconception";
-import { getDoctorBySlug, doctors } from "@/content/doctors-content";
+import { getDoctorBySlug, doctors, isDoctorProfileHref } from "@/content/doctors-content";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -80,7 +80,9 @@ export function FertilityClinician() {
                     <Button href={item.bookHref} variant="primary">
                       {item.bookLabel}
                     </Button>
-                    <CtaLink href={item.profileHref}>{item.viewProfileLabel}</CtaLink>
+                    {isDoctorProfileHref(item.profileHref) ? (
+                      <CtaLink href={item.profileHref}>{item.viewProfileLabel}</CtaLink>
+                    ) : null}
                   </div>
                 </div>
               </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "@/motion/reduced-motion";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 import { cx } from "@/lib/cx";
 import type { GalaxyProps } from "./galaxy";
 
@@ -83,6 +84,13 @@ export function BirthwaveGalaxy({
   className?: string;
 }) {
   const reducedMotion = useReducedMotion();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    return scheduleAfterInteractive(() => setReady(true));
+  }, [reducedMotion]);
+
   // The Galaxy itself only mounts client-side, so the server snapshot is
   // never rendered into the canvas — it just keeps hydration consistent.
   const bucket = useSyncExternalStore(subscribe, getBucket, () => "desktop" as Bucket);
@@ -91,16 +99,18 @@ export function BirthwaveGalaxy({
 
   return (
     <div aria-hidden="true" className={cx("pointer-events-none absolute inset-0", className)}>
-      <Galaxy
-        {...base}
-        density={base.density * s.density}
-        glowIntensity={base.glowIntensity * s.glow}
-        speed={base.speed * s.speed}
-        transparent
-        mouseInteraction={false}
-        mouseRepulsion={false}
-        disableAnimation={reducedMotion}
-      />
+      {!reducedMotion && ready ? (
+        <Galaxy
+          {...base}
+          density={base.density * s.density}
+          glowIntensity={base.glowIntensity * s.glow}
+          speed={base.speed * s.speed}
+          transparent
+          mouseInteraction={false}
+          mouseRepulsion={false}
+          disableAnimation={false}
+        />
+      ) : null}
     </div>
   );
 }

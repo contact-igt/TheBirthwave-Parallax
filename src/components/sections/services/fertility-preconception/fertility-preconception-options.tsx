@@ -35,15 +35,15 @@ export function FertilityOptions() {
           <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--fertility-tint)] p-7 sm:p-9">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-terracotta-deep" aria-hidden="true" />
-              <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-terracotta-deep uppercase">
+              <h3 className={cx(styles.display, styles.categoryTitle, "text-terracotta-deep uppercase")}>
                 {fertilityOptions.basicCare.title}
               </h3>
             </div>
 
             <div className="mt-6 flex flex-col divide-y divide-[var(--color-border)]">
               {fertilityOptions.basicCare.items.map((item) => (
-                <div key={item.title} className="py-6 first:pt-2 last:pb-2">
-                  <h4 className={cx(styles.display, styles.h3, "text-ink")}>{item.title}</h4>
+                <div key={item.title} className={styles.optionItem}>
+                  <h4 className={cx(styles.display, styles.h3, styles.optionItemTitle, "text-ink")}>{item.title}</h4>
                   <div className="mt-3 space-y-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
                     {item.paragraphs.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>
@@ -58,15 +58,15 @@ export function FertilityOptions() {
           <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-paper-warm/50 p-7 sm:p-9">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-ink" aria-hidden="true" />
-              <h3 className="font-body text-xs font-semibold tracking-[var(--tracking-wider)] text-ink uppercase">
+              <h3 className={cx(styles.display, styles.categoryTitle, "text-ink uppercase")}>
                 {fertilityOptions.advancedCare.title}
               </h3>
             </div>
 
             <div className="mt-6 flex flex-col divide-y divide-[var(--color-border)]">
               {fertilityOptions.advancedCare.items.map((item) => (
-                <div key={item.title} className="py-6 first:pt-2 last:pb-2">
-                  <h4 className={cx(styles.display, styles.h3, "text-ink")}>{item.title}</h4>
+                <div key={item.title} className={styles.optionItem}>
+                  <h4 className={cx(styles.display, styles.h3, styles.optionItemTitle, "text-ink")}>{item.title}</h4>
                   <div className="mt-3 space-y-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
                     {item.paragraphs.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>

@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Blog CMS
+
+The journal reads published articles from the tenant-aware Invictus Blog CRM API on the server. Configure `BLOG_API_BASE_URL` and `BLOG_CLIENT_PUBLIC_ID` in `.env.local` and in the website's Vercel environment. The client UUID is available in Platform Admin. See [`docs/blog-integration.md`](docs/blog-integration.md) for the API contract and deployment setup.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -1,29 +1,75 @@
-﻿import { lactationImagery, type LactationImageKey } from "@/content/pages/lactation";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
+import Image from "next/image";
+import {
+  lactationImagery,
+  type LactationImageKey,
+  type LactationPlaceholderMedia,
+} from "@/content/pages/lactation";
+import { cx } from "@/lib/cx";
+
+const corners = {
+  tr: "rounded-tr-panel rounded-tl-xs rounded-br-xs rounded-bl-xs",
+  tl: "rounded-tl-panel rounded-tr-xs rounded-br-xs rounded-bl-xs",
+  br: "rounded-br-panel rounded-tl-xs rounded-tr-xs rounded-bl-xs",
+  bl: "rounded-bl-panel rounded-tl-xs rounded-tr-xs rounded-br-xs",
+  none: "",
+} as const;
 
 /**
- * The four conceptual image spots this page still needs (Trust-Building
- * Introduction, What We Can Talk Through, Questions & Planning Support,
- * First Consultation) — the hero's own real photograph is handled
- * separately in `lactation-hero.tsx`. No image-generation tool is available
- * in this session (see `lactation-landing-imagery.ts`'s own top comment), so
- * every instance here renders the site's established gradient
- * `MediaPlaceholder` rather than a real photograph. Swapping a real `src`
- * into `lactationImagery` once approved illustrations exist would mean
- * upgrading this component to a real `next/image`, exactly the same change
- * `GynaecologyImage`/`VaginismusImage` document for their own pending spots.
+ * Placeholder-ready visual frame for Lactation & Breastfeeding Support.
+ * Renders a built gradient placeholder while `src` is `null` and upgrades cleanly
+ * to `next/image` once approved photography is added.
  */
 export function LactationImage({
   imageKey,
   corner = "tr",
   aspect = "aspect-[4/5]",
   className,
+  sizes = "(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 600px",
+  priority = false,
 }: {
-  imageKey: Exclude<LactationImageKey, "hero">;
-  corner?: "tr" | "tl" | "br" | "bl";
+  imageKey: LactationImageKey;
+  corner?: keyof typeof corners;
   aspect?: string;
   className?: string;
+  sizes?: string;
+  priority?: boolean;
 }) {
-  const image = lactationImagery[imageKey];
-  return <MediaPlaceholder alt={image.alt} gradient={image.gradient} corner={corner} aspect={aspect} className={className} />;
+  const image: LactationPlaceholderMedia = lactationImagery[imageKey];
+
+  if (!image.src) {
+    return (
+      <div
+        role="img"
+        aria-label={image.alt}
+        className={cx("relative overflow-hidden bg-paper-dim", aspect, corners[corner], className)}
+        style={{ backgroundImage: image.gradient }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.45),transparent_60%)]"
+        />
+        <p className="absolute right-4 bottom-4 left-4 w-fit max-w-[calc(100%-2rem)] rounded-xs bg-paper/90 px-3 py-1.5 font-body text-[0.6875rem] font-semibold tracking-[0.09em] text-ink-soft uppercase">
+          {image.placeholderLabel}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      data-lactation-image={imageKey}
+      className={cx("relative overflow-hidden bg-paper-dim", aspect, corners[corner], className)}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        priority={priority}
+        sizes={sizes}
+        loading={priority ? "eager" : "lazy"}
+        className="object-cover"
+        style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+      />
+    </div>
+  );
 }

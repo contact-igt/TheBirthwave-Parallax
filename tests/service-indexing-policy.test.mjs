@@ -17,15 +17,19 @@ test("only approved service pages are indexable", async () => {
   const { INDEXABLE_SERVICE_SLUGS, isIndexableServiceSlug } = await import(policyUrl.href);
 
   assert.deepEqual([...INDEXABLE_SERVICE_SLUGS], [
+    "gynaecology",
     "fertility-preconception",
     "vaginismus",
     "pregnancy-antenatal-care",
     "birth-preparation",
     "natural-birth",
+    "normal-birth-delivery",
     "caesarean-birth",
     "vbac",
   ]);
   assert.equal(isIndexableServiceSlug("vaginismus"), true);
+  assert.equal(isIndexableServiceSlug("normal-birth-delivery"), true);
+  assert.equal(isIndexableServiceSlug("natural-birth"), true);
   assert.equal(isIndexableServiceSlug("pcos-menstrual-health"), false);
 
   const sitemapSource = readFileSync(sitemapUrl, "utf8");

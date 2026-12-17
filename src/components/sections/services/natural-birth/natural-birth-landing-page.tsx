@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { NaturalBirthHero } from "./natural-birth-hero";
 import { NaturalBirthApproach } from "./natural-birth-approach";
 import { NaturalBirthPreferences } from "./natural-birth-preferences";
@@ -18,12 +20,14 @@ import { NaturalBirthRelatedCare } from "./natural-birth-related-care";
 export function NaturalBirthLandingPage() {
   return (
     <div
+      data-service-motion="natural-birth"
       style={
         {
           "--natural-birth-coral-wash": "color-mix(in srgb, var(--color-coral) 14%, var(--color-paper))",
         } as CSSProperties
       }
     >
+      <ServicePageMotion page="natural-birth" hero="natural-birth-hero" />
       <noscript>
         <style>{`.natural-birth-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
@@ -37,6 +41,7 @@ export function NaturalBirthLandingPage() {
       <NaturalBirthJourney />
       <NaturalBirthClinician />
       <NaturalBirthPracticalInformation />
+      <ServiceVideosSection slug="natural-birth" />
       <NaturalBirthFaq />
       <NaturalBirthEnquiry />
       <NaturalBirthRelatedCare />

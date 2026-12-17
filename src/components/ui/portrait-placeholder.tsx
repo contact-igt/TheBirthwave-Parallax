@@ -54,6 +54,7 @@ export function PortraitPlaceholder({
   sizes = "(max-width: 639px) 70vw, (max-width: 1023px) 35vw, 360px",
   objectPosition,
   accentWash = false,
+  loading,
 }: {
   photo: { src?: string | null; alt: string; placeholderLabel: string };
   index?: number;
@@ -82,6 +83,8 @@ export function PortraitPlaceholder({
    * existed) keeps its exact current look; doctor-profile-content.tsx
    * opts in for its own "soft BirthWave background treatment." */
   accentWash?: boolean;
+  /** Passed to `next/image`; undefined keeps its lazy default. */
+  loading?: "eager" | "lazy";
 }) {
   // Always called (rules of hooks) — the hook itself already no-ops
   // below `minViewportWidth` and under reduced motion; only whether its
@@ -110,6 +113,7 @@ export function PortraitPlaceholder({
           alt=""
           fill
           sizes={sizes}
+          loading={loading}
           className="object-cover"
           style={objectPosition ? { objectPosition } : undefined}
         />

@@ -5,7 +5,7 @@
 
 export const ourServicesHero = {
   eyebrow: "OUR SERVICES",
-  heading: "Women's healthcare for every stage of life.",
+  heading: ["Women's healthcare for", "every stage", "of life."] as const,
   paragraphs: [
     "At The Birthwave, we bring together gynaecology, fertility, maternity care, preventive health and supportive wellness services to help women understand their health and access appropriate care.",
     "Our approach considers physical, hormonal, emotional and lifestyle factors, with care tailored to individual needs.",
@@ -75,7 +75,7 @@ export const womensHealthSection = {
     {
       title: "Gynaecology & Menstrual Health",
       body: "Medical consultations for irregular or painful periods, abnormal bleeding, pelvic discomfort and other reproductive health concerns.",
-      cta: { label: "ENQUIRE ABOUT GYNAECOLOGY →", href: "/contact?service=gynaecology#contact-form" },
+      cta: { label: "EXPLORE GYNAECOLOGY →", href: "/services/gynaecology" },
     },
     {
       title: "Adolescent Health",
@@ -152,7 +152,7 @@ export const fertilityPreconceptionSection = {
     {
       title: "Strength & Conditioning",
       body: "Appropriate exercise and strength-conditioning guidance to support physical fitness, mobility and general well-being before pregnancy.",
-      cta: { label: "EXPLORE FITNESS & WELLNESS →", href: "/services/fitness-movement" },
+      cta: { label: "EXPLORE FITNESS & WELLNESS →", href: "/contact?service=fitness-movement#contact-form" },
     },
   ],
 } as const;
@@ -263,7 +263,7 @@ export const birthOptionsSection = {
     {
       title: "Vaginal Birth",
       body: "Vaginal birth involves delivery through the birth canal. Consultations can help women understand the stages of labour, potential interventions, pain-relief options and what may happen during delivery.",
-      cta: { label: "ENQUIRE ABOUT VAGINAL BIRTH →", href: "/contact?service=vaginal-birth#contact-form" },
+      cta: { label: "EXPLORE VAGINAL BIRTH →", href: "/services/normal-birth-delivery" },
     },
     {
       title: "VBAC — Vaginal Birth After Caesarean",

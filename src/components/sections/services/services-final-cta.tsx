@@ -3,7 +3,7 @@
 import { ourServicesFinalCta } from "@/content/our-services-content";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { Phone, MessageCircle, MapPin } from "@/components/ui/lucide";
 import styles from "./services-overview.module.css";
 
 /**

@@ -38,7 +38,7 @@ const cormorant = Cormorant_Garamond({
 
 const siteMetadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: "The Birthwave | Women's Health & Maternity Care Chennai",
+  title: "The Birthwave | Maternity & Gynaecology Clinic, Nungambakkam",
   description: homeDescription,
   applicationName: "The Birthwave",
   creator: "The Birthwave",

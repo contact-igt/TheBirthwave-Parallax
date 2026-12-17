@@ -11,11 +11,11 @@ import type { HeroFocalPoint } from "@/lib/hero-focal-point";
 
 export const vaginismusImagery = {
   hero: {
-    src: "/images/services/v-hero.JPG",
-    alt: "Woman speaking privately with a clinician",
+    src: "/images/banner/image8.jpg.jpeg",
+    alt: "A clinician speaking with a patient in a private clinical setting.",
     focalPoint: {
-      mobile: "68% 42%",
-      desktop: "72% 42%",
+      mobile: "50% 24%",
+      desktop: "50% 24%",
     } satisfies HeroFocalPoint,
   },
   "who-this-is-for": {
@@ -29,19 +29,19 @@ export const vaginismusImagery = {
     objectPosition: "50% 40%",
   },
   "care-at-your-pace": {
-    src: "/images/clinic/education.webp",
-    alt: "Woman having a calm supportive consultation",
-    objectPosition: "50% 38%",
+    src: "/images/blog/png-exports/image-1-baby-holding-finger-web.png",
+    alt: "A newborn gently holding a parent's finger.",
+    objectPosition: "50% 28%",
   },
   "first-consultation": {
-    src: "/images/services/service6.jpg",
-    alt: "Woman preparing questions before an intimate wellness appointment",
-    objectPosition: "50% 40%",
+    src: "/images/services/planning2.jpg",
+    alt: "A clinician speaking with patients during a consultation.",
+    objectPosition: "50% 24%",
   },
   practical: {
-    src: "/images/services/faq.jpg",
-    alt: "Woman preparing for an upcoming clinic visit",
-    objectPosition: "50% 35%",
+    src: "/images/clinic/birthwave-web.jpg",
+    alt: "Clinician guiding a patient through a pelvic-floor exercise",
+    objectPosition: "50% 38%",
   },
 } as const;
 
@@ -51,7 +51,8 @@ export type VaginismusImageKey = keyof typeof vaginismusImagery;
 
 export const vaginismusHero = {
   eyebrow: "VAGINISMUS & INTIMATE WELLNESS",
-  heading: "When penetration feels painful, difficult or impossible, you can talk about it.",
+  heading: ["When penetration feels", "painful, difficult or impossible,", "you can talk about it."] as const,
+  seoH1: "Vaginismus Treatment in Chennai",
   supportingHeadline:
     "Vaginismus can involve involuntary tightening of the pelvic-floor muscles around the vaginal opening, making penetration, intimacy or vaginal examinations difficult or painful.",
   body:

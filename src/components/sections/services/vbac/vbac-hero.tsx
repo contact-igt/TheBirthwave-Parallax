@@ -14,6 +14,7 @@ export function VbacHero() {
       id="vbac-hero"
       eyebrow={vbacHero.eyebrow}
       heading={vbacHero.heading}
+      seoH1={vbacHero.seoH1}
       supporting={vbacHero.supportingLine}
       body={vbacHero.body}
       primaryCta={vbacHero.primaryCta}
@@ -21,6 +22,7 @@ export function VbacHero() {
       image={image.src ? { src: image.src, alt: image.alt, objectPosition: image.objectPosition } : undefined}
       fallbackLabel={image.alt}
       fallbackGradient={image.gradient}
+      scrollMotion
     />
   );
 }

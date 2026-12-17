@@ -1,13 +1,11 @@
 import Image from "next/image";
 import { cx } from "@/lib/cx";
 
-// Temporary About-only assets. Replace each source, alt and caption together
-// when approved clinic photography arrives; never assign this fictional portrait
-// to a real clinician's roster entry.
+// Keep the fictional portrait labeled wherever it appears.
 const MEDIA = {
   consultation: {
-    src: "/images/about/care2.JPG",
-    alt: "A clinician and a woman talking in a sunlit consultation room.",
+    src: "/images/clinic/birthwave.JPG",
+    alt: "The Birthwave clinic interior with an illuminated wall sign.",
     caption: "",
     aspect: "aspect-[3/2]",
     sizes: "(min-width: 1440px) 610px, (min-width: 1024px) 46vw, 100vw",

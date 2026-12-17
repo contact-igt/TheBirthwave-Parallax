@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
-import { isCheckinApp } from "./src/lib/app-mode";
+
+// Keep this check local to the config: Next compiles the config separately and
+// its ESM loader does not resolve the extensionless TypeScript import here.
+const isCheckinApp = () => process.env.CLINIC_APP?.trim().toLowerCase() === "checkin";
 
 // Confidential routes: never cached, indexed, framed or leaked via Referer.
 const privateHeaders = [
@@ -17,14 +20,23 @@ const nextConfig: NextConfig = {
   async redirects() {
     if (isCheckinApp()) return [];
 
-    // Preserve links to the former top-level service pages.
+    // Preserve links to the former top-level service pages and redirect removed individual team profiles.
     return [
       { source: "/birth-preparation", destination: "/services/birth-preparation", permanent: true },
       { source: "/fertility-preconception", destination: "/services/fertility-preconception", permanent: true },
       { source: "/vaginismus", destination: "/services/vaginismus", permanent: true },
       { source: "/vbac", destination: "/services/vbac", permanent: true },
       { source: "/pregnancy-antenatal-care", destination: "/services/pregnancy-antenatal-care", permanent: true },
-      { source: "/normal-birth-delivery", destination: "/services/natural-birth", permanent: true },
+      { source: "/normal-birth-delivery", destination: "/services/normal-birth-delivery", permanent: true },
+      { source: "/doctors/dr-deepika-sivathanu", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/dr-amudha-varshini", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/dr-adithi-nair", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/dr-sarvesh-sattanathan", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/sheethal-sathya", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/deepa", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/rakshitha", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/coach-tilak", destination: "/doctors", statusCode: 301 },
+      { source: "/doctors/sherene", destination: "/doctors", statusCode: 301 },
     ];
   },
 

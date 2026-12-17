@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { ServicePageMotion } from "../service-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 import { VbacHero } from "./vbac-hero";
 import { VbacIntro } from "./vbac-intro";
 import { VbacConversation, VbacBenefitsRisks } from "./vbac-conversation";
@@ -31,6 +33,7 @@ import { VbacRelatedCare } from "./vbac-related-care";
 export function VbacLandingPage() {
   return (
     <div
+      data-service-motion="vbac"
       style={
         {
           "--vbac-sky-wash": "color-mix(in srgb, var(--color-sky) 14%, var(--color-paper))",
@@ -38,6 +41,7 @@ export function VbacLandingPage() {
         } as CSSProperties
       }
     >
+      <ServicePageMotion page="vbac" hero="vbac-hero" />
       <noscript>
         <style>{`.vbac-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
@@ -73,6 +77,7 @@ export function VbacLandingPage() {
       <VbacPracticalInformation />
 
       {/* 11 — FAQs */}
+      <ServiceVideosSection slug="vbac" />
       <VbacFaq />
 
       {/* 12 — FINAL CTA */}

@@ -1,4 +1,4 @@
-/** Temporary AI illustrations used only on /services. Replace each asset here with approved clinic photography. */
+/** Shared image assignments for the services index, service cards and care journeys. */
 export const servicesImagery = {
   "services-hero": { src: "/images/services/heroservice.jpg", alt: "A mother cradles her sleeping newborn beside a softly lit window." },
   // Pregnancy & Antenatal Care landing page — its own dedicated hero
@@ -10,15 +10,9 @@ export const servicesImagery = {
   // for where it actually appears on this page, without a second copy of
   // the file itself.
   "pregnancy-antenatal-hero": {
-    src: "/images/services/heroservice.jpg",
-    alt: "A pregnant woman in a softly lit, warm interior.",
-    // Source photo is 1440x810 (16:9), subject seated at roughly the
-    // right two-thirds with a wide, genuinely empty wall on the left —
-    // already composed for this hero's own text-left/subject-right
-    // treatment. Focal point set to 74% 12% on desktop (and 74% 16% on tablet)
-    // so the subject's head and face clear the fixed header and remain completely
-    // visible, while keeping her dress and hands on bump in full frame.
-    focalPoint: { mobile: "74% 22%", tablet: "74% 16%", desktop: "74% 12%" },
+    src: "/images/doctors/dr-santoshi-web.jpg",
+    alt: "Dr. Santoshi Nandigam, obstetrician and founder of The Birthwave.",
+    objectPosition: "50% 46%",
   },
   "pregnancy-antenatal-checkins-scans": {
     src: "/images/services/service3.jpg",
@@ -31,8 +25,8 @@ export const servicesImagery = {
     objectPosition: "50% 16%",
   },
   "pregnancy-antenatal-first-consultation": {
-    src: "/images/services/service5.jpg",
-    alt: "A woman discusses her health with a clinician in a calm consultation room.",
+    src: "/images/clinic/consultation2.webp",
+    alt: "A patient speaking with a clinician during a pregnancy care consultation.",
     objectPosition: "50% 20%",
   },
   "pregnancy-antenatal-care-team": {
@@ -41,9 +35,9 @@ export const servicesImagery = {
     objectPosition: "50% 20%",
   },
   "pregnancy-antenatal-faq-visual": {
-    src: "/images/services/service6.jpg",
-    alt: "An expectant mother peacefully looking out a sunlit window beside soft linen curtains.",
-    objectPosition: "35% 25%",
+    src: "/images/about/section1/frame_0030_2.90s.jpg",
+    alt: "A Birthwave clinician writing notes during a pregnancy care consultation.",
+    objectPosition: "50% 48%",
   },
   "pregnancy-antenatal-appointment-bg": {
     src: "/images/services/pregnancy-form-vase.jpg",
@@ -51,19 +45,19 @@ export const servicesImagery = {
     objectPosition: "left center",
   },
   "pregnancy-antenatal-final-cta": {
-    src: "/images/lower-sections/final-cta-atmosphere.jpg",
+    src: "/images/lower-sections/final-cta-atmosphere.webp",
     alt: "Hands resting gently on a pregnant belly surrounded by flowing soft terracotta fabric.",
     objectPosition: "left center",
   },
-  // Real workshop and clinic photography for the Birth Preparation page.
+  // Dedicated hero asset used only on the Birth Preparation landing page.
   "birth-prep-landing-hero": {
-    src: "/images/web-ready/exp04711.jpg",
-    alt: "Childbirth educator speaking with families during a prenatal workshop.",
-    focalPoint: { mobile: "50% 35%", desktop: "50% 35%" },
+    src: "/images/birth-preparation-partner-workshop-hero.jpg",
+    alt: "A birth partner practises supportive touch with an expectant parent during a prenatal workshop.",
+    focalPoint: { mobile: "50% 54%", desktop: "50% 54%" },
   },
   "birth-prep-landing-consultation": {
-    src: "/images/web-ready/exp04664.jpg",
-    alt: "Doctor speaking with families during a birth preparation workshop.",
+    src: "/images/clinic/birthwave-web.jpg",
+    alt: "The Birthwave clinic entrance and reception area.",
   },
   "birth-prep-landing-learning-labour": {
     src: "/images/web-ready/exp04495.jpg",
@@ -83,16 +77,16 @@ export const servicesImagery = {
   },
   "fertility-preconception": { src: "/images/web-ready/service1.jpg", alt: "A couple talks with a clinician about planning a pregnancy." },
   "vaginismus": { src: "/images/services/service2.jpg", alt: "A woman has a private, supportive conversation with a clinician." },
-  "gynaecology": { src: "/images/services/service2.jpg", alt: "A woman discusses her health with a clinician in a calm consultation room." },
-  "pregnancy-antenatal-care": { src: "/images/services/service2.jpg", alt: "A pregnant woman talks with a clinician during an antenatal consultation." },
+  "gynaecology": { src: "/images/services/EXP04619-200kb.jpg", alt: "A clinician reviews a patient's notes during a consultation." },
+  "pregnancy-antenatal-care": { src: "/images/services/EXP01034-200kb.jpg", alt: "A clinician speaks with a patient during a care consultation." },
   "nutrition-emotional-wellbeing": { src: "/images/services/service3.jpg", alt: "A pregnant woman discusses everyday nutrition and wellbeing with a care professional." },
   "birth-preparation": { src: "/images/services/service4.jpg", alt: "An expectant couple practises calm breathing with a childbirth educator." },
-  "normal-birth-delivery": { src: "/images/services/service5.jpg", alt: "A pregnant woman receives reassurance from her partner and a care professional during labour." },
+  "normal-birth-delivery": { src: "/images/services/normal-birth-labour-portrait.webp", alt: "A woman receives support from her care team during labour." },
   "vbac": { src: "/images/services/faq.jpg", alt: "An expectant couple discusses birth options with a clinician." },
-  "postpartum-care": { src: "/images/services/service5.jpg", alt: "A resting new mother talks with a clinician about her recovery." },
-  "lactation": { src: "/images/services/service3.jpg", alt: "A mother holds her newborn during a feeding-support consultation." },
-  "newborn-pediatric-care": { src: "/images/services/service3.jpg", alt: "Parents hold their newborn during a conversation with a paediatric clinician." },
-  "connected-care": { src: "/images/services/service3.jpg", alt: "Three care professionals discuss care together around a table." },
+  "postpartum-care": { src: "/images/services/20260501_185044-200kb.jpg", alt: "A mother holds her newborn with a family member beside her." },
+  "lactation": { src: "/images/services/lactation-early-feeding-journey.jpg", alt: "A mother and newborn share a quiet feeding moment." },
+  "newborn-pediatric-care": { src: "/images/services/newborn-first-visit-v1.webp", alt: "A newborn attends a first visit with a care professional." },
+  "connected-care": { src: "/images/services/EXP01035-200kb.jpg", alt: "A clinician talks with a patient during a care visit." },
   // Care Finder 3-column "doorways into care" imagery
   "care-finder-your-health": {
     src: "/images/services/service2.jpg",

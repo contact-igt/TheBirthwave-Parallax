@@ -2,11 +2,12 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/lucide";
 import type { DoctorContent } from "@/content/doctors-content";
 import {
   doctorsHero,
   doctorsJourneyIntro,
+  hasDoctorProfilePage,
   multidisciplinaryCare,
   whoShouldYouConsult,
   doctorsAppointmentCta,
@@ -15,7 +16,6 @@ import {
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { CtaLink } from "@/components/ui/cta-link";
 import { Button } from "@/components/ui/button";
-import { DoctorsEnquiryForm } from "@/components/sections/doctors/doctors-enquiry-form";
 import { accentVar } from "@/lib/accent-tint";
 import { cx } from "@/lib/cx";
 
@@ -80,16 +80,18 @@ function ParallaxLayer({
 function DoctorActions({ doctor, align = "left" }: { doctor: DoctorContent; align?: "left" | "right" }) {
   return (
     <div className={cx("mt-8 flex flex-wrap items-center gap-x-7 gap-y-3", align === "right" && "justify-end")}>
-      <Link
-        href={`/doctors/${doctor.slug}`}
-        className="group inline-flex items-center gap-1.5 font-body text-base font-semibold text-terracotta-deep transition-colors duration-[var(--duration-fast)] hover:text-ink"
-      >
-        <span className="border-b border-current/40 pb-0.5 group-hover:border-current">View Profile</span>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-signature)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
-      </Link>
+      {hasDoctorProfilePage(doctor.slug) ? (
+        <Link
+          href={`/doctors/${doctor.slug}`}
+          className="group inline-flex items-center gap-1.5 font-body text-base font-semibold text-terracotta-deep transition-colors duration-[var(--duration-fast)] hover:text-ink"
+        >
+          <span className="border-b border-current/40 pb-0.5 group-hover:border-current">View Profile</span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-signature)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </Link>
+      ) : null}
       <CtaLink href={APPOINTMENT_HREF}>Book Appointment</CtaLink>
     </div>
   );
@@ -549,7 +551,11 @@ export function FormScene() {
           <p className="mt-4 text-base leading-[var(--leading-relaxed)] text-ink-soft">{doctorsEnquiryForm.supporting}</p>
         </ParallaxLayer>
 
-        <DoctorsEnquiryForm compact />
+        <div>
+          <Button href={doctorsEnquiryForm.cta.href} variant="primary">
+            {doctorsEnquiryForm.cta.label}
+          </Button>
+        </div>
       </div>
     </div>
   );

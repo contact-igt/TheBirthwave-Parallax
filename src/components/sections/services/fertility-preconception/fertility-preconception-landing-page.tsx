@@ -10,6 +10,8 @@ import { FertilityFaq } from "./fertility-preconception-faq";
 import { FertilityRelatedCare } from "./fertility-preconception-related-care";
 import { FertilityEnquiry, FertilityMobileEnquiryBar } from "./fertility-preconception-enquiry";
 import styles from "./fertility-preconception.module.css";
+import { FertilityPageMotion } from "./fertility-page-motion";
+import { ServiceVideosSection } from "../shared/service-videos-section";
 
 /**
  * Fertility & Preconception landing page — 11 sections:
@@ -27,7 +29,8 @@ import styles from "./fertility-preconception.module.css";
  */
 export function FertilityPreconceptionLandingPage() {
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-fertility-page>
+      <FertilityPageMotion />
       <FertilityHero />
       <FertilityWho />
       <FertilityCovers />
@@ -36,6 +39,7 @@ export function FertilityPreconceptionLandingPage() {
       <FertilityClinician />
       <FertilityFirstConsultation />
       <FertilityVisit />
+      <ServiceVideosSection slug="fertility-preconception" />
       <FertilityFaq />
       <FertilityRelatedCare />
       <FertilityEnquiry />

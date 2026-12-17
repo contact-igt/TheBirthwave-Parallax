@@ -1,40 +1,66 @@
-﻿import { gynaecologyCovers } from "@/content/pages/gynaecology";
-import { GynaecologyImage } from "./gynaecology-image";
+import {
+  Activity,
+  Compass,
+  Droplet,
+  Flower2,
+  Info,
+  ShieldCheck,
+  Sprout,
+  Sun,
+  UserCheck,
+} from "@/components/ui/lucide";
+import { gynaecologyCareAreas } from "@/content/pages/gynaecology";
 import { GynaecologyReveal } from "./gynaecology-reveal";
+import styles from "./gynaecology-page.module.css";
+import { GynaecologyCareCard } from "./gynaecology-care-card";
+import { GynaecologyCareCarousel } from "./gynaecology-care-carousel";
+
+const CARE_ICONS = {
+  droplet: Droplet,
+  sprout: Sprout,
+  activity: Activity,
+  flower: Flower2,
+  userHeart: UserCheck,
+  sun: Sun,
+  shield: ShieldCheck,
+  compass: Compass,
+} as const;
 
 /**
- * Section 3 — What The Consultation Covers. Image beside a stacked
- * four-step numbered list, matching `pregnancy-antenatal-care-includes.tsx`'s
- * own numbered-steps composition. No specific test, scan or investigation
- * is named — step 04 explicitly leaves the next step to the clinician's own
- * explanation.
+ * Section 03 — Our Areas of Care ("What Your Care May Include").
  */
 export function GynaecologyCovers() {
   return (
-    <section id="gynaecology-covers" aria-labelledby="gynaecology-covers-heading" className="relative isolate scroll-mt-[var(--header-height)] bg-paper section-pad">
+    <section
+      id="gynaecology-care-areas"
+      aria-labelledby="gynaecology-care-areas-heading"
+      className={`relative isolate scroll-mt-[calc(var(--header-height)+1rem)] border-t border-[var(--color-border)] ${styles.sectionCompact} ${styles.careAreasBackdrop}`}
+    >
       <GynaecologyReveal className="container-birthwave">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <GynaecologyImage imageKey="consultation" corner="bl" aspect="aspect-[4/5]" />
-
-          <div className="max-w-xl">
-            <p className="eyebrow">{gynaecologyCovers.eyebrow}</p>
-            <h2 id="gynaecology-covers-heading" className="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink">
-              {gynaecologyCovers.heading}
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-10">
+          <div>
+            <p className="eyebrow">{gynaecologyCareAreas.eyebrow}</p>
+            <h2
+              id="gynaecology-care-areas-heading"
+              className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.8vw,2.6rem)] leading-[1.1] font-semibold tracking-[var(--tracking-tight)] text-ink"
+            >
+              {gynaecologyCareAreas.heading}
             </h2>
-
-            <div className="mt-8 flex flex-col">
-              {gynaecologyCovers.steps.map((step) => (
-                <div key={step.number} className="flex gap-4 border-t border-[var(--color-border)] py-6 first:border-t-0 first:pt-2">
-                  <span className="mt-0.5 font-body text-sm text-terracotta-deep">{step.number}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-[var(--leading-relaxed)] text-ink-soft">{step.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
+          <p className="max-w-xl text-sm leading-[1.65] text-ink-soft sm:text-[0.9375rem] lg:justify-self-end">
+            {gynaecologyCareAreas.intro}
+          </p>
         </div>
+
+        <GynaecologyCareCarousel cards={gynaecologyCareAreas.items.map((item) => {
+            const Icon = CARE_ICONS[item.icon];
+            return <GynaecologyCareCard key={item.number} item={item} number={item.number} icon={<Icon className="size-4" strokeWidth={1.75} />} />;
+          })} />
+
+        <p className={`mt-6 max-w-2xl ${styles.guidanceNote}`}>
+          <Info aria-hidden="true" />
+          <span>{gynaecologyCareAreas.supportingNote}</span>
+        </p>
       </GynaecologyReveal>
     </section>
   );

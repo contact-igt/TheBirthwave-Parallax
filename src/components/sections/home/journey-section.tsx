@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 import { journey } from "@/content/site-content";
 import { CtaLink } from "@/components/ui/cta-link";
 import { useReducedMotion } from "@/motion/reduced-motion";
+import { scheduleAfterInteractive } from "@/motion/after-interactive";
 import { cx } from "@/lib/cx";
-import { ensureScrollTriggerRegistered, gsap, ScrollTrigger } from "@/motion/gsap-scroll";
 import { getJourneyThreadEntryX } from "./journey-thread";
 
 /**
@@ -194,12 +194,13 @@ export function JourneySection() {
     layout();
 
     let raf = 0;
+    let refreshScrollTrigger: (() => void) | null = null;
     const ro = new ResizeObserver(() => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const before = lastSize;
         layout();
-        if (!reducedMotion && lastSize !== before) ScrollTrigger.refresh();
+        if (!reducedMotion && lastSize !== before) refreshScrollTrigger?.();
       });
     });
     ro.observe(wrapper);
@@ -215,127 +216,138 @@ export function JourneySection() {
 
     if (reducedMotion) return cleanupGeometry;
 
-    ensureScrollTriggerRegistered();
-    const ctx = gsap.context(() => {
-      // One ScrollTrigger for the whole route.
-      const state = { p: 0 };
-      gsap.to(state, {
-        p: 1,
-        ease: "none",
-        onUpdate: () => apply(state.p),
-        scrollTrigger: {
-          trigger: wrapper,
-          start: "top 70%",
-          end: "bottom 70%",
-          scrub: 0.6,
-        },
-      });
+    let cancelled = false;
+    let ctx: { revert: () => void } | undefined;
 
-      // Lead-in draws as the section rises, finishing as the route starts.
-      const leadState = { p: 0 };
-      gsap.to(leadState, {
-        p: 1,
-        ease: "none",
-        onUpdate: () => applyLead(leadState.p),
-        scrollTrigger: {
-          trigger: wrapper.closest("section") ?? wrapper,
-          start: "top bottom",
-          endTrigger: wrapper,
-          end: "top 70%",
-          scrub: 0.4,
-        },
-      });
+    const cancelSchedule = scheduleAfterInteractive(() => {
+      void import("@/motion/gsap-scroll").then(({ ensureScrollTriggerRegistered, gsap, ScrollTrigger, DESKTOP_QUERY: GSAP_MQ }) => {
+      if (cancelled) return;
+      ensureScrollTriggerRegistered();
+      refreshScrollTrigger = () => ScrollTrigger.refresh();
+      ctx = gsap.context(() => {
+        // One ScrollTrigger for the whole route.
+        const state = { p: 0 };
+        gsap.to(state, {
+          p: 1,
+          ease: "none",
+          onUpdate: () => apply(state.p),
+          scrollTrigger: {
+            trigger: wrapper,
+            start: "top 70%",
+            end: "bottom 70%",
+            scrub: 0.6,
+          },
+        });
 
-      // Step reveals + photo micro-parallax, per breakpoint.
-      const intro = introRef.current;
-      const mm = gsap.matchMedia();
-      const addReveals = (cfg: (typeof REVEAL)[keyof typeof REVEAL], parallax: boolean) => {
-        if (intro) {
-          gsap.fromTo(
-            intro,
-            { autoAlpha: 0, y: 20 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              ease: "power2.out",
-              scrollTrigger: { trigger: intro, start: "top 88%", end: "top 66%", scrub: REVEAL_SCRUB },
-            },
-          );
-        }
-        steps.forEach((step) => {
-          const imageCell = step.querySelector<HTMLElement>("[data-journey-image]");
-          const card = step.querySelector<HTMLElement>("[data-journey-card]");
-          const photo = step.querySelector<HTMLElement>("[data-journey-photo]");
-          const textCell = step.querySelector<HTMLElement>("[data-journey-text-block]");
-          const textParts = step.querySelectorAll<HTMLElement>("[data-journey-text]");
-          if (!imageCell || !card || !textCell) return;
-          const fromSide = imageCell.dataset.side === "left" ? -1 : 1;
+        // Lead-in draws as the section rises, finishing as the route starts.
+        const leadState = { p: 0 };
+        gsap.to(leadState, {
+          p: 1,
+          ease: "none",
+          onUpdate: () => applyLead(leadState.p),
+          scrollTrigger: {
+            trigger: wrapper.closest("section") ?? wrapper,
+            start: "top bottom",
+            endTrigger: wrapper,
+            end: "top 70%",
+            scrub: 0.4,
+          },
+        });
 
-          // Photo: in from its own side, settling as its cell rises from 78% to 52% of the viewport.
-          gsap.fromTo(
-            card,
-            { autoAlpha: 0, x: cfg.imageX * fromSide, y: cfg.imageY, scale: cfg.imageScale },
-            {
-              autoAlpha: 1,
-              x: 0,
-              y: 0,
-              scale: 1,
-              ease: "power2.out",
-              scrollTrigger: { trigger: imageCell, start: "top 78%", end: "top 52%", scrub: REVEAL_SCRUB },
-            },
-          );
-          // Copy follows: label, then heading, then body. Stable one-time reveal keeps text rock-solid to read.
-          gsap.fromTo(
-            textParts,
-            { autoAlpha: 0, y: 12 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.55,
-              ease: "power2.out",
-              stagger: 0.08,
-              scrollTrigger: { trigger: textCell, start: "top 80%", toggleActions: "play none none reverse" },
-            },
-          );
-          if (parallax && photo) {
+        // Step reveals + photo micro-parallax, per breakpoint.
+        const intro = introRef.current;
+        const mm = gsap.matchMedia();
+        const addReveals = (cfg: (typeof REVEAL)[keyof typeof REVEAL], parallax: boolean) => {
+          if (intro) {
             gsap.fromTo(
-              photo,
-              { scale: PHOTO_PARALLAX.scale, yPercent: -PHOTO_PARALLAX.yPercent },
+              intro,
+              { autoAlpha: 0, y: 20 },
               {
-                yPercent: PHOTO_PARALLAX.yPercent,
+                autoAlpha: 1,
+                y: 0,
+                ease: "power2.out",
+                scrollTrigger: { trigger: intro, start: "top 88%", end: "top 66%", scrub: REVEAL_SCRUB },
+              },
+            );
+          }
+          steps.forEach((step) => {
+            const imageCell = step.querySelector<HTMLElement>("[data-journey-image]");
+            const card = step.querySelector<HTMLElement>("[data-journey-card]");
+            const photo = step.querySelector<HTMLElement>("[data-journey-photo]");
+            const textCell = step.querySelector<HTMLElement>("[data-journey-text-block]");
+            const textParts = step.querySelectorAll<HTMLElement>("[data-journey-text]");
+            if (!imageCell || !card || !textCell) return;
+            const fromSide = imageCell.dataset.side === "left" ? -1 : 1;
+
+            // Photo: in from its own side, settling as its cell rises from 78% to 52% of the viewport.
+            gsap.fromTo(
+              card,
+              { autoAlpha: 0, x: cfg.imageX * fromSide, y: cfg.imageY, scale: cfg.imageScale },
+              {
+                autoAlpha: 1,
+                x: 0,
+                y: 0,
+                scale: 1,
+                ease: "power2.out",
+                scrollTrigger: { trigger: imageCell, start: "top 78%", end: "top 52%", scrub: REVEAL_SCRUB },
+              },
+            );
+            // Copy follows: label, then heading, then body. Stable one-time reveal keeps text rock-solid to read.
+            gsap.fromTo(
+              textParts,
+              { autoAlpha: 0, y: 12 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.55,
+                ease: "power2.out",
+                stagger: 0.08,
+                scrollTrigger: { trigger: textCell, start: "top 80%", toggleActions: "play none none reverse" },
+              },
+            );
+            if (parallax && photo) {
+              gsap.fromTo(
+                photo,
+                { scale: PHOTO_PARALLAX.scale, yPercent: -PHOTO_PARALLAX.yPercent },
+                {
+                  yPercent: PHOTO_PARALLAX.yPercent,
+                  ease: "none",
+                  scrollTrigger: { trigger: imageCell, start: "top bottom", end: "bottom top", scrub: true },
+                },
+              );
+            }
+          });
+        };
+        mm.add(GSAP_MQ, () => {
+          addReveals(REVEAL.desktop, true);
+          const bgDrift = bgDriftRef.current;
+          if (bgDrift) {
+            gsap.fromTo(
+              bgDrift,
+              { y: -10 },
+              {
+                y: 10,
                 ease: "none",
-                scrollTrigger: { trigger: imageCell, start: "top bottom", end: "bottom top", scrub: true },
+                scrollTrigger: {
+                  trigger: wrapper,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
               },
             );
           }
         });
-      };
-      mm.add(DESKTOP_QUERY, () => {
-        addReveals(REVEAL.desktop, true);
-        const bgDrift = bgDriftRef.current;
-        if (bgDrift) {
-          gsap.fromTo(
-            bgDrift,
-            { y: -10 },
-            {
-              y: 10,
-              ease: "none",
-              scrollTrigger: {
-                trigger: wrapper,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
-        }
-      });
-      mm.add("(min-width: 768px) and (max-width: 1023px)", () => addReveals(REVEAL.tablet, true));
-      mm.add("(max-width: 767px)", () => addReveals(REVEAL.mobile, false));
-    }, wrapper);
+        mm.add("(min-width: 768px) and (max-width: 1023px)", () => addReveals(REVEAL.tablet, true));
+        mm.add("(max-width: 767px)", () => addReveals(REVEAL.mobile, false));
+      }, wrapper);
+    });
+    });
 
     return () => {
-      ctx.revert();
+      cancelled = true;
+      cancelSchedule();
+      ctx?.revert();
       cleanupGeometry();
     };
   }, [reducedMotion]);
@@ -367,7 +379,6 @@ export function JourneySection() {
                 fill
                 sizes="(min-width: 1024px) 30vw, 36vw"
                 className="object-cover object-left"
-                priority
               />
               {/* Soft ivory veil to soften coral area */}
               <div
@@ -389,7 +400,6 @@ export function JourneySection() {
                 fill
                 sizes="(min-width: 1024px) 30vw, 36vw"
                 className="object-cover object-right"
-                priority
               />
               {/* Soft ivory veil to soften sky-blue/pearl area */}
               <div
@@ -578,7 +588,7 @@ function JourneyStage({ index, stage }: { index: number; stage: (typeof journey.
         </p>
         {stage.cta && (
           <div data-journey-text className="mt-6 lg:mt-7">
-            <CtaLink href={stage.cta.href} className="text-base">
+            <CtaLink href={stage.cta.href} prefetch={false} className="text-base">
               {stage.cta.label}
             </CtaLink>
           </div>

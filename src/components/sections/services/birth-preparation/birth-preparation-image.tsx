@@ -41,7 +41,7 @@ export function BirthPrepImage({
   const driftRef = useParallax<HTMLDivElement>({ factor: 0.05, maxOffsetPx: 12, minViewportWidth: 1024 });
 
   return (
-    <div className={cx("relative overflow-hidden bg-paper-dim", aspect, CORNER_CLASSES[corner], className)}>
+    <div data-service-motion-image className={cx("relative overflow-hidden bg-paper-dim", aspect, CORNER_CLASSES[corner], className)}>
       <div
         ref={drift ? driftRef : undefined}
         style={drift ? { transform: "translate3d(0, var(--parallax-y, 0px), 0)" } : undefined}

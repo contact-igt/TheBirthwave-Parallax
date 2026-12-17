@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../thebirthwave.in-audit";
 @import "../styles/tokens.css";
 
 /* Bridge design tokens into Tailwind v4's theme so utilities like
@@ -261,6 +262,7 @@ svg {
   font-weight: 600;
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
+  line-height: var(--leading-normal);
   text-transform: uppercase;
   color: var(--color-terracotta-deep);
 }
@@ -349,5 +351,28 @@ svg {
   .hero-focal-point {
     object-position: var(--focal-desktop, center);
   }
+}
+
+/* Keep Caesarean preference icon badges high contrast during card hover/focus. */
+#caesarean-preferences .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon,
+#caesarean-considerations .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon {
+  background: var(--color-terracotta-deep) !important;
+  transform: none;
+}
+
+#caesarean-preferences .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon-svg,
+#caesarean-considerations .caesarean-factor-card:is(:hover, :focus-within) .caesarean-factor-icon-svg {
+  color: var(--color-paper) !important;
+  stroke: var(--color-paper) !important;
+}
+
+#vbac-assessment .group:is(:hover, :focus-within) .vbac-assessment-icon {
+  background: var(--color-terracotta-deep) !important;
+  color: var(--color-paper) !important;
+}
+
+#vbac-assessment .group:is(:hover, :focus-within) .vbac-assessment-icon-svg {
+  color: var(--color-paper) !important;
+  stroke: var(--color-paper) !important;
 }
 

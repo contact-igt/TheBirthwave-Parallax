@@ -8,14 +8,14 @@
 
 export const caesareanBirthImagery = {
   hero: {
-    src: "/images/services/heroservice.jpg",
-    alt: "A woman sits in a warm, calm care setting while considering her birth journey.",
-    objectPosition: "70% 36%",
+    src: "/images/banner/image10.jpg.jpeg",
+    alt: "A maternity care team supports a Caesarean birth in a hospital operating room.",
+    objectPosition: "20% 30%",
     gradient: "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 82%, var(--color-sky) 18%), color-mix(in srgb, var(--color-terracotta) 68%, var(--color-paper) 32%))",
   },
   consultation: {
-    src: "/images/services/service5.jpg",
-    alt: "A calm maternity-care consultation about birth planning and recovery.",
+    src: "/images/services/20260512_115939-200kb.jpg",
+    alt: "A newborn is cared for by the maternity team after a Caesarean birth.",
     objectPosition: "50% 38%",
   },
   faq: {
@@ -25,10 +25,10 @@ export const caesareanBirthImagery = {
   },
   backgrounds: {
     understanding: "/images/natural-birth/natural-birth-approach-background-v1.png",
-    considerations: "/images/natural-birth/natural-birth-flexibility-background-v1.png",
+    considerations: "/images/services/caesarean-preferences-background-v1.png",
     preparation: "/images/services/birth-prep-starting-point-background-v1.png",
     during: "/images/natural-birth/natural-birth-journey-background-v1.png",
-    preferences: "/images/natural-birth/natural-birth-preferences-background-v1.png",
+    preferences: "/images/services/caesarean-preferences-background-v1.png",
     recovery: "/images/natural-birth/natural-birth-clinician-background-v1.png",
     consultation: "/images/services/birth-prep-learning-experience-background-v1.png",
     clinician: "/images/natural-birth/natural-birth-clinician-background-v1.png",
@@ -37,7 +37,8 @@ export const caesareanBirthImagery = {
 
 export const caesareanBirthHero = {
   eyebrow: "CAESAREAN BIRTH & DELIVERY CARE",
-  heading: "Caesarean Birth",
+  heading: ["Caesarean", "Birth"] as const,
+  seoH1: "Caesarean Delivery (C-Section) in Chennai",
   supportingHeadline:
     "A different way to give birth. The same need for care, understanding and support.",
   body: [
@@ -137,7 +138,7 @@ export const caesareanBirthRecovery = {
     { title: "Follow-Up Care", body: "Postnatal reviews help assess healing, discuss symptoms and guide your return to everyday activities." },
   ],
   riskNote: "Caesarean Birth carries risks, including infection, bleeding, blood clots and possible implications for future pregnancies. These should be discussed during informed consent. Seek urgent medical assessment for heavy bleeding, breathing difficulty, significant leg swelling or signs of serious infection.",
-  cta: { label: "EXPLORE POSTPARTUM RECOVERY & CARE ↗", href: "/services/postpartum-care" },
+  cta: { label: "EXPLORE POSTPARTUM RECOVERY & CARE ↗", href: "/services#postpartum-care" },
 } as const;
 
 export const caesareanBirthConsultation = {
@@ -161,7 +162,7 @@ export const caesareanBirthClinician = {
     credentials: "MBBS, DNB – Obstetrics & Gynaecology",
     role: "Founder · Obstetrician & Gynaecologist",
     specialty: "Pregnancy Care · Natural Birth · VBAC · Birth Planning",
-    photo: "/images/doctors/dr-santoshi-web.jpg",
+    photo: "/images/web-ready/founder-clinician-portrait.webp",
     paragraphs: [
       "Dr. Santoshi discusses your pregnancy, medical history and birth preferences to help you understand the options relevant to your care.",
       "For women considering Caesarean Birth, consultation includes understanding the reasons for surgery, preparation, recovery and future pregnancy considerations.",
@@ -220,9 +221,9 @@ export const caesareanBirthRelatedCare = {
     { title: "Pregnancy & Antenatal Care ↗", description: "Pregnancy monitoring, consultations and preparation.", href: "/services/pregnancy-antenatal-care" },
     { title: "Birth Preparation & Childbirth Education ↗", description: "Understand labour, birth options, birth preferences and newborn care.", href: "/services/birth-preparation" },
     { title: "Natural Birth ↗", description: "Learn about supporting physiological labour when clinically appropriate.", href: "/services/natural-birth" },
-    { title: "Vaginal Delivery ↗", description: "Explore vaginal birth and individual birth planning.", href: "/services/normal-birth-delivery" },
+    { title: "Vaginal Delivery ↗", description: "Explore vaginal birth and individual birth planning.", href: "/contact?service=vaginal-birth#contact-form" },
     { title: "VBAC (Vaginal Birth After Caesarean) ↗", description: "Understand birth options following a previous Caesarean.", href: "/services/vbac" },
-    { title: "Postpartum Recovery & Care ↗", description: "Support for physical recovery, lactation and emotional wellbeing after childbirth.", href: "/services/postpartum-care" },
-    { title: "Newborn & Paediatric Care ↗", description: "Medical care and guidance for your newborn's health and development.", href: "/services/newborn-pediatric-care" },
+    { title: "Postpartum Recovery & Care ↗", description: "Support for physical recovery, lactation and emotional wellbeing after childbirth.", href: "/services#postpartum-care" },
+    { title: "Newborn & Paediatric Care ↗", description: "Medical care and guidance for your newborn's health and development.", href: "/services#newborn-care" },
   ],
 } as const;

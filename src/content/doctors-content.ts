@@ -30,8 +30,18 @@ export interface DoctorContent {
    * confirmed team member has a qualification on record (Dr Adithi Nair,
    * Rakshitha, Coach Tilak) — omitted, never invented. */
   credentials?: string;
+  /** Confirmed academic/clinical qualifications displayed on `/doctors/[slug]`. */
+  qualifications?: string;
   /** Experience supplied by the clinic, displayed without inferring a start date. */
   experience?: string;
+  /** Verified years in practice displayed on `/doctors/[slug]`. */
+  yearsInPractice?: string;
+  /** Confirmed clinical areas or conditions treated on `/doctors/[slug]`. */
+  conditionsTreated?: readonly string[];
+  /** Confirmed consultation languages; unset until confirmed by clinic. */
+  languages?: readonly string[];
+  /** Confirmed hospital affiliations where they deliver; unset until confirmed. */
+  hospitals?: readonly string[];
   role: string;
   /** A secondary descriptor beyond the main role — the Founder's own
    * "Special focus" and Sheethal Sathya's own "Additional" line are the
@@ -136,6 +146,30 @@ export const doctors: DoctorContent[] = [
     slug: "dr-santoshi-nandigam",
     name: "Dr. Santoshi Nandigam",
     credentials: "MBBS, DNB – Obstetrics & Gynaecology",
+    qualifications: "MBBS, DNB – Obstetrics & Gynaecology",
+    // TODO(clinic): confirm yearsInPractice, languages, and hospitals for Dr. Santoshi Nandigam.
+    conditionsTreated: [
+      "Gynaecology & Women's Wellness",
+      "Holistic Fertility & Preconception",
+      "Pregnancy & Antenatal Care",
+      "Natural Birth & VBAC",
+    ],
+    relatedCareSlugs: [
+      "gynaecology",
+      "fertility-preconception",
+      "pregnancy-antenatal-care",
+      "normal-birth-delivery",
+      "caesarean-birth",
+      "vbac",
+      "birth-preparation",
+      "postpartum-care",
+      "vaginismus",
+    ],
+    careAreas: [
+      "Obstetrics & Gynaecology",
+      "Fertility & Preconception",
+      "Natural Birth & VBAC",
+    ],
     role: "Founder · Obstetrician & Gynaecologist",
     specialFocus: "Natural Birth & VBAC Specialist · Holistic Fertility Coach",
     bio: "The Birthwave is designed as one continuous care journey, with space for questions, preferences, preparation and follow-up — across pregnancy, birth and recovery.",
@@ -145,7 +179,7 @@ export const doctors: DoctorContent[] = [
     description:
       "The Birthwave is designed as one continuous care journey, with space for questions, preferences, preparation and follow-up — across pregnancy, birth and recovery.",
     photo: {
-      src: "/images/doctors/dr-santoshi-web.jpg",
+      src: "/images/web-ready/founder-clinician-portrait.webp",
       alt: "Dr. Santoshi Nandigam",
       placeholderLabel: "Dr. Santoshi Nandigam",
     },
@@ -154,13 +188,15 @@ export const doctors: DoctorContent[] = [
   {
     slug: "dr-deepika-sivathanu",
     name: "Dr. Deepika Sivathanu",
-    credentials: "MBBS, MD – Pediatrics",
+    credentials: "MBBS, MD — Paediatrics",
+    qualifications: "MBBS, MD — Paediatrics",
+    // TODO(clinic): confirm yearsInPractice, conditionsTreated, languages, and hospitals for Dr. Deepika Sivathanu.
     role: "Paediatrician",
-    relatedCareSlugs: ["newborn-pediatric-care"],
+    relatedCareSlugs: ["newborn-pediatric-care", "lactation", "birth-preparation"],
     careAreas: ["Newborn & Pediatric Care"],
     description: null,
     photo: {
-      src: "/images/doctors/dr-deepika.PNG",
+      src: "/images/doctors/dr-deepika.webp",
       alt: "Dr. Deepika Sivathanu",
       placeholderLabel: "Dr. Deepika Sivathanu",
     },
@@ -170,8 +206,15 @@ export const doctors: DoctorContent[] = [
     slug: "dr-amudha-varshini",
     name: "Dr. Amudha Varshini",
     credentials: "BNYS",
+    qualifications: "BNYS",
+    // TODO(clinic): confirm yearsInPractice, conditionsTreated, languages, and hospitals for Dr. Amudha Varshini.
     role: "Naturopathy & Yoga · Prenatal & Postpartum Yoga Specialist",
-    relatedCareSlugs: ["pregnancy-antenatal-care", "birth-preparation", "postpartum-care"],
+    // TODO(clinic): add "prenatal-yoga-chennai" once approved and added to INDEXABLE_SERVICE_SLUGS.
+    relatedCareSlugs: [
+      "pregnancy-antenatal-care",
+      "birth-preparation",
+      "postpartum-care",
+    ],
     careAreas: ["Pregnancy & Antenatal Care", "Birth Preparation", "Postpartum Recovery"],
     description: null,
     photo: {
@@ -184,13 +227,14 @@ export const doctors: DoctorContent[] = [
   {
     slug: "dr-adithi-nair",
     name: "Dr. Adithi Nair",
-    // No qualification provided — not invented, per the brief.
+    // TODO(clinic): confirm qualifications, yearsInPractice, languages, and hospitals for Dr. Adithi Nair.
     role: "Pelvic Floor Therapy · Vaginismus Coach",
+    conditionsTreated: ["Vaginismus", "Pelvic floor therapy"],
     relatedCareSlugs: ["vaginismus", "postpartum-care"],
     careAreas: ["Vaginismus & Intimate Wellness", "Postpartum Recovery"],
     description: null,
     photo: {
-      src: "/images/doctors/Dr_Adithi_Nair.jpg",
+      src: "/images/doctors/dr-adithinair-new.jpg",
       alt: "Dr. Adithi Nair",
       placeholderLabel: "Dr. Adithi Nair",
     },
@@ -200,6 +244,17 @@ export const doctors: DoctorContent[] = [
     slug: "dr-sarvesh-sattanathan",
     name: "Dr. Sarvesh Sattanathan",
     credentials: "MBBS, MD",
+    qualifications: "MBBS, MD (Kasturba Medical College, Mangalore, Manipal University)",
+    yearsInPractice: "10+ years",
+    // TODO(clinic): confirm languages and hospitals for Dr. Sarvesh Sattanathan.
+    conditionsTreated: [
+      "Interventional pain management",
+      "Palliative care",
+      "Labour analgesia",
+      "Paediatric & transplant anaesthesia",
+      "Difficult airway & perioperative optimisation",
+    ],
+    relatedCareSlugs: ["normal-birth-delivery", "caesarean-birth", "newborn-pediatric-care"],
     role: "Consultant Anaesthesiologist & Critical Care Physician",
     specialFocus: "Anaesthesia · Critical Care · Pain and Palliative Medicine",
     description: "He specialises in interventional pain management and palliative care.",
@@ -217,6 +272,8 @@ export const doctors: DoctorContent[] = [
   {
     slug: "sheethal-sathya",
     name: "Sheethal Sathya",
+    qualifications: "DONA-certified Birth Doula, Lactation Counsellor",
+    // TODO(clinic): confirm yearsInPractice, conditionsTreated, languages, and hospitals for Sheethal Sathya.
     role: "DONA-certified Birth Doula, Lactation Counsellor",
     specialFocus: "Childbirth Educator · Lactation Consultant",
     relatedCareSlugs: ["birth-preparation", "lactation", "pregnancy-antenatal-care"],
@@ -233,8 +290,10 @@ export const doctors: DoctorContent[] = [
     slug: "deepa",
     name: "Deepa",
     credentials: "M.Sc Psychology",
+    qualifications: "M.Sc Psychology",
+    // TODO(clinic): confirm yearsInPractice, conditionsTreated, languages, and hospitals for Deepa.
     role: "Mental Health Expert",
-    relatedCareSlugs: ["mental-health"],
+    relatedCareSlugs: ["mental-emotional-wellbeing"],
     careAreas: ["Mental Health"],
     description: null,
     photo: {
@@ -247,6 +306,7 @@ export const doctors: DoctorContent[] = [
   {
     slug: "rakshitha",
     name: "Rakshitha",
+    // TODO(clinic): confirm qualifications, yearsInPractice, conditionsTreated, languages, and hospitals for Rakshitha.
     role: "School Psychology",
     description: null,
     photo: {
@@ -259,6 +319,7 @@ export const doctors: DoctorContent[] = [
   {
     slug: "coach-tilak",
     name: "Coach Tilak",
+    // TODO(clinic): confirm qualifications, yearsInPractice, conditionsTreated, languages, and hospitals for Coach Tilak.
     role: "Strength & Conditioning",
     description: null,
     photo: {
@@ -271,6 +332,7 @@ export const doctors: DoctorContent[] = [
   {
     slug: "sherene",
     name: "Sherene",
+    // TODO(clinic): confirm qualifications, yearsInPractice, conditionsTreated, languages, and hospitals for Sherene.
     role: "Nutritionist",
     relatedCareSlugs: ["nutrition-emotional-wellbeing"],
     careAreas: ["Nutrition & Emotional Well-being"],
@@ -283,6 +345,22 @@ export const doctors: DoctorContent[] = [
     team: "allied",
   },
 ];
+
+/** Profiles shown in the public doctors directory. Other clinicians remain
+ * available on their individual profile routes and relevant service pages. */
+export const doctorsDirectoryRoster: DoctorContent[] = doctors.filter((doctor) =>
+  ["dr-santoshi-nandigam", "dr-deepika-sivathanu"].includes(doctor.slug),
+);
+
+export const PUBLIC_DOCTOR_PROFILE_SLUG = "dr-santoshi-nandigam";
+
+export function hasDoctorProfilePage(slug: string): boolean {
+  return slug === PUBLIC_DOCTOR_PROFILE_SLUG;
+}
+
+export function isDoctorProfileHref(href: string): boolean {
+  return href === `/doctors/${PUBLIC_DOCTOR_PROFILE_SLUG}`;
+}
 
 export function getDoctorBySlug(slug: string): DoctorContent | undefined {
   return doctors.find((doctor) => doctor.slug === slug);
@@ -326,7 +404,7 @@ export const doctorsHero = {
     href: "#team-directory",
   },
   media: {
-    src: "/images/web-ready/birth.jpg",
+    src: "/images/web-ready/birth.webp",
     alt: "Doctor consultation with patient at The Birthwave",
   },
 } as const;
@@ -446,8 +524,8 @@ export const whoCanSupportGroups: WhoCanSupportGroup[] = whoCanSupportYourCare.g
     if (!doctor) throw new Error(`doctors-content.ts: whoCanSupportYourCare references unknown slug "${slug}"`);
     return doctor;
   });
-  return { label: group.label, members };
-});
+  return { label: group.label, members: members.filter((doctor) => doctorsDirectoryRoster.includes(doctor)) };
+}).filter((group) => group.members.length > 0);
 
 /**
  * "Multidisciplinary care" — the same "one continuous journey of care"
@@ -516,19 +594,7 @@ export const doctorsEnquiryForm = {
   headingLines: ["You don't need to know exactly", "who you need before reaching out."],
   supporting:
     "Tell The Birthwave team what you would like help with, and they can guide you toward the appropriate care pathway.",
-  fields: {
-    name: "Full name",
-    contact: "Email or phone number",
-    concern: "What would you like help with?",
-    message: "Anything else we should know?",
-  },
-  concernPlaceholder: "Select a starting point",
-  submitLabel: "Send Enquiry",
-  submittingLabel: "Sending…",
-  confirmation: {
-    heading: "Thank you.",
-    body: "We've received your details and will be in touch shortly.",
-  },
+  cta: { label: "Book a consultation", href: "/contact#contact-form" },
 } as const;
 
 export const founderSectionContent = {
