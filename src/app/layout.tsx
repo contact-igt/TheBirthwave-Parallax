@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { siteStructuredData } from "@/lib/structured-data";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { CHECKIN_ORIGIN_DEFAULT, isCheckinApp } from "@/lib/app-mode";
+import { CaptureLeadAttribution } from "@/lib/use-enquiry-submission";
 import Script from "next/script";
 
 // Both families are confirmed brand typography (Reference/Birthwave Brand
@@ -89,6 +90,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${plusJakartaSans.variable} ${cormorant.variable}`}
     >
       <body>
+        {!checkin && <CaptureLeadAttribution />}
          {!checkin && (
           <>
             <noscript>
