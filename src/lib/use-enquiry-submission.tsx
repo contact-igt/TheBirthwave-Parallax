@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type SubmissionStatus = "idle" | "submitting" | "submitted" | "error";
 
@@ -58,6 +58,14 @@ function getLeadAttribution(): LeadAttribution {
   }
 
   return attribution;
+}
+
+export function CaptureLeadAttribution() {
+  useEffect(() => {
+    getLeadAttribution();
+  }, []);
+
+  return null;
 }
 
 export function EnquirySubmissionNotice() {
