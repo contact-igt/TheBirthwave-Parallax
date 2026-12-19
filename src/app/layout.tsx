@@ -44,6 +44,9 @@ const siteMetadata: Metadata = {
   creator: "The Birthwave",
   publisher: "The Birthwave",
   category: "healthcare",
+  other: {
+    "facebook-domain-verification": "psjunheqzzoj9dzblnrzrn0khv6r20",
+  },
   robots: {
     index: true,
     follow: true,
