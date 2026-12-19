@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 type SubmissionStatus = "idle" | "submitting" | "submitted" | "error";
 
@@ -46,6 +46,14 @@ function getLeadAttribution(): LeadAttribution {
     }
   }
 
+  const hasUtmValues = ATTRIBUTION_FIELDS.slice(0, 5).some((field) => Boolean(attribution[field]));
+  const hasAdClickId = Boolean(attribution.gclid || attribution.fbclid);
+  if (!hasUtmValues && !hasAdClickId) {
+    attribution.utm_source = "direct";
+    attribution.utm_medium = "none";
+    attribution.utm_campaign = "none";
+  }
+
   if (hasCurrentCampaign || !attribution.landing_page) {
     attribution.landing_page = `${currentUrl.pathname}${currentUrl.search}`.slice(0, 500);
   }
@@ -58,14 +66,6 @@ function getLeadAttribution(): LeadAttribution {
   }
 
   return attribution;
-}
-
-export function CaptureLeadAttribution() {
-  useEffect(() => {
-    getLeadAttribution();
-  }, []);
-
-  return null;
 }
 
 export function EnquirySubmissionNotice() {
@@ -100,6 +100,9 @@ export function useEnquirySubmission(serviceCode: string) {
       );
       const hasConsentField = formData.has("consent");
       const consentValue = formData.get("consent");
+      const attribution = getLeadAttribution();
+
+      console.info("[Birthwave lead attribution]", attribution);
 
       try {
         const response = await fetch("/api/enquiries", {
@@ -109,11 +112,17 @@ export function useEnquirySubmission(serviceCode: string) {
             ...values,
             serviceCode,
             page: window.location.pathname,
-            attribution: getLeadAttribution(),
+            attribution,
             consent: hasConsentField ? consentValue === "on" || consentValue === "true" : true,
           }),
         });
         const result = (await response.json()) as { ok?: boolean; error?: string };
+
+        console.info("[Birthwave enquiry response]", {
+          httpStatus: response.status,
+          ok: result.ok === true,
+          error: result.error || null,
+        });
 
         if (!response.ok || result.ok !== true) {
           throw new Error(result.error || "We could not send your enquiry. Please try again.");
@@ -122,6 +131,7 @@ export function useEnquirySubmission(serviceCode: string) {
         window.location.assign("/thank-you");
         return true;
       } catch (submissionError) {
+        console.error("[Birthwave enquiry failed]", submissionError);
         setError(
           submissionError instanceof Error
             ? submissionError.message

@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { siteStructuredData } from "@/lib/structured-data";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { CHECKIN_ORIGIN_DEFAULT, isCheckinApp } from "@/lib/app-mode";
-import { CaptureLeadAttribution } from "@/lib/use-enquiry-submission";
 import Script from "next/script";
 
 // Both families are confirmed brand typography (Reference/Birthwave Brand
@@ -90,9 +89,45 @@ export default function RootLayout({
       className={`${poppins.variable} ${plusJakartaSans.variable} ${cormorant.variable}`}
     >
       <body>
-        {!checkin && <CaptureLeadAttribution />}
          {!checkin && (
           <>
+            <Script id="capture-lead-attribution" strategy="beforeInteractive">
+              {`
+                (function () {
+                  var storageKey = "birthwave:lead-attribution";
+                  var fields = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
+
+                  try {
+                    var url = new URL(window.location.href);
+                    var attribution = {};
+
+                    try {
+                      attribution = JSON.parse(window.sessionStorage.getItem(storageKey) || "{}");
+                      if (!attribution || typeof attribution !== "object" || Array.isArray(attribution)) attribution = {};
+                    } catch (_) {
+                      attribution = {};
+                    }
+
+                    var hasCampaign = false;
+                    fields.forEach(function (field) {
+                      var value = url.searchParams.get(field);
+                      if (value && value.trim()) {
+                        attribution[field] = value.trim().slice(0, 255);
+                        if (field.indexOf("utm_") === 0) hasCampaign = true;
+                      }
+                    });
+
+                    if (hasCampaign || !attribution.landing_page) {
+                      attribution.landing_page = (url.pathname + url.search).slice(0, 500);
+                    }
+                    if (document.referrer) attribution.referrer = document.referrer.slice(0, 500);
+                    window.sessionStorage.setItem(storageKey, JSON.stringify(attribution));
+                  } catch (_) {
+                    // Attribution capture must never block the website.
+                  }
+                })();
+              `}
+            </Script>
             <noscript>
               <iframe
                 src="https://www.googletagmanager.com/ns.html?id=GTM-PW4F5S6P"

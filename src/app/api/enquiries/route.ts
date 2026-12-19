@@ -74,6 +74,14 @@ export async function POST(request: Request) {
   const service = clean(input.serviceHelp || input.careArea || input.concern, 500)
     || (serviceCode === "general-contact" ? GENERAL_CONTACT_SERVICE : serviceCode);
   const attribution = getAttribution(input);
+  const utmSource = clean(attribution.utm_source, 160);
+  const utmMedium = clean(attribution.utm_medium, 160);
+  const utmCampaign = clean(attribution.utm_campaign, 160);
+  const hasUtmValue = Boolean(
+    utmSource || utmMedium || utmCampaign || clean(attribution.utm_content, 160) || clean(attribution.utm_term, 160),
+  );
+  const hasAdClickId = Boolean(clean(attribution.gclid, 255) || clean(attribution.fbclid, 255));
+  const isDirectVisit = !hasUtmValue && !hasAdClickId;
   if (!ALLOWED_SERVICE_CODES.has(serviceCode) || !name || phone.replace(/\D/g, "").length < 7 || input.consent !== true) {
     return Response.json(
       { ok: false, error: "Please enter your name, a valid phone number, and consent before sending." },
@@ -106,9 +114,9 @@ export async function POST(request: Request) {
           creative: clean(attribution.creative, 160) || null,
           landing_page: clean(attribution.landing_page, 500) || clean(input.page, 500) || null,
           referrer: clean(attribution.referrer, 500) || null,
-          utm_source: clean(attribution.utm_source, 160) || null,
-          utm_medium: clean(attribution.utm_medium, 160) || null,
-          utm_campaign: clean(attribution.utm_campaign, 160) || null,
+          utm_source: utmSource || (isDirectVisit ? "direct" : null),
+          utm_medium: utmMedium || (isDirectVisit ? "none" : null),
+          utm_campaign: utmCampaign || (isDirectVisit ? "none" : null),
           utm_content: clean(attribution.utm_content, 160) || null,
           utm_term: clean(attribution.utm_term, 160) || null,
           gclid: clean(attribution.gclid, 255) || null,
