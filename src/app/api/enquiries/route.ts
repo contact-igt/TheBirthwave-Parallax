@@ -46,6 +46,13 @@ function buildMessage(input: Record<string, unknown>) {
   return [message, ...details.map(([label, value]) => `${label}: ${value}`)].filter(Boolean).join("\n");
 }
 
+function getAttribution(input: Record<string, unknown>) {
+  const nested = input.attribution;
+  return nested && typeof nested === "object" && !Array.isArray(nested)
+    ? nested as Record<string, unknown>
+    : input;
+}
+
 export async function POST(request: Request) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > MAX_BODY_BYTES) {
@@ -66,6 +73,7 @@ export async function POST(request: Request) {
   const phone = clean(input.phone || input.contact, 120);
   const service = clean(input.serviceHelp || input.careArea || input.concern, 500)
     || (serviceCode === "general-contact" ? GENERAL_CONTACT_SERVICE : serviceCode);
+  const attribution = getAttribution(input);
   if (!ALLOWED_SERVICE_CODES.has(serviceCode) || !name || phone.replace(/\D/g, "").length < 7 || input.consent !== true) {
     return Response.json(
       { ok: false, error: "Please enter your name, a valid phone number, and consent before sending." },
@@ -91,7 +99,21 @@ export async function POST(request: Request) {
         service_slug: serviceCode,
         message: buildMessage(input) || null,
         consent: true,
-        attribution: { channel: "Form", landing_page: clean(input.page, 500) || null },
+        attribution: {
+          channel: "Form",
+          source: clean(attribution.source, 120) || null,
+          campaign: clean(attribution.campaign, 160) || null,
+          creative: clean(attribution.creative, 160) || null,
+          landing_page: clean(attribution.landing_page, 500) || clean(input.page, 500) || null,
+          referrer: clean(attribution.referrer, 500) || null,
+          utm_source: clean(attribution.utm_source, 160) || null,
+          utm_medium: clean(attribution.utm_medium, 160) || null,
+          utm_campaign: clean(attribution.utm_campaign, 160) || null,
+          utm_content: clean(attribution.utm_content, 160) || null,
+          utm_term: clean(attribution.utm_term, 160) || null,
+          gclid: clean(attribution.gclid, 255) || null,
+          fbclid: clean(attribution.fbclid, 255) || null,
+        },
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(12_000),
