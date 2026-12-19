@@ -8,6 +8,58 @@ export const ENQUIRY_FORM_LABEL = "Secure enquiry form";
 export const ENQUIRY_SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received, and The Birthwave team will contact you shortly.";
 
+const ATTRIBUTION_STORAGE_KEY = "birthwave:lead-attribution";
+const ATTRIBUTION_FIELDS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "gclid",
+  "fbclid",
+] as const;
+
+type LeadAttribution = Partial<Record<(typeof ATTRIBUTION_FIELDS)[number], string>> & {
+  landing_page?: string;
+  referrer?: string;
+};
+
+function getLeadAttribution(): LeadAttribution {
+  const currentUrl = new URL(window.location.href);
+  let stored: LeadAttribution = {};
+
+  try {
+    const value = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (value) stored = JSON.parse(value) as LeadAttribution;
+  } catch {
+    // Tracking should never block an enquiry when browser storage is unavailable.
+  }
+
+  const attribution: LeadAttribution = { ...stored };
+  let hasCurrentCampaign = false;
+
+  for (const field of ATTRIBUTION_FIELDS) {
+    const value = currentUrl.searchParams.get(field)?.trim();
+    if (value) {
+      attribution[field] = value.slice(0, 255);
+      if (field.startsWith("utm_")) hasCurrentCampaign = true;
+    }
+  }
+
+  if (hasCurrentCampaign || !attribution.landing_page) {
+    attribution.landing_page = `${currentUrl.pathname}${currentUrl.search}`.slice(0, 500);
+  }
+  if (document.referrer) attribution.referrer = document.referrer.slice(0, 500);
+
+  try {
+    window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(attribution));
+  } catch {
+    // The current URL values are still submitted if storage is unavailable.
+  }
+
+  return attribution;
+}
+
 export function EnquirySubmissionNotice() {
   return (
     <p className="text-xs leading-relaxed text-ink-soft">
@@ -49,6 +101,7 @@ export function useEnquirySubmission(serviceCode: string) {
             ...values,
             serviceCode,
             page: window.location.pathname,
+            attribution: getLeadAttribution(),
             consent: hasConsentField ? consentValue === "on" || consentValue === "true" : true,
           }),
         });

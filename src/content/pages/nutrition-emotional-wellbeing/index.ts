@@ -15,8 +15,8 @@ export interface NutritionPlaceholderMedia {
 
 export const nutritionImagery = {
   hero: {
-    src: "/images/about/care2.JPG",
-    alt: "A Birthwave clinician discussing care with a patient.",
+    src: "/images/services/screen (4).png",
+    alt: "A clinician leading a pregnancy nutrition education session.",
     objectPosition: "center",
     placeholderLabel: "Hero photography — placeholder",
     gradient:
@@ -30,9 +30,9 @@ export const nutritionImagery = {
       "linear-gradient(155deg, color-mix(in srgb, var(--color-terracotta) 20%, var(--color-paper)), color-mix(in srgb, var(--color-paper-dim) 90%, var(--color-sky) 10%))",
   },
   emotional: {
-    src: "/images/services/20260501_185044-200kb.jpg",
-    alt: "A woman offers support to a new mother holding her baby.",
-    objectPosition: "center 50%",
+    src: "/images/web-ready/EXP00902.JPG",
+    alt: "A clinician offers support to a mother holding her newborn.",
+    objectPosition: "50% 48%",
     placeholderLabel: "Emotional well-being space — placeholder",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-coral) 18%, var(--color-paper)), color-mix(in srgb, var(--color-terracotta) 16%, var(--color-paper-dim)))",
