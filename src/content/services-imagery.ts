@@ -77,7 +77,7 @@ export const servicesImagery = {
   },
   "fertility-preconception": { src: "/images/web-ready/service1.jpg", alt: "A couple talks with a clinician about planning a pregnancy." },
   "vaginismus": { src: "/images/services/service2.jpg", alt: "A woman has a private, supportive conversation with a clinician." },
-  "gynaecology": { src: "/images/services/EXP04619-200kb.jpg", alt: "A clinician reviews a patient's notes during a consultation." },
+  "gynaecology": { src: "/images/web-ready/akshara-13.jpg", alt: "A clinician in surgical scrubs working in an operating room." },
   "pregnancy-antenatal-care": { src: "/images/services/EXP01034-200kb.jpg", alt: "A clinician speaks with a patient during a care consultation." },
   "nutrition-emotional-wellbeing": { src: "/images/services/service3.jpg", alt: "A pregnant woman discusses everyday nutrition and wellbeing with a care professional." },
   "birth-preparation": { src: "/images/services/service4.jpg", alt: "An expectant couple practises calm breathing with a childbirth educator." },

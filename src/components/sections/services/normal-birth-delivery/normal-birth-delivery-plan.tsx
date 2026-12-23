@@ -1,4 +1,4 @@
-import { CalendarDays, Cross, FileText, Footprints, HeartPulse, Hospital, Stethoscope, Users } from "@/components/ui/lucide";
+import { CalendarDays, Cross, FileText, HeartPulse, Hospital, Stethoscope, Users } from "@/components/ui/lucide";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { normalBirthDeliveryPlan } from "@/content/normal-birth-delivery-landing-content";
@@ -25,11 +25,8 @@ export function NormalBirthDeliveryPlan() {
           </div>
           <figure className="relative isolate ms-3 before:absolute before:inset-0 before:-z-10 lg:before:-inset-x-4 lg:before:-rotate-12 before:rounded-[56%_28%_52%_32%] before:bg-terracotta/15">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-              <Image src="/images/services/EXP04619-200kb.jpg" alt="A childbirth educator discusses birth preparation with workshop participants." fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover object-[50%_45%]" />
+              <Image src="/images/web-ready/EXP00902.JPG" alt="A gynaecologist explaining care information to a patient." fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover object-[50%_45%]" />
             </div>
-            <span aria-hidden="true" className="absolute -start-3 top-[9%] grid size-16 place-items-center rounded-full border-[3px] border-paper bg-linear-to-br from-[#fbeee8] to-[#f3d7cc] text-terracotta-deep shadow-md sm:size-20">
-              <Footprints className="size-8 -rotate-12 sm:size-10" strokeWidth={1.5} />
-            </span>
           </figure>
         </div>
 

@@ -21,8 +21,8 @@ export const gynaecologyImagery: Record<
   GynaecologyPlaceholderMedia
 > = {
   hero: {
-    src: "/images/services/EXP04619-200kb.jpg",
-    alt: "A clinician speaking with patients during a group health consultation.",
+    src: "/images/web-ready/akshara-13.jpg",
+    alt: "A clinician in surgical scrubs working in an operating room.",
     placeholderLabel: "Hero visual placeholder — photography pending",
     gradient:
       "linear-gradient(145deg, color-mix(in srgb, var(--color-paper-dim) 78%, var(--color-terracotta) 22%), color-mix(in srgb, var(--color-terracotta) 55%, var(--color-paper) 45%))",

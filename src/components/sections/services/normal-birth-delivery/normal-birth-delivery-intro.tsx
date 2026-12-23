@@ -1,6 +1,5 @@
 import { Baby, HeartHandshake, Leaf, MessageCircle } from "@/components/ui/lucide";
 import { normalBirthIntro } from "@/content/normal-birth-delivery-landing-content";
-import { NormalBirthImage } from "./normal-birth-delivery-image";
 import { NormalBirthReveal } from "./normal-birth-delivery-reveal";
 
 const terminologyIcons: Record<string, typeof Baby> = {
@@ -15,7 +14,7 @@ export function NormalBirthIntro() {
     <section id="nbd-understand" aria-labelledby="nbd-understand-heading" className="relative isolate bg-paper section-pad">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/services/normal-birth-terminology-background-v1.webp')] bg-bottom-left bg-no-repeat bg-size-[auto_65%] opacity-40 lg:bg-size-[100%_auto] lg:opacity-75"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/services/normal-birth-terminology-background-v1.webp')] bg-bottom-left bg-no-repeat bg-size-[auto_82%] opacity-55 lg:bg-size-[auto_100%] lg:opacity-75"
       />
       <NormalBirthReveal className="container-birthwave">
         <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
@@ -30,8 +29,6 @@ export function NormalBirthIntro() {
                 {paragraph}
               </p>
             ))}
-
-            <NormalBirthImage imageKey="consultation" corner="tl" aspect="aspect-[4/3]" className="mt-7" />
           </div>
 
           <div className="min-w-0 rounded-[1.75rem] border border-[var(--color-border)] bg-paper px-5 shadow-sm sm:px-8">
