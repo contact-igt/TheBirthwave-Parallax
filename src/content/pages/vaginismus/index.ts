@@ -29,9 +29,9 @@ export const vaginismusImagery = {
     objectPosition: "50% 40%",
   },
   "care-at-your-pace": {
-    src: "/images/blog/png-exports/image-1-baby-holding-finger-web.png",
-    alt: "A newborn gently holding a parent's finger.",
-    objectPosition: "50% 28%",
+    src: "/images/services/EXP01335-200kb.jpg",
+    alt: "A clinician speaking with a patient during a newborn care consultation.",
+    objectPosition: "50% 24%",
   },
   "first-consultation": {
     src: "/images/services/planning2.jpg",
