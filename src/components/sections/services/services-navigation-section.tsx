@@ -1,8 +1,18 @@
 import Link from "next/link";
-import { ArrowDown } from "@/components/ui/lucide";
+import { ArrowDown, Baby, BookOpen, Flower2, Footprints, HandHeart, HeartPulse, Sprout } from "@/components/ui/lucide";
 import { serviceNavigation } from "@/content/our-services-content";
 import { Button } from "@/components/ui/button";
 import styles from "./services-overview.module.css";
+
+const chapterIcons = {
+  "#womens-health": Flower2,
+  "#fertility-preconception": Sprout,
+  "#pregnancy-care": HeartPulse,
+  "#birth-preparation": BookOpen,
+  "#birth-options": Footprints,
+  "#postpartum-care": HandHeart,
+  "#newborn-care": Baby,
+};
 
 /**
  * Section 02 — Service Navigation ("Start Where You Are").
@@ -33,33 +43,25 @@ export function ServicesNavigationSection() {
         {/* 7 Navigation Cards Grid */}
         <div className={styles.tiles}>
           {serviceNavigation.items.map((item, index) => {
+            const Icon = chapterIcons[item.href];
             const num = String(index + 1).padStart(2, "0");
             return (
               <Link
                 key={item.title}
                 href={item.href}
-                className={`group ${styles.tile}`}
+                className={styles.tile}
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-body text-xs font-semibold tracking-wider text-terracotta-deep">
-                      {num}
-                    </span>
-                    <ArrowDown aria-hidden="true" className="size-4 text-terracotta-deep" />
+                <div className={styles.tileContent}>
+                  <div className={styles.tileHeader} aria-hidden="true">
+                    <span className={styles.tileIcon}><Icon size={26} strokeWidth={1.7} /></span>
+                    <span className={styles.tileNumber}>{num}</span>
                   </div>
-                  <div className={styles.tileContent}>
-                  <h3 className="mt-4 text-xl font-semibold leading-snug text-ink group-hover:text-terracotta-deep transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-[var(--leading-relaxed)] text-ink-soft">
-                    {item.description}
-                  </p>
-                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
-
                 <div className={styles.tileFooter}>
-                  <span>Explore chapter</span>
-                  <span aria-hidden="true">→</span>
+                  Explore chapter
+                  <ArrowDown aria-hidden="true" size={18} />
                 </div>
               </Link>
             );

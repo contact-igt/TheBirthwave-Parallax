@@ -92,7 +92,12 @@ export default function RootLayout({
       className={`${poppins.variable} ${plusJakartaSans.variable} ${cormorant.variable}`}
     >
       <body>
-         {!checkin && (
+        {process.env.NODE_ENV === "development" && (
+          <Script id="remove-extension-shortcut-marker" strategy="beforeInteractive">
+            {`document.body?.removeAttribute("cz-shortcut-listen");`}
+          </Script>
+        )}
+        {!checkin && (
           <>
             <Script id="capture-lead-attribution" strategy="beforeInteractive">
               {`

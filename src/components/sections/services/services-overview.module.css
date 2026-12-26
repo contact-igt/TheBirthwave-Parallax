@@ -46,38 +46,83 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-width: 0;
-  padding: clamp(1.5rem, 2.5vw, 2rem);
-  border: 1px solid var(--color-border);
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid color-mix(in srgb, var(--color-terracotta) 32%, transparent);
   border-radius: var(--radius-md);
-  background: var(--color-paper);
-  transition: box-shadow var(--duration-fast), background-color var(--duration-fast);
+  background: linear-gradient(145deg, white 52%, var(--color-paper));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-ink) 4%, transparent);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
-.tile:hover {
-  box-shadow: inset 0 0 0 1px var(--color-terracotta-deep);
-}
-
-.tile h3 {
-  font-size: var(--text-card-title);
-  line-height: var(--leading-snug);
-  margin-block: 1rem 0.625rem;
-}
-
-.tile p {
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
-}
-
-.tileFooter {
+.tileHeader, .tileFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   color: var(--color-terracotta-deep);
-  font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.tileHeader {
+  font-size: var(--text-sm);
+  letter-spacing: .1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tileNumber {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-dim);
+  letter-spacing: .04em;
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-dim);
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.tile h3 {
+  font-size: var(--text-card-title);
+  line-height: var(--leading-snug);
+  margin-block: 1rem .5rem;
+  text-wrap: balance;
+}
+
+.tile p {
+  color: var(--color-ink-soft);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.tileFooter {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+  font-size: var(--text-sm);
+}
+
+.tile:is(:hover, :focus-visible) {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--color-terracotta-deep) 12%, transparent);
+}
+
+.tile:is(:hover, :focus-visible) .tileIcon {
+  background: var(--color-terracotta);
+  color: var(--color-on-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tileFooter svg { transition: transform var(--duration-fast); }
+  .tile:is(:hover, :focus-visible) .tileFooter svg { transform: translateY(3px); }
 }
 
 .chapterNav {
@@ -190,6 +235,13 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--color-paper-dim);
+}
+
+.consultationFrame {
+  composes: photoFrame;
+  aspect-ratio: 4 / 5;
+  border-top-left-radius: var(--radius-panel);
+  border-top-right-radius: var(--radius-panel);
 }
 
 .serviceList {
@@ -327,10 +379,19 @@
   .root { --services-nav-clearance: 8rem; }
   .heroGrid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tile:last-child { flex-direction: row; align-items: center; background: var(--color-paper-dim); }
-  .tile:last-child > div:first-child { max-width: 50rem; }
-  .tile:last-child .tileFooter { flex-shrink: 0; padding: 0.75rem 1rem; border-radius: var(--radius-xs); background: var(--color-paper); }
-  .tile:last-child .tileContent { display: block; }
+  .tile:last-child {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: .5rem 1.5rem;
+  }
+  .tile:last-child .tileContent,
+  .tile:last-child .tileHeader { display: contents; }
+  .tile:last-child .tileIcon { grid-area: 1 / 1; }
+  .tile:last-child .tileNumber { grid-area: 1 / 3; justify-self: end; }
+  .tile:last-child h3 { grid-area: 1 / 2; margin: 0; }
+  .tile:last-child p { grid-area: 2 / 2; }
+  .tile:last-child .tileFooter { grid-area: 2 / 3; border: 0; padding: .75rem 1rem; border-radius: var(--radius-xs); background: var(--color-paper-dim); }
   .chapterNav { position: sticky; top: var(--services-header-clearance); }
   .desktopNav { display: block; }
   .mobileNav { display: none; }
@@ -365,3 +426,63 @@
 .root .chapter[id="birth-preparation"],
 .root .birthApproach { --services-section-background: var(--services-bg-preferences); }
 .root .approach { --services-section-background: var(--services-bg-botanical); }
+
+/* Keep the fabric edges visible regardless of the number of services. */
+.root .chapter.womensHealth {
+  --fade: min(35%, 46vw);
+  --fabric: url('/images/services/gynaecology-care-areas-background.webp');
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to bottom, transparent, var(--color-paper) var(--fade) calc(100% - var(--fade)), transparent),
+    var(--fabric), var(--fabric);
+  background-size: 100% 100%, 100% auto, 100% auto;
+  background-position: center, center top, center bottom;
+}
+
+.womensHealth .serviceList { gap: 1rem; }
+
+.womensHealth .serviceCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .5rem 1rem;
+  align-items: center;
+  background: linear-gradient(115deg, white, color-mix(in srgb, white 80%, var(--color-paper)));
+  border-radius: var(--radius-md);
+  border-color: color-mix(in srgb, var(--color-terracotta) 35%, transparent);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--color-ink) 4%, transparent);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.careIcon {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-dim);
+  color: var(--color-terracotta-deep);
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.womensHealth .serviceTitle { grid-column: 2; }
+.womensHealth .serviceBody, .womensHealth .serviceAction {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.womensHealth .serviceAction {
+  justify-content: start;
+  gap: .45rem;
+  margin-top: .375rem;
+}
+.womensHealth .serviceCard:is(:hover, :focus-visible) {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-terracotta-deep) 12%, transparent);
+}
+.womensHealth .serviceCard:is(:hover, :focus-visible) .careIcon {
+  background: var(--color-terracotta);
+  color: var(--color-on-brand);
+}
+@media (min-width: 640px) {
+  .careIcon { grid-row: 1 / 4; align-self: start; }
+  .womensHealth .serviceBody, .womensHealth .serviceAction { grid-column: 2; }
+}

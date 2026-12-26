@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/ui/lucide";
+import { Activity, ArrowUpRight, Flower2, HandHeart, HeartHandshake, HeartPulse, ShieldCheck, Sprout, Sun, type LucideIcon } from "@/components/ui/lucide";
 import {
   womensHealthSection,
   fertilityPreconceptionSection,
@@ -18,6 +18,17 @@ import { useParallax } from "@/motion/image-motion";
 import { Button } from "@/components/ui/button";
 import { cx } from "@/lib/cx";
 import styles from "./services-overview.module.css";
+
+const womensHealthIcons: Partial<Record<string, LucideIcon>> = {
+  "/services/gynaecology": Flower2,
+  "/services/adolescent-health": Sprout,
+  "/services/pcos-menstrual-health": Activity,
+  "/services/vaginismus": HandHeart,
+  "/services/weight-metabolic-wellness": HeartPulse,
+  "/contact?service=emotional-wellbeing#contact-form": HeartHandshake,
+  "/services/menopause-care": Sun,
+  "/services/preventive-health": ShieldCheck,
+};
 
 interface ChapterItem {
   title: string;
@@ -42,7 +53,7 @@ const CHAPTERS_PART_1: ChapterData[] = [
     ...womensHealthSection,
     sectionNumber: "03",
     imageKey: "careJourneyWomensHealth",
-    focalPoint: "center 20%",
+    focalPoint: "center 55%",
   },
   {
     ...fertilityPreconceptionSection,
@@ -60,7 +71,7 @@ const CHAPTERS_PART_1: ChapterData[] = [
     ...birthPreparationSection,
     sectionNumber: "06",
     imageKey: "careJourneyPreparingBirth",
-    focalPoint: "center 20%",
+    focalPoint: "center 50%",
   },
   {
     ...birthOptionsSection,
@@ -124,6 +135,7 @@ function useFittingChapterColumn() {
  */
 function ChapterArticle({ chapter, index }: { chapter: ChapterData; index: number }) {
   const narrativeRef = useFittingChapterColumn();
+  const isWomensHealth = chapter.id === womensHealthSection.id;
   const image = servicesOverviewImagery[chapter.imageKey];
   const parallaxRef = useParallax<HTMLDivElement>({
     factor: 0.06,
@@ -135,7 +147,7 @@ function ChapterArticle({ chapter, index }: { chapter: ChapterData; index: numbe
     <article
       id={chapter.id}
       aria-labelledby={`chapter-${chapter.id}-heading`}
-      className={cx(styles.chapter, index % 2 === 1 && styles.alternate)}
+      className={cx(styles.chapter, isWomensHealth && styles.womensHealth, index % 2 === 1 && styles.alternate)}
     >
       <div className={`container-birthwave ${styles.chapterGrid}`}>
         <div ref={narrativeRef} data-sticky="off" className={styles.chapterNarrative}>
@@ -158,7 +170,7 @@ function ChapterArticle({ chapter, index }: { chapter: ChapterData; index: numbe
 
           {/* Parallax stays on the image, never the introduction or links. */}
           <div className={styles.chapterMedia}>
-            <div className={styles.photoFrame}>
+            <div className={isWomensHealth ? styles.consultationFrame : styles.photoFrame}>
               <div
                 ref={parallaxRef}
                 style={{ transform: "translate3d(0, var(--parallax-y, 0px), 0) scale(1.08)" }}
@@ -187,25 +199,29 @@ function ChapterArticle({ chapter, index }: { chapter: ChapterData; index: numbe
           </div>
 
           <ul className={styles.serviceList}>
-            {chapter.services.map((service) => (
-              <li key={service.title}>
-                {service.cta ? (
-                  <Link href={service.cta.href} className={styles.serviceCard}>
-                    <h3 className={styles.serviceTitle}>{service.title}</h3>
-                    <p className={styles.serviceBody}>{service.body}</p>
-                    <span className={styles.serviceAction}>
-                      <span>{service.cta.label.replace(/\s*→$/, "")}</span>
-                      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-                    </span>
-                  </Link>
-                ) : (
-                  <div className={styles.infoRow}>
-                    <h3 className={styles.serviceTitle}>{service.title}</h3>
-                    <p className={styles.serviceBody}>{service.body}</p>
-                  </div>
-                )}
-              </li>
-            ))}
+            {chapter.services.map((service) => {
+              const Icon = isWomensHealth && service.cta && womensHealthIcons[service.cta.href];
+              return (
+                <li key={service.title}>
+                  {service.cta ? (
+                    <Link href={service.cta.href} className={styles.serviceCard}>
+                      {Icon && <span className={styles.careIcon}><Icon aria-hidden="true" size={25} strokeWidth={1.7} /></span>}
+                      <h3 className={styles.serviceTitle}>{service.title}</h3>
+                      <p className={styles.serviceBody}>{service.body}</p>
+                      <span className={styles.serviceAction}>
+                        <span>{service.cta.label.replace(/\s*→$/, "")}</span>
+                        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className={styles.infoRow}>
+                      <h3 className={styles.serviceTitle}>{service.title}</h3>
+                      <p className={styles.serviceBody}>{service.body}</p>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <div className={styles.chapterActions}>
