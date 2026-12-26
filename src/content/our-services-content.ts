@@ -75,42 +75,42 @@ export const womensHealthSection = {
     {
       title: "Gynaecology & Menstrual Health",
       body: "Medical consultations for irregular or painful periods, abnormal bleeding, pelvic discomfort and other reproductive health concerns.",
-      cta: { label: "EXPLORE GYNAECOLOGY →", href: "/services/gynaecology" },
+      cta: { label: "Explore gynaecology →", href: "/services/gynaecology" },
     },
     {
       title: "Adolescent Health",
       body: "Support for menstrual concerns, hormonal changes, reproductive health questions and gynaecological issues during adolescence.",
-      cta: { label: "EXPLORE ADOLESCENT HEALTH →", href: "/services/adolescent-health" },
+      cta: { label: "Explore adolescent health →", href: "/services/adolescent-health" },
     },
     {
       title: "PMOS (Previously PCOS) & Hormonal Health",
       body: "Polyendocrine Metabolic Ovarian Syndrome (PMOS), previously called Polycystic Ovary Syndrome (PCOS), can affect menstrual cycles, hormone levels, metabolism, skin, weight and reproductive health. Assessment and management are based on individual symptoms, medical history and clinical needs.",
-      cta: { label: "EXPLORE PMOS CARE →", href: "/services/pcos-menstrual-health" },
+      cta: { label: "Explore PMOS care →", href: "/services/pcos-menstrual-health" },
     },
     {
       title: "Vaginismus & Intimate Wellness",
       body: "A private and respectful setting to discuss painful intercourse, difficulties with vaginal penetration, pelvic-floor concerns and other intimate health issues.",
-      cta: { label: "EXPLORE INTIMATE WELLNESS →", href: "/services/vaginismus" },
+      cta: { label: "Explore intimate wellness →", href: "/services/vaginismus" },
     },
     {
       title: "Weight & Metabolic Wellness",
       body: "Assessment and guidance for obesity, weight-related concerns, metabolic health, nutrition and lifestyle factors affecting women's health.",
-      cta: { label: "EXPLORE METABOLIC WELLNESS →", href: "/services/weight-metabolic-wellness" },
+      cta: { label: "Explore metabolic wellness →", href: "/services/weight-metabolic-wellness" },
     },
     {
       title: "Mental & Emotional Well-being",
       body: "Psychological and emotional well-being support for concerns arising during adolescence, reproductive years, pregnancy, postpartum, perimenopause and menopause.",
-      cta: { label: "ENQUIRE ABOUT EMOTIONAL WELL-BEING →", href: "/contact?service=emotional-wellbeing#contact-form" },
+      cta: { label: "Enquire about emotional well-being →", href: "/contact?service=emotional-wellbeing#contact-form" },
     },
     {
       title: "Perimenopause, Menopause & Post-Menopause",
       body: "Consultations for hormonal changes, menstrual transitions, sleep difficulties, mood changes, vaginal symptoms, bone health and other concerns associated with menopause.",
-      cta: { label: "EXPLORE MENOPAUSE CARE →", href: "/services/menopause-care" },
+      cta: { label: "Explore menopause care →", href: "/services/menopause-care" },
     },
     {
       title: "Preventive Women's Health",
       body: "Guidance on routine gynaecological health assessments, breast health, breast cancer screening and cervical cancer screening, according to age, individual risk and clinical recommendations.",
-      cta: { label: "EXPLORE PREVENTIVE HEALTH →", href: "/services/preventive-health" },
+      cta: { label: "Explore preventive health →", href: "/services/preventive-health" },
     },
   ],
 } as const;

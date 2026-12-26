@@ -65,8 +65,8 @@ export default function PrivacyPage() {
         <header className={styles.hero}>
           <div className={styles.heroImage}>
             <Image
-              src="/images/about/section1/frame_0071_7.00s.jpg"
-              alt="The Birthwave clinic exterior and entrance"
+              src="/images/privacy-hero.webp"
+              alt="A laptop displaying a padlock beside a stethoscope on a desk."
               fill
               sizes="(max-width: 899px) 100vw, 54vw"
               className={styles.photo}
@@ -81,12 +81,6 @@ export default function PrivacyPage() {
             <p className={styles.intro}>
               This notice explains the information involved when you browse The Birthwave website or use its current contact options.
             </p>
-            <div className={styles.draftNotice}>
-              <FileText aria-hidden="true" size={28} strokeWidth={1.7} className={styles.noticeIcon} />
-              <p>
-                <strong>Draft for clinic review.</strong> This page describes the website as it is currently implemented. It is not a notice about patient records or a confirmation of the clinic’s internal privacy practices. The clinic should review and approve it before it is treated as its final policy.
-              </p>
-            </div>
           </div>
         </header>
 

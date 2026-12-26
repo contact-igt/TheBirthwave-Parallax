@@ -15,7 +15,6 @@ import styles from "./services-overview.module.css";
  * - Mobile: Image appears above the copy.
  */
 export function ServicesHero() {
-  const wordParallaxRef = useParallax<HTMLDivElement>({ factor: 0.04, maxOffsetPx: 16 });
   const imageParallaxRef = useParallax<HTMLDivElement>({ factor: 0.08, maxOffsetPx: 26 });
   const accentParallaxRef = useParallax<HTMLDivElement>({ factor: 0.14, maxOffsetPx: 36 });
 
@@ -25,18 +24,6 @@ export function ServicesHero() {
       aria-labelledby="services-hero-heading"
       className={`relative isolate overflow-hidden bg-paper ${styles.hero}`}
     >
-      {/* Background typographic atmosphere layer */}
-      <div
-        ref={wordParallaxRef}
-        aria-hidden="true"
-        style={{ transform: "translate3d(0, var(--parallax-y, 0px), 0)" }}
-        className="pointer-events-none absolute inset-x-0 top-[6%] z-0 text-center select-none"
-      >
-        <span className="font-display text-[18vw] leading-none font-semibold tracking-[var(--tracking-tight)] text-terracotta/[0.06] uppercase">
-          Care
-        </span>
-      </div>
-
       <div className={`container-birthwave relative z-10 ${styles.heroGrid}`}>
         {/* Editorial Text Column */}
         <div className="order-1 min-w-0">
